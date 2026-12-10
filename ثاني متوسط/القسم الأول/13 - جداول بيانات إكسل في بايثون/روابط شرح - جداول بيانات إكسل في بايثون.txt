@@ -1,0 +1,9 @@
+جداول بيانات إكسل في بايثون | المهارات الرقمية، ثاني متوسط
+
+صفحة الدرس أو فهرس المقاطع: https://mo3alemalhaseb.com/excel-spreadsheets-in-python/
+
+قد يظهر رقم مختلف للدرس أو الوحدة في تسجيل سابق؛ العنوان والمهارة هما مرجع المطابقة.
+
+مقطع شرح: https://www.youtube.com/embed/ek79EdOmhaY
+مقطع شرح: https://www.youtube.com/embed/HTFkeHWcJ1Q
+مقطع شرح: https://www.youtube.com/embed/r0WD7V8U9CY

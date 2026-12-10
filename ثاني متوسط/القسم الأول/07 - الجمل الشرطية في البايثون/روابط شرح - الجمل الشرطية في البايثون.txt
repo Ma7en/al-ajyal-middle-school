@@ -1,0 +1,7 @@
+الجمل الشرطية في البايثون | المهارات الرقمية، ثاني متوسط
+
+صفحة الدرس أو فهرس المقاطع: https://mo3alemalhaseb.com/conditional-statements-in-python/
+
+مقطع شرح: https://www.youtube.com/embed/R_YcB9qLIao
+مقطع شرح: https://www.youtube.com/embed/9IXsEwhs9lc
+مقطع شرح: https://www.youtube.com/embed/HfZY6Gqftao

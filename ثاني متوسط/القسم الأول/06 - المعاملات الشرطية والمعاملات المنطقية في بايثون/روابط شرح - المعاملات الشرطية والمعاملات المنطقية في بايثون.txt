@@ -1,0 +1,8 @@
+المعاملات الشرطية والمعاملات المنطقية في بايثون | المهارات الرقمية، ثاني متوسط
+
+صفحة الدرس أو فهرس المقاطع: https://mo3alemalhaseb.com/conditional-and-boolean-operators-in-python/
+
+مقطع شرح: https://sahl.io/sa/lecture/240927/%D8%AB%D8%A7%D9%86%D9%8A-%D9%85%D8%AA%D9%88%D8%B3%D8%B7/%D8%A7%D9%84%D9%85%D9%87%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D9%8A%D8%A9?teacher=1973578
+مقطع شرح: https://www.youtube.com/embed/GURIpN8XsI0
+مقطع شرح: https://www.youtube.com/embed/f9GV_L2ckeo
+مقطع شرح: https://www.youtube.com/embed/xEhB2fRUPGk

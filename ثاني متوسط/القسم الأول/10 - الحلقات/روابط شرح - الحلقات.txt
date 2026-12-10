@@ -1,0 +1,9 @@
+الحلقات | المهارات الرقمية، ثاني متوسط
+
+صفحة الدرس أو فهرس المقاطع: https://mo3alemalhaseb.com/loops-in-python/
+
+قد يظهر رقم مختلف للدرس أو الوحدة في تسجيل سابق؛ العنوان والمهارة هما مرجع المطابقة.
+
+مقطع شرح: https://www.youtube.com/embed/FzaohDOabCw
+مقطع شرح: https://www.youtube.com/embed/UjCbenZ9Seo
+مقطع شرح: https://www.youtube.com/embed/SsDGYiIZnx8
