@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار تأثيرات الوسائط المتعددة المتقدمة</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار تأثيرات الوسائط المتعددة المتقدمة</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "أي تبويب يحتوي على الانتقالات بين الشرائح؟",
+    "options": [
+      "حركات ⁦Animations⁩",
+      "مراجعة ⁦Review⁩",
+      "ملف ⁦File⁩",
+      "انتقالات ⁦Transitions⁩"
+    ],
+    "correct": 3,
+    "why": "الانتقالات في تبويب انتقالات، أما الحركات فلها تبويب منفصل."
+  },
+  {
+    "q": "ما الزر الذي يطبق الانتقال على كل الشرائح؟",
+    "options": [
+      "تطبيق على الكل ⁦Apply to All⁩",
+      "معاينة ⁦Preview⁩",
+      "المدة ⁦Duration⁩",
+      "حذف ⁦Delete⁩"
+    ],
+    "correct": 0,
+    "why": "تطبيق على الكل يعمم الانتقال المختار على العرض."
+  },
+  {
+    "q": "كم تأثير حركة يُنصح به عادة في الشريحة الواحدة؟",
+    "options": [
+      "عشرة تأثيرات",
+      "تأثير لكل كلمة",
+      "تأثير أو اثنان",
+      "لا يجوز أي تأثير"
+    ],
+    "correct": 2,
+    "why": "المبالغة في التأثيرات تشتت الجمهور، لذلك يكفي تأثير أو اثنان."
+  },
+  {
+    "q": "ماذا توضح الأرقام الصغيرة بجانب مربعات النص في تبويب حركات؟",
+    "options": [
+      "عدد الكلمات",
+      "ترتيب ظهور تأثيرات الحركة",
+      "رقم الصفحة عند الطباعة",
+      "مدة الصوت"
+    ],
+    "correct": 1,
+    "why": "الأرقام تبين ترتيب الحركات، ويمكن تغييره بنقل سابقًا ونقل لاحقًا."
+  },
+  {
+    "q": "أين تجد أمر إدراج مقطع صوتي؟",
+    "options": [
+      "إدراج ⁦Insert⁩ ثم الوسائط ⁦Media⁩",
+      "تصميم ⁦Design⁩ ثم الألوان",
+      "عرض ⁦View⁩ ثم التكبير",
+      "انتقالات ثم المدة"
+    ],
+    "correct": 0,
+    "why": "من إدراج ⁦Insert⁩ ومجموعة الوسائط ⁦Media⁩ اضغط صوت ⁦Audio⁩."
+  },
+  {
+    "q": "لماذا يفيد تغيير أيقونة المقطع الصوتي بصورة؟",
+    "options": [
+      "لأنها تحذف الصوت",
+      "لأن الصورة تعمل كزر تشغيل كبير",
+      "لأنها تسرّع الحاسب",
+      "لأنها تغلق العرض"
+    ],
+    "correct": 1,
+    "why": "الضغط على الصورة يشغل المقطع الصوتي."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

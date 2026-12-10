@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار الدوال المنطقية</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار الدوال المنطقية</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "ما الدوال المنطقية؟",
+    "options": [
+      "دوال تحول الأرقام إلى نصوص",
+      "دوال تعتمد على اختبار منطقي نتيجته صواب أو خطأ",
+      "دوال خاصة بالرسم",
+      "دوال تحذف الخلايا"
+    ],
+    "correct": 1,
+    "why": "دالة ⁦IF⁩ أشهرها، وتجري مقارنة منطقية."
+  },
+  {
+    "q": "ما الذي يمكن أن تكون عليه نتيجة دالة ⁦IF⁩؟",
+    "options": [
+      "رقم فقط",
+      "نص فقط",
+      "صورة",
+      "رقم أو نص أو حتى دالة أخرى"
+    ],
+    "correct": 3,
+    "why": "قد تكون النتيجة أي شيء كما ذكر الكتاب."
+  },
+  {
+    "q": "ما الوسيط الذي يحمل الشرط في دالة ⁦IF⁩؟",
+    "options": [
+      "⁦Logical_test⁩",
+      "⁦Value_if_true⁩",
+      "⁦Value_if_false⁩",
+      "⁦Auto_Fill⁩"
+    ],
+    "correct": 0,
+    "why": "الشرط يقيَّم على أنه صواب أو خطأ."
+  },
+  {
+    "q": "أي شرط يعبر عن أن السعر في الخلية ⁦D4⁩ أكثر من 5؟",
+    "options": [
+      "⁦D4<5⁩",
+      "⁦D4=5⁩",
+      "⁦D4>5⁩",
+      "⁦5>D4>5⁩"
+    ],
+    "correct": 2,
+    "why": "الرمز > يعني أكبر من، والشرط يوضع في ⁦Logical_test⁩."
+  },
+  {
+    "q": "كيف تكتب نتيجة نصية مثل «مكلفة» في ⁦IF⁩؟",
+    "options": [
+      "بدون أي علامات",
+      "بين علامتي اقتباس",
+      "بعد الرمز #",
+      "بين قوسين مربعين"
+    ],
+    "correct": 1,
+    "why": "النصوص تكتب بين علامتي اقتباس، أما الأرقام والصيغ فبدونهما."
+  },
+  {
+    "q": "ما الأداة التي تنسخ صيغة ⁦IF⁩ في باقي خلايا العمود؟",
+    "options": [
+      "التعبئة التلقائية ⁦Auto Fill⁩",
+      "الطباعة ⁦Print⁩",
+      "معاينة قبل الطباعة",
+      "وسيلة الإيضاح"
+    ],
+    "correct": 0,
+    "why": "تنسخ التعبئة التلقائية الصيغة لباقي الخلايا."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

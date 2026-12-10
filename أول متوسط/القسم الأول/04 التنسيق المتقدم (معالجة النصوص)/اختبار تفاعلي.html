@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار التنسيق المتقدم</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار التنسيق المتقدم</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "أي سطر يبقى في موضعه عند تطبيق المسافة البادئة المعلقة؟",
+    "options": [
+      "السطر الأخير",
+      "السطر الأول",
+      "كل السطور",
+      "السطر الثاني فقط"
+    ],
+    "correct": 1,
+    "why": "تُزاح جميع سطور الفقرة عدا السطر الأول."
+  },
+  {
+    "q": "أي وصف يطابق السطر الوحيد؟",
+    "options": [
+      "آخر سطر من فقرة يقع وحده أعلى الصفحة",
+      "سطر فارغ بين فقرتين",
+      "أي سطر ينتهي بنقطة",
+      "أول سطر من فقرة يقع وحده أسفل الصفحة"
+    ],
+    "correct": 3,
+    "why": "السطر الوحيد في أسفل الصفحة، والناقص في أعلاها."
+  },
+  {
+    "q": "أين تختار نقشًا يحيط بالصفحة؟",
+    "options": [
+      "حد الصفحة، ثم رسم/صورة",
+      "حدود الفقرة، ثم معاينة",
+      "نافذة خط، ثم لون الخط",
+      "إدراج، ثم أشكال"
+    ],
+    "correct": 0,
+    "why": "اختر إحاطة في تبويب حد الصفحة، ثم اختر النقش من رسم/صورة."
+  },
+  {
+    "q": "لتغيير لون خط التسطير دون تغيير لون الكلمة، اختر:",
+    "options": [
+      "لون الخط",
+      "تظليل الفقرة",
+      "لون التسطير",
+      "لون الصفحة"
+    ],
+    "correct": 2,
+    "why": "لون التسطير مستقل عن لون أحرف الكلمة."
+  },
+  {
+    "q": "أي مسار يدرج صورة من نتائج البحث على الإنترنت؟",
+    "options": [
+      "ملف، حفظ باسم",
+      "إدراج، صور، صور عبر الإنترنت",
+      "مراجعة، تعليقات",
+      "الشريط الرئيسي، حدود"
+    ],
+    "correct": 1,
+    "why": "من إدراج اختر صورًا عبر الإنترنت، ثم ابحث وحدد الصورة وأدرجها."
+  },
+  {
+    "q": "أي تنسيق تختار لتسليم نسخة تركز على ثبات تخطيط الطباعة؟",
+    "options": [
+      "PDF",
+      "النص العادي",
+      "ASCII",
+      "صورة عبر الإنترنت"
+    ],
+    "correct": 0,
+    "why": "صدّر PDF للطباعة واحتفظ بنسخة وورد إذا كنت ستعدلها."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

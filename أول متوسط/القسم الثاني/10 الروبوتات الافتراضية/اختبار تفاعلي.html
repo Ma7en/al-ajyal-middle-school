@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار الروبوتات الافتراضية</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار الروبوتات الافتراضية</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "ما الواقع الافتراضي؟",
+    "options": [
+      "جهاز لنسخ الملفات",
+      "محاكاة مشابهة للعالم الحقيقي",
+      "لعبة لا تحتاج حاسبًا",
+      "برنامج لتنظيم البريد"
+    ],
+    "correct": 1,
+    "why": "الواقع الافتراضي محاكاة مشابهة للعالم الحقيقي تُنشأ ببرامج الحاسب."
+  },
+  {
+    "q": "أي مما يلي ميزة للروبوتات الافتراضية؟",
+    "options": [
+      "تحتاج معدات غالية",
+      "تناسب أسلوب تعلم واحدًا",
+      "لا يمكن تصحيح أخطائها بسرعة",
+      "لا تتعرض المعدات للتلف"
+    ],
+    "correct": 3,
+    "why": "من مزاياها تجنب إتلاف المعدات وتشخيص الأخطاء بسرعة."
+  },
+  {
+    "q": "ما طول ضلع كل مربع في ساحة خريطة الشبكة ⁦Grid Map⁩؟",
+    "options": [
+      "٢٠٠ مم",
+      "٢٠ مم",
+      "٥٠ مم",
+      "١٠٠٠ مم"
+    ],
+    "correct": 0,
+    "why": "مربعات خريطة الشبكة ٢٠٠ في ٢٠٠ مم."
+  },
+  {
+    "q": "أي لبنة تحرك الروبوت مسافة محددة؟",
+    "options": [
+      "انعطف ⁦turn for⁩",
+      "أوقف القيادة ⁦stop driving⁩",
+      "تحرك ⁦drive for⁩",
+      "اطبع ⁦print⁩"
+    ],
+    "correct": 2,
+    "why": "تحرك ⁦drive for⁩ تحرك الروبوت لأمام أو للخلف مسافة محددة."
+  },
+  {
+    "q": "ما السرعة الافتراضية للروبوت إذا لم تغيرها؟",
+    "options": [
+      "٢٥٪",
+      "٥٠٪",
+      "١٠٠٪",
+      "٠٪"
+    ],
+    "correct": 1,
+    "why": "إذا لم تعدّل السرعة تكون ٥٠٪ افتراضيًا."
+  },
+  {
+    "q": "أي كاميرا تعرض ساحة اللعب كاملة من الأعلى؟",
+    "options": [
+      "الكاميرا العلوية ⁦Top Camera⁩",
+      "كاميرا التتبع ⁦Chase Camera⁩",
+      "كاميرا الشخص الأول ⁦First Person Camera⁩",
+      "لوحة التحكم ⁦Dashboard⁩"
+    ],
+    "correct": 0,
+    "why": "الكاميرا العلوية هي الوضع الافتراضي وتعرض الساحة كاملة."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

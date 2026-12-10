@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار شبكة الإنترنت</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار شبكة الإنترنت</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "ما الإنترنت؟",
+    "options": [
+      "برنامج لكتابة المستندات",
+      "شبكة عالمية من ملايين الحواسيب التي تتبادل المعلومات",
+      "جهاز داخل الحاسب",
+      "لغة برمجة"
+    ],
+    "correct": 1,
+    "why": "الإنترنت أكبر شبكة تربط الشبكات الخاصة والعامة والحكومية والأكاديمية."
+  },
+  {
+    "q": "ما مزود خدمة الإنترنت ⁦ISP⁩؟",
+    "options": [
+      "متصفح مواقع إلكترونية",
+      "محرك بحث",
+      "نوع من الفيروسات",
+      "شركة الاتصالات التي توفر إمكانية الاتصال بالإنترنت"
+    ],
+    "correct": 3,
+    "why": "مزود الخدمة هو شركة الاتصالات، ويربط الموجه ⁦Router⁩ جهازك بها."
+  },
+  {
+    "q": "ماذا يشير إليه الامتداد ⁦.gov⁩ في عنوان موقع؟",
+    "options": [
+      "أن الموقع حكومي",
+      "أن الموقع تجاري",
+      "أن الموقع تعليمي",
+      "أن الموقع سعودي فقط"
+    ],
+    "correct": 0,
+    "why": "الامتداد يشير إلى فئة استخدام الموقع: ⁦.com⁩ تجاري و⁦.edu⁩ تعليمي و⁦.gov⁩ حكومي."
+  },
+  {
+    "q": "ما وظيفة بروتوكولي ⁦http⁩ و⁦https⁩؟",
+    "options": [
+      "حماية الجهاز من الفيروسات",
+      "تسريع الطباعة",
+      "مساعدة المتصفحات على التواصل مع الخوادم التي توفر المعلومات",
+      "حفظ الصور"
+    ],
+    "correct": 2,
+    "why": "هما بروتوكولا اتصال ينقلان النص التشعبي بين المتصفح والخادم."
+  },
+  {
+    "q": "أي مما يلي من معايير تقييم المصادر الإلكترونية؟",
+    "options": [
+      "عدد الصور في الموقع",
+      "الجهة المسؤولة ودقة المعلومات وحداثة الموقع",
+      "لون خلفية الصفحة",
+      "كثرة الإعلانات"
+    ],
+    "correct": 1,
+    "why": "المعايير: الجهة المسؤولة، هدف الموقع، دقة المعلومات، حداثة الموقع."
+  },
+  {
+    "q": "ما عنوان ⁦IP⁩؟",
+    "options": [
+      "عنوان رقمي يحدد جهازًا على الشبكة، ولا يغني عن عنوان ⁦URL⁩",
+      "اسم مستخدم البريد",
+      "امتداد الموقع التجاري",
+      "نوع متصفح"
+    ],
+    "correct": 0,
+    "why": "يحدد عنوان ⁦IP⁩ جهازًا أو واجهة على الشبكة، بينما يحدد عنوان ⁦URL⁩ موقع مورد. ومثال الكتاب ⁦(⁩كتابة 172.217.17.46 فيفتح موقع جوجل) حالة مبسطة لخادم معروف، وليست قاعدة عامة تجعل ⁦IP⁩ بديلًا عن ⁦URL⁩."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار الرسم باستخدام البرمجة</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار الرسم باستخدام البرمجة</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "بأي أمر تستورد نموذج السلحفاة في برنامجك؟",
+    "options": [
+      "⁦open turtle⁩",
+      "⁦from turtle import *⁩",
+      "⁦new turtle⁩",
+      "⁦print turtle⁩"
+    ],
+    "correct": 1,
+    "why": "سطر ⁦from turtle import *⁩ يتيح دوال السلحفاة في برنامجك."
+  },
+  {
+    "q": "أين يكون الموضع الافتراضي للسلحفاة عند بدء البرنامج؟",
+    "options": [
+      "منتصف النافذة عند ⁦(0,0)⁩",
+      "أعلى اليمين",
+      "أسفل اليسار",
+      "على حافة النافذة"
+    ],
+    "correct": 0,
+    "why": "يحدد نظام الإحداثيات الثنائي الموضع الافتراضي في المنتصف."
+  },
+  {
+    "q": "ما دالة تحريك السلحفاة إلى الأمام مسافة محددة؟",
+    "options": [
+      "⁦write⁩",
+      "⁦forward⁩",
+      "⁦goto⁩",
+      "⁦hideturtle⁩"
+    ],
+    "correct": 1,
+    "why": "تحرك ⁦forward⁩ السلحفاة بالمقدار المحدد في اتجاهها مثل 70 بكسل."
+  },
+  {
+    "q": "كيف تحرك السلحفاة من موضع لآخر دون أن ترسم؟",
+    "options": [
+      "بـ ⁦pendown()⁩",
+      "بـ ⁦circle()⁩",
+      "بـ ⁦shapesize()⁩",
+      "برفع القلم بـ ⁦penup()⁩"
+    ],
+    "correct": 3,
+    "why": "ترفع ⁦penup⁩ القلم فتتحرك السلحفاة دون رسم، و⁦pendown⁩ تخفضه."
+  },
+  {
+    "q": "كم درجة تدور السلحفاة عند رسم مثلث متطابق الأضلاع؟",
+    "options": [
+      "120 درجة",
+      "90 درجة",
+      "60 درجة",
+      "180 درجة"
+    ],
+    "correct": 0,
+    "why": "للمثلث المتطابق الأضلاع نكرر التقدم ثم الدوران 120 درجة ثلاث مرات."
+  },
+  {
+    "q": "ما الدالة التي تكتب نصًا على شاشة الرسم؟",
+    "options": [
+      "⁦print⁩",
+      "⁦shape⁩",
+      "⁦write⁩",
+      "⁦color⁩"
+    ],
+    "correct": 2,
+    "why": "تكتب دالة ⁦write⁩ النص مع إمكانية ضبط المحاذاة والخط."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

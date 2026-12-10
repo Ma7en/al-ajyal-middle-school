@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار تنظيم البريد الإلكتروني</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار تنظيم البريد الإلكتروني</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "أين تحفظ معلومات الاتصال بأصدقائك في تطبيق البريد؟",
+    "options": [
+      "في جهات الاتصال ⁦(⁩دفتر العناوين)",
+      "في علبة الوارد",
+      "في سلة المحذوفات",
+      "في التقويم"
+    ],
+    "correct": 0,
+    "why": "تخزن جهات الاتصال الاسم ورقم الهاتف وعنوان البريد وتُدار من التبديل إلى الأشخاص."
+  },
+  {
+    "q": "كيف تقرأ بريدك من جهاز ليس جهازك؟",
+    "options": [
+      "لا يمكن ذلك إطلاقًا",
+      "بإعادة إرسال كل الرسائل",
+      "عبر موقع خدمة البريد في المتصفح مثل ⁦outlook.live.com⁩",
+      "ببرنامج الرسم"
+    ],
+    "correct": 2,
+    "why": "تحتاج فقط اتصالًا بالإنترنت وتسجيل الدخول، مع تجنب حفظ كلمة المرور وتسجيل الخروج بعدها."
+  },
+  {
+    "q": "ما الطريقة الصحيحة لنقل رسالة إلى مجلد؟",
+    "options": [
+      "سحبها إلى سلة المحذوفات",
+      "الضغط عليها بزر الفأرة الأيمن ثم نقل ثم اختيار المجلد",
+      "الضغط على إعادة توجيه",
+      "حذفها ثم استرجاعها"
+    ],
+    "correct": 1,
+    "why": "تنظم المجلدات الرسائل حسب طبيعتها أو مرسلها لتسهيل الوصول إليها."
+  },
+  {
+    "q": "ما فائدة العلامة ⁦Flag⁩ في البريد؟",
+    "options": [
+      "تمييز الرسائل المهمة للوصول إليها بسهولة لاحقًا",
+      "حذف الرسالة نهائيًا",
+      "إخفاء الرسالة عن المرسل",
+      "تشفير الرسالة"
+    ],
+    "correct": 0,
+    "why": "تظهر الرسائل المعلمة باختيار معلمة ⁦Flagged⁩ من السهم بجوار الكل."
+  },
+  {
+    "q": "كيف تجد رسالة نسيت مكانها؟",
+    "options": [
+      "بإغلاق التطبيق وفتحه",
+      "بكتابة كلمة مفتاحية منها في مربع البحث",
+      "بحذف جميع المجلدات",
+      "بإنشاء حساب جديد"
+    ],
+    "correct": 1,
+    "why": "تظهر في النتائج الرسائل التي تحتوي الكلمة في عنوانها أو محتواها."
+  },
+  {
+    "q": "ما فائدة التقويم في تطبيق البريد؟",
+    "options": [
+      "تخزين الصور",
+      "حذف الرسائل القديمة",
+      "تغيير كلمة المرور",
+      "تنظيم الجدول الزمني والواجبات وإضافة الأحداث ودعوة أشخاص إليها"
+    ],
+    "correct": 3,
+    "why": "تضيف حدثًا جديدًا باسمه ومعلوماته، ويمكن دعوة جهات اتصالك إليه."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>

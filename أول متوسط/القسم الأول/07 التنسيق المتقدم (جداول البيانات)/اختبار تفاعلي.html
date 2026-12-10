@@ -1,0 +1,75 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار التنسيق المتقدم (جداول البيانات)</title><style>*{box-sizing:border-box}body{margin:0;background:#f4efec;color:#251f21;font:17px/1.65 Arial,sans-serif}main{max-width:700px;background:white;margin:auto;padding:22px;min-height:100vh}h1{line-height:1.4;color:#21574c}h2{font-size:19px;line-height:1.55}section{border-top:1px solid #ddd;margin-top:22px;padding-top:6px}button{display:block;text-align:start;width:100%;margin:7px 0;padding:10px;min-height:44px;font:inherit;border:1px solid #a9a6a6;border-radius:6px;background:#fff;color:inherit}button:focus-visible{outline:2px solid #21574c;outline-offset:2px}button.correct{background:#e4f3ed;border-color:#287c64;font-weight:bold}button.wrong{background:#fff0f0;border-color:#aa3437}#reset{width:auto;color:#21574c}small{display:block;margin-top:26px}</style><main><h1>اختبار التنسيق المتقدم (جداول البيانات)</h1><p>اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح فورًا.</p><strong id="score" aria-live="polite"></strong><button id="reset" type="button">إعادة الاختبار</button><div id="questions"></div><small>اختبار تدريبي. لا تُرسل الإجابات ولا تُحفظ.</small></main><script>
+const questions=[
+  {
+    "q": "حددت خلايا الأسعار وتريد إظهارها كعملة. ما المسار الصحيح؟",
+    "options": [
+      "إدراج، رموز، عملة",
+      "الشريط الرئيسي، مجموعة أرقام، تنسيق الرقم، العملة",
+      "مراجعة، تعليقات، عملة",
+      "عرض، تجميد الأجزاء"
+    ],
+    "correct": 1,
+    "why": "من مجموعة أرقام في الشريط الرئيسي نفتح قائمة تنسيق الرقم ونختار العملة."
+  },
+  {
+    "q": "أي تنسيق يحاذي الأرقام بعلاماتها العشرية؟",
+    "options": [
+      "العملة",
+      "النسبة المئوية",
+      "النص",
+      "المحاسبة"
+    ],
+    "correct": 3,
+    "why": "تنسيق المحاسبة يصفّ الأرقام عند العلامة العشرية لتسهيل المقارنة."
+  },
+  {
+    "q": "لاختيار نوع عرض التاريخ من نافذة «تنسيق خلايا» تضغط أولًا:",
+    "options": [
+      "توسيع في مجموعة رقم من الشريط الرئيسي",
+      "توسيع في مجموعة خط",
+      "زر دمج وتوسيط",
+      "رمز + بجانب الأوراق"
+    ],
+    "correct": 0,
+    "why": "يفتح زر توسيع في مجموعة رقم نافذة تنسيق خلايا، ومنها نختار التاريخ ثم النوع."
+  },
+  {
+    "q": "لدمج خلايا العنوان وتوسيط نصها بأمر واحد نستخدم:",
+    "options": [
+      "التفاف النص فقط",
+      "تنسيق الرسم",
+      "دمج وتوسيط من مجموعة المحاذاة",
+      "حفظ باسم"
+    ],
+    "correct": 2,
+    "why": "يجمع أمر دمج وتوسيط في مجموعة المحاذاة بين الدمج والتوسيط الأفقي."
+  },
+  {
+    "q": "ماذا تحتاج لإدراج أيقونة من مكتبة إكسل؟",
+    "options": [
+      "طابعة متصلة",
+      "اتصال بالإنترنت",
+      "حساب بريد إلكتروني",
+      "ملف PDF"
+    ],
+    "correct": 1,
+    "why": "تُفتح مكتبة الأيقونات من إدراج ← أيقونات، والوصول إليها يتطلب اتصالًا بالإنترنت."
+  },
+  {
+    "q": "كيف تضيف ورقة عمل جديدة إلى المصنف؟",
+    "options": [
+      "الضغط على رمز + بجانب علامات تبويب الأوراق",
+      "ملف ثم حفظ باسم",
+      "بزر الفأرة الأيمن ثم حذف",
+      "الشريط الرئيسي ثم تنسيق الرقم"
+    ],
+    "correct": 0,
+    "why": "يُنشئ رمز + المجاور لعلامات تبويب الأوراق ورقة عمل جديدة فورًا."
+  }
+];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const score=document.getElementById('score'), root=document.getElementById('questions');
+let answered=0, points=0;
+function update(){score.textContent=answered===questions.length?`النتيجة النهائية: ${ar(points)} من ${ar(questions.length)}`:`أجبت عن ${ar(answered)} من ${ar(questions.length)}. الإجابات الصحيحة: ${ar(points)}`;}
+function start(){answered=0;points=0;root.replaceChildren();update();questions.forEach(({q,options,correct,why},i)=>{const s=document.createElement('section'),h=document.createElement('h2'),feedback=document.createElement('p');h.textContent=`${ar(i+1)}. ${q}`;s.append(h);let locked=false;feedback.setAttribute('aria-live','polite');const buttons=options.map((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{if(locked)return;locked=true;answered++;if(k===correct)points++;buttons.forEach((x,z)=>{x.disabled=true;if(z===correct)x.classList.add('correct');else if(z===k)x.classList.add('wrong')});feedback.textContent=(k===correct?'إجابة صحيحة. ':'إجابة غير صحيحة. الصواب: '+options[correct]+'. ')+why;update()};s.append(b);return b});s.append(feedback);root.append(s)});}
+document.getElementById('reset').onclick=start;start();</script></html>
