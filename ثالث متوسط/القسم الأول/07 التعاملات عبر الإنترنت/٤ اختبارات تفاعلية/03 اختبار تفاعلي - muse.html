@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | التعاملات عبر الإنترنت</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: التعاملات عبر الإنترنت</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "الدفع الإلكتروني هو الدفع مقابل السلع أو الخدمات عبر الإنترنت بأجهزة مثل الحاسب والهاتف الذكي، ببطاقات الائتمان أو الخصم أو التحويلات المصرفية.", "options": ["الدفع نقدًا عند استلام المنتج من المتجر", "عملية الدفع مقابل السلع أو الخدمات عبر الإنترنت بواسطة أجهزة إلكترونية", "تبادل المستندات التجارية بين شركتين ورقيًا", "الترويج لعلامة تجارية عبر وسائل التواصل فقط"], "q": "ما المقصود بالدفع الإلكتروني (E-Payment)؟", "topic": "تقنيات التجارة الإلكترونية"}, {"answer": 2, "explain": "هذا تعريف التحويل الإلكتروني للأموال Electronic Fund Transfer.", "options": ["التسويق الإلكتروني", "التوزيع الرقمي", "التحويل الإلكتروني للأموال (EFT)", "إدارة المخزون"], "q": "معاملة تتم عبر شبكة محوسبة بين حسابات مختلفة في المصرف نفسه أو في مؤسسات مالية منفصلة تسمى:", "topic": "تقنيات التجارة الإلكترونية"}, {"answer": 0, "explain": "من أمثلة EDI أوامر الشراء والفواتير ومعلومات الشحن والجمارك ووثائق البضائع وتأكيدات الدفع، بدلًا من التبادل الورقي.", "options": ["أوامر الشراء والفواتير وتأكيدات الدفع", "صور المنتجات الإعلانية فقط", "كلمات مرور العملاء", "ألعاب الفيديو والكتب الإلكترونية"], "q": "أي مما يأتي مثال على مستندات تُتبادل بالتبادل الإلكتروني للبيانات (EDI)؟", "topic": "تقنيات التجارة الإلكترونية"}, {"answer": 3, "explain": "إدارة المخزون تشرف على تدفق المنتجات وتحتفظ بسجل مفصل لكل منتج داخل أو خارج من المستودع أو نقطة البيع.", "options": ["التسويق الإلكتروني", "الدفع الإلكتروني", "التوزيع الرقمي", "إدارة المخزون"], "q": "عملية الإشراف على البضائع وتدفقها من الموردين إلى المستودعات ثم إلى نقاط البيع تسمى:", "topic": "تقنيات التجارة الإلكترونية"}, {"answer": 0, "explain": "نعم، التوزيع الرقمي يوصل المحتوى الرقمي المشترى عبر التجارة الإلكترونية بطرق غير مادية.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: التوزيع الرقمي هو إيصال محتوى مثل الصوت والفيديو والكتب الإلكترونية وألعاب الفيديو عبر الإنترنت بدلًا من الأقراص الضوئية والأوراق.", "topic": "تقنيات التجارة الإلكترونية"}, {"answer": 1, "explain": "التسويق الإلكتروني هو الترويج لنشاط تجاري أو علامة تجارية ومنتجاتها عبر الإنترنت.", "options": ["إدارة المخزون", "التسويق الإلكتروني", "التحويل الإلكتروني للأموال", "التبادل الإلكتروني للبيانات"], "q": "أي تقنية هدفها زيادة الاهتمام بالمنتج والعملاء المحتملين والمبيعات عبر الإنترنت؟", "topic": "تقنيات التجارة الإلكترونية"}, {"answer": 2, "explain": "مدى منظومة دفع وطنية في المملكة تدعم عمليات الدفع عبر نقاط البيع والمتاجر الإلكترونية.", "options": ["محفظة رقمية لشركة أبل", "عملة رقمية مشفرة", "منظومة دفع وطنية سعودية تدعم الدفع عبر نقاط البيع والمتاجر الإلكترونية", "خدمة فواتير بالبريد الإلكتروني"], "q": "ما بطاقات «مدى» (mada) المذكورة في الدرس؟", "topic": "طرق الدفع الإلكتروني"}, {"answer": 0, "explain": "تتلخص فكرة NFC في لمس الهاتف لقارئ NFC، ويعمل تمامًا كالبطاقة الذكية غير التلامسية.", "options": ["بلمس الهاتف لقارئ NFC فيعمل كالبطاقة الذكية غير التلامسية", "بإرسال فاتورة إلى البريد الإلكتروني", "بمسح بصمة الإصبع على الشاشة فقط", "بتحويل الأموال عبر الشيكات الورقية"], "q": "كيف تتم فكرة الدفع عبر الهاتف بتقنية الاتصال قريب المدى (NFC)؟", "topic": "طرق الدفع الإلكتروني"}, {"answer": 3, "explain": "يخزن البرنامج المعلومات الشخصية ويوفر الأمان الرقمي والتشفير، ومكون المعلومات قاعدة بيانات لتفاصيل المستخدم.", "options": ["البطاقة والقارئ", "الحساب المصرفي والهاتف", "الاسم وعنوان الشحن", "البرنامج والمعلومات"], "q": "ما المكونان الأساسيان للمحفظة الإلكترونية؟", "topic": "طرق الدفع الإلكتروني"}, {"answer": 1, "explain": "نعم، تُربط بالحساب المصرفي أو تُستخدم كحساب مدفوع مسبقًا لتخزين الأموال.", "options": ["خطأ", "صح"], "q": "صح أم خطأ: يمكن استخدام المحفظة الإلكترونية كحساب مدفوع مسبقًا لتخزين الأموال لمعاملات مستقبلية مثل شراء تذاكر طيران.", "topic": "طرق الدفع الإلكتروني"}, {"answer": 2, "explain": "لا توجد رسوم على المشتري عند الشراء، بل تُخصم نسبة من الأموال من البائع.", "options": ["إدخال بيانات البطاقة مرة واحدة عند التسجيل", "تحويل الأموال إلى طرف ثالث بضغطة واحدة", "رسوم يدفعها المشتري عند كل عملية شراء", "الحفاظ على سرية معلومات المشتري من الاختراق"], "q": "أي مما يأتي ليس من خصائص باي بال (PayPal) الواردة في الدرس؟", "topic": "طرق الدفع الإلكتروني"}, {"answer": 3, "explain": "عند التسجيل تُشفَّر البيانات وتُرسل لخوادم أبل، وعند الدفع يُفك تشفيرها وتُحدد شبكة الدفع الخاصة بها.", "options": ["تُرسل دون حماية إلى المتجر", "تُحذف فورًا بعد التسجيل", "تُطبع على فاتورة ورقية", "تُشفَّر وتُرسل إلى خوادم أبل، وعند الدفع تُفك ويُحدد شبكة الدفع"], "q": "ماذا يحدث لبيانات بطاقة الائتمان عند تسجيلها في أبل باي؟", "topic": "طرق الدفع الإلكتروني"}, {"answer": 0, "explain": "تتكامل الخدمة مع الإشعار بالبريد ونموذج دفع إلكتروني، وتسهل إعداد التقارير وتسجيل الدفعات.", "options": ["إصدار فاتورة للعميل وإرسال إيصالها بالبريد ليدفع فورًا، مع تسجيل الدفعات في قاعدة البيانات", "الدفع بلمس الهاتف للقارئ", "تخزين المنتجات في المستودع", "الترويج للمنتجات بخصومات"], "q": "خدمة الفواتير من خلال البريد الإلكتروني تتيح للمتجر:", "topic": "طرق الدفع الإلكتروني"}, {"answer": 1, "explain": "ذكر الدرس أن عدم الوضوح يعود إلى الدعاوى والقيود القانونية حول العالم.", "options": ["لأنها لا تعمل عبر الإنترنت", "بسبب العديد من الدعاوى والقيود القانونية حول العالم", "لأنها أبطأ من الشيكات الورقية", "لأنها تحتاج إلى أجهزة خاصة"], "q": "لماذا ما يزال أثر العملات الرقمية المشفرة مثل بيتكوين على الدفع الإلكتروني غير واضح؟", "topic": "طرق الدفع الإلكتروني"}, {"answer": 2, "explain": "القفل وhttps (حرف s يعني آمن Secure) يشيران إلى حماية البيانات ببروتوكول TLS.", "options": ["خصم كبير وشحن مجاني", "تصميم ملون وصور كثيرة", "رمز قفل صغير وبدء العنوان بـ https", "نموذج اتصال فقط"], "q": "قبل إدخال معلومات حساسة في موقع متجر، ما العلامتان اللتان تبحث عنهما؟", "topic": "التعاملات الآمنة"}, {"answer": 0, "explain": "توفر المتصفحات إمكانات تشفير مدمجة مثل SSL لتشفير المعلومات المرسلة إلى الخادم.", "options": ["تشفير المعلومات التي ترسلها إلى الخادم", "تسريع تحميل صفحات المتجر", "حفظ كلمات المرور تلقائيًا", "منع الإعلانات المنبثقة"], "q": "ما وظيفة بروتوكول طبقة المقابس الآمنة (SSL) في المتصفح؟", "topic": "التعاملات الآمنة"}, {"answer": 1, "explain": "لا تُزوَّد هذه البيانات لأي جهة تطلبها بالبريد أو وسائل التواصل؛ فغالبًا ما تكون عملية احتيال.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: إذا طلبت جهة عبر البريد الإلكتروني كلمة مرورك أو بياناتك المالية، فالأصح تزويدها بها بسرعة لإتمام الطلب.", "topic": "التعاملات الآمنة"}, {"answer": 3, "explain": "لا تكشف أو تشارك كلمات المرور أو معلومات معرف المستخدم مع الآخرين.", "options": ["تثبيت آخر التحديثات وبرنامج مكافحة الفيروسات", "استخدام كلمة مرور قوية وتفعيل المصادقة المزدوجة", "تسجيل الخروج عند استخدام أجهزة عامة أو مشتركة", "مشاركة معلومات معرف المستخدم مع الآخرين"], "q": "أي إجراء من الآتي ليس من نصائح أمان التعاملات المالية في الدرس؟", "topic": "التعاملات الآمنة"}, {"answer": 3, "explain": "الاتصالات غير المشفرة يمكن التجسس عليها؛ والاتصال الآمن يمنع ذلك ويحقق النقاط الثلاث الأولى.", "options": ["منع الجهات الخارجية من الحصول على بيانات سرية", "التحقق من هوية من يريد الوصول وتبادل البيانات", "منع الأطراف المجهولة من استعراض أو تغيير معلومات غير مصرح بها", "إتاحة البيانات المالية لأي شخص يعرف كيفية التجسس"], "q": "الاتصال الآمن يجب أن يكون قادرًا على كل ما يأتي عدا:", "topic": "التعاملات الآمنة"}, {"answer": 0, "explain": "هي ليست مجرد شعارات، بل تأكيدات بانتماء الموقع لمؤسسة تجارية وأدلة على سمعتها وجدارتها بالثقة.", "options": ["عناصر تُعرض على المواقع لمساعدة العملاء على الشعور بالأمان عند قرار الشراء", "خصومات كبيرة على المنتجات الرائجة", "روابط إعلانات منبثقة", "عناوين URL تحتوي كلمات غريبة"], "q": "ما إشارات الثقة (Trust Signals)؟", "topic": "إشارات الثقة والاحتيال"}, {"answer": 1, "explain": "توضع على صفحات طلب المعلومات الحساسة، ويمكن وضعها إستراتيجيًا على صفحات المنتجات أيضًا.", "options": ["في رسائل البريد العشوائية", "على الصفحات التي تطلب معلومات حساسة مثل تفاصيل بطاقة الائتمان على صفحات الدفع", "على أغلفة المنتجات الورقية فقط", "في عناوين URL"], "q": "أين ينبغي وضع شعارات الأمان وإشارات الثقة أساسًا؟", "topic": "إشارات الثقة والاحتيال"}, {"answer": 2, "explain": "هذه إشارة ثقة تؤكد مصداقية الموقع وأمن البيانات المتبادلة خلال الشراء.", "options": ["المنتج سيصل مجانًا", "الموقع يقدم أكبر خصم", "المعاملة محمية من الاحتيال ويؤكد مصداقية الموقع وأمن البيانات", "المتجر لا يطلب إنشاء حساب"], "q": "شعار «تم التحقق بواسطة فيزا» (Verified by Visa) يشير إلى أن:", "topic": "إشارات الثقة والاحتيال"}, {"answer": 3, "explain": "من علامات الاحتيال: الخصومات العالية جدًا، والتصميم دون المستوى واللغة غير السليمة، والاتصال المحدود، وعناوين URL الغريبة.", "options": ["موقع احترافي التصميم ولغة سليمة", "عنوان URL باسم العلامة التجارية فقط ونطاق معروف", "وجود شهادات رقمية يمكن الضغط عليها للتحقق", "تخفيضات كبيرة وتصميم رديء وخيارات اتصال محدودة أو مشبوهة"], "q": "أي مما يأتي من إشارات التحذير من الاحتيال عبر الإنترنت؟", "topic": "إشارات الثقة والاحتيال"}, {"answer": 0, "explain": "الخطوات: من السلة إلى تفاصيل الشحن، ثم إضافة العنوان والضغط على تحديث (Update)، والتأكد من صحة العنوان.", "options": ["من سلة المشتريات (Cart) الانتقال إلى تفاصيل الشحن (Shipping)", "الضغط على تأكيد الطلب (Place Order)", "اختيار الدفع نقدًا عند الاستلام", "تسجيل الخروج من المتجر"], "q": "رتّب خطوات إضافة عنوانك في المتجر الافتراضي كما في الدرس: ما الخطوة الأولى؟", "topic": "الشراء من المتجر الإلكتروني"}, {"answer": 1, "explain": "نعم، الخروج بعد تقديم الطلب إجراء أمني لحماية بيانات الحساب.", "options": ["خطأ", "صح"], "q": "صح أم خطأ: بعد تقديم طلبك في المتجر الإلكتروني، تأكد من الخروج منه كإجراء أمني للبيانات المحفوظة في حسابك.", "topic": "الشراء من المتجر الإلكتروني"}, {"answer": 2, "explain": "الترتيب: التحقق من المخزون، تعريف المنتج، تجهيز الطلب، تسليمه للشحن، ثم تتبعه حتى الوصول.", "options": ["التحقق من توفر المنتج في المخزون", "تعريف المنتج بالباركود أو RFID", "تسليمه لشركة الشحن ثم تتبع حالته حتى وصوله", "إنشاء حساب العميل"], "q": "في رحلة الطلب من المتجر إلى بيت العميل (تدريب 7)، أي مرحلة تأتي بعد تجهيز الطلب داخل المستودع؟", "topic": "الشراء من المتجر الإلكتروني"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

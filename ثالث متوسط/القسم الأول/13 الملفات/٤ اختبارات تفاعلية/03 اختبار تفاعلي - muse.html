@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الملفات</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الملفات</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "البيانات المخزنة أثناء التشغيل في RAM تُفقد عند إيقاف البرنامج، فتُحفظ في ملفات على القرص الصلب أو وحدات التخزين.", "options": ["لأن RAM لا تقبل النصوص", "لأن البيانات في RAM تُفقد فور إيقاف البرنامج، أما الملفات فتحفظها على القرص لاسترجاعها لاحقًا", "لأن الملفات لا تحتاج إلى برمجة", "لأن RAM أسرع من القرص"], "q": "لماذا نحتاج إلى تخزين البيانات في ملفات بدل الاكتفاء بذاكرة الوصول العشوائي RAM؟", "topic": "لماذا الملفات والملف النصي"}, {"answer": 2, "explain": "الملف النصي سلسلة نصوص تحتوي الأحرف والأرقام والرموز، وهو من أبسط حاويات تخزين البيانات.", "options": ["قاعدة بيانات", "صورة محفوظة على القرص", "سلسلة من النصوص قد تحتوي على الأحرف والأرقام والرموز", "برنامج بلغة بايثون فقط"], "q": "ما الملف النصي (Text File)؟", "topic": "لماذا الملفات والملف النصي"}, {"answer": 0, "explain": "العمليات الأساسية هي: فتح الملف، القراءة منه، الكتابة فيه، ثم إغلاقه.", "options": ["الفتح والقراءة والكتابة والإغلاق", "الضغط وفك الضغط", "الرسم والتلوين والطباعة", "النسخ واللصق فقط"], "q": "ما العمليات الأساسية على الملفات كما وردت في الدرس؟", "topic": "لماذا الملفات والملف النصي"}, {"answer": 2, "explain": "عند الإغلاق يتأكد نظام التشغيل من انتهاء عمليات القراءة والكتابة، وتُحفظ التغييرات التي أُجريت.", "options": ["يُفتح الملف من جديد تلقائيًا", "تُمسح محتويات الملف", "يتأكد نظام التشغيل من انتهاء جميع عمليات القراءة والكتابة في الملف", "يُحذف الملف من القرص"], "q": "ماذا يحدث عند إغلاق الملف؟", "topic": "لماذا الملفات والملف النصي"}, {"answer": 0, "explain": "الصيغة العامة: <code>object = open(filename, mode)</code> حيث filename مسار الملف وmode حرف العملية.", "options": ["وسيطين: مسار الملف، والحرف الذي يمثل العملية المراد تنفيذها", "ثلاثة وسائط: الاسم والحجم واللون", "لا تأخذ وسائط", "وسيطًا واحدًا: اسم الملف"], "q": "كم وسيطًا تأخذ دالة <code>open</code> لفتح ملف في بايثون، وما هما؟", "topic": "أوضاع فتح الملف"}, {"answer": 2, "explain": "الحرف r اختصار read، ويفتح الملف للقراءة وهو الوضع الافتراضي.", "options": ["فتح الملف للكتابة", "فتح الملف للإلحاق", "فتح الملف للقراءة، وهو الوضع الافتراضي", "حذف الملف"], "q": "ماذا يعني الوضع <code>\"r\"</code> عند فتح ملف؟", "topic": "أوضاع فتح الملف"}, {"answer": 2, "explain": "الوضع w (write) يفتح ملفًا جديدًا للكتابة إن لم يوجد، وإن وُجد بنفس الاسم حذف جميع عناصره.", "options": ["يقرأ محتوياته فقط", "يغيّر اسم الملف", "يحذف جميع عناصره ويكتب من جديد", "يضيف البيانات إلى نهايته"], "q": "ماذا يفعل الوضع <code>\"w\"</code> إذا كان هناك ملف موجود بنفس الاسم؟", "topic": "أوضاع فتح الملف"}, {"answer": 1, "explain": "العبارة خاطئة؛ فالإلحاق بالوضع a يضيف البيانات إلى نهاية الملف إذا كان موجودًا.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عند استخدام عملية الإلحاق تتم إضافة البيانات إلى بداية الملف.", "topic": "أوضاع فتح الملف"}, {"answer": 3, "explain": "الحرف a اختصار append، ويُفتح به الملف لإلحاق البيانات بنهايته.", "options": ["<code>\"x\"</code>", "<code>\"w\"</code>", "<code>\"r\"</code>", "<code>\"a\"</code>"], "q": "أي وضع يُستخدم لإلحاق نص جديد بنهاية ملف موجود؟", "topic": "أوضاع فتح الملف"}, {"answer": 0, "explain": "الصيغة العامة للإغلاق هي object.close()، وتحفظ الدالة أي تغييرات أُجريت على الملف.", "options": ["<code>f.close()</code>", "<code>f = close</code>", "<code>open(f, \"close\")</code>", "<code>close(f)</code>"], "q": "ما الصيغة الصحيحة لإغلاق ملف مثّله المتغير <code>f</code>؟", "topic": "أوضاع فتح الملف"}, {"answer": 3, "explain": "دالة read تقرأ كافة محتويات الملف وتطبعها كما هي.", "options": ["قائمة بأسطر الملف", "عدد أسطر الملف", "السطر الأول فقط", "محتويات الملف كاملة بأسطرها الثلاثة"], "q": "إذا كان ملف <code>file.txt</code> يحتوي الأسطر: Welcome to Python! ثم Programming is great! ثم Let's start programming، فما ناتج <code>f = open(\"file.txt\", \"r\")</code> ثم <code>print(f.read())</code>؟", "topic": "القراءة من ملف"}, {"answer": 0, "explain": "دالة readline ترجع سطرًا واحدًا من الملف، فيمكن قراءة الملف سطرًا بسطر.", "options": ["سطرًا واحدًا من الملف في المرة الواحدة", "عدد كلمات الملف", "آخر سطر فقط", "جميع أسطر الملف في قائمة"], "q": "ماذا ترجع دالة <code>readline()</code>؟", "topic": "القراءة من ملف"}, {"answer": 1, "explain": "كل استدعاء لـ readline يقرأ السطر التالي، فيُطبع السطران الأول والثاني.", "options": ["الملف كاملًا مرتين", "Welcome to Python! ثم Programming is great!", "السطر الأخير مرتين", "السطر الأول مرتين"], "q": "في مثال file.txt، نُفّذ <code>print(f.readline())</code> مرتين متتاليتين. ما الذي يُطبع؟", "topic": "القراءة من ملف"}, {"answer": 2, "explain": "readlines ترجع جميع أسطر الملف على شكل قائمة، يصبح كل سطر عنصرًا في كائن القائمة.", "options": ["readline تقرأ كل الأسطر وreadlines تقرأ سطرًا", "لا فرق بينهما", "readline تقرأ سطرًا واحدًا، وreadlines تقرأ جميع الأسطر وترجعها في قائمة كل سطر فيها عنصر", "readlines تحذف الأسطر بعد قراءتها"], "q": "ما الفرق بين <code>readline()</code> و<code>readlines()</code>؟", "topic": "القراءة من ملف"}, {"answer": 3, "explain": "يتأكد الشرط من قراءة كافة محتوى الملف إلى نهايته، وتنتهي الحلقة بانتهاء محتوياته.", "options": ["لا تتوقف أبدًا", "بعد قراءة أول سطر", "بعد عشر دورات", "عند انتهاء محتويات الملف فلا يعود هناك سطر يُقرأ"], "q": "في مقطع قراءة الملف بحلقة <code>while line:</code> مع <code>line = f.readline()</code> داخلها، متى تتوقف الحلقة؟", "topic": "القراءة من ملف"}, {"answer": 1, "explain": "العبارة خاطئة؛ فالقراءة تخزّن البيانات في متغيرات وهياكل بيانات داخل البرنامج لمعالجتها، ولا تضيف أسطرًا للملف.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عندما تقرأ من ملف txt فإنك تضيف أسطرًا جديدة إليه.", "topic": "القراءة من ملف"}, {"answer": 0, "explain": "وضع الإلحاق a يضيف المحتوى الجديد إلى نهاية الملف، و\\n تنقل إلى سطر جديد.", "options": ["في نهاية الملف بعد النص السابق", "لا يظهر لأنه إلحاق", "في بداية الملف", "يستبدل النص السابق كله"], "q": "نُفّذ على ملف file.txt: <code>f = open(\"file.txt\", \"a\")</code> ثم <code>f.write(\"\\nThis is the new text.\")</code>. أين يظهر النص الجديد؟", "topic": "الكتابة والإلحاق"}, {"answer": 3, "explain": "يُستخدم \\n للانتقال إلى سطر جديد داخل الملف.", "options": ["لقراءة سطر", "لإغلاق الملف", "لحذف سطر", "للانتقال إلى سطر جديد"], "q": "ماذا يُستخدم الرمز <code>\\n</code> عند الكتابة في ملف؟", "topic": "الكتابة والإلحاق"}, {"answer": 0, "explain": "العبارة صحيحة؛ فالكتابة بـ w تستبدل الملف إذا كان موجودًا سابقًا، كما في مثال حذف النص السابق.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عملية الكتابة بالوضع w تستبدل النص الموجود داخل الملف.", "topic": "الكتابة والإلحاق"}, {"answer": 0, "explain": "تُكتب Riyadh ثم ينتقل \\n إلى سطر جديد فتُكتب 2023، كما في تدريب الكتاب.", "options": ["Riyadh في سطر و2023 في السطر التالي", "Riyadh2023 في سطر واحد", "الملف فارغ", "2023 فقط"], "q": "ما محتويات الملف بعد تنفيذ: <code>f = open(\"file.txt\", \"w\")</code> ثم <code>f.write(\"Riyadh\")</code> ثم <code>f.write(\"\\n2023\")</code> ثم قراءته وطباعته؟", "topic": "الكتابة والإلحاق"}, {"answer": 1, "explain": "readlines ترجع الأسطر في قائمة محتفظة برمز \\n في نهاية كل سطر.", "options": ["<code>['Riyadh', 'Jeddah', 'Abha', 'Dammam']</code>", "<code>['Riyadh\\n', 'Jeddah\\n', 'Abha\\n', 'Dammam\\n']</code>", "<code>4</code>", "<code>Riyadh Jeddah Abha Dammam</code>"], "q": "أُنشئ ملف cities.txt وكُتبت فيه المدن Riyadh وJeddah وAbha وDammam كلٌّ متبوعة بـ <code>\\n</code>. ما ناتج <code>print(f.readlines())</code>؟", "topic": "تطبيقات: المدن والبحث"}, {"answer": 2, "explain": "لاستخدام دوال القائمة يجب إزالة حرف \\n، فتستبدله دالة replace بمساحة فارغة.", "options": ["حذف اسم المدينة", "إضافة سطر جديد", "استبدال رمز \\n بمساحة فارغة لإزالته من اسم المدينة قبل إضافته للقائمة", "تحويل الاسم إلى عدد"], "q": "في مثال تخزين أسطر cities.txt في قائمة، ما وظيفة الأمر <code>c = city.replace(\"\\n\", \"\")</code>؟", "topic": "تطبيقات: المدن والبحث"}, {"answer": 1, "explain": "تُستخدم readlines للبحث عن كلمة معينة وإحصاء مرات ظهورها، وتجمع count ظهورها في كل سطر.", "options": ["حذف الكلمة من السطر", "إحصاء عدد مرات ظهور الكلمة المطلوبة في السطر", "عدّ أسطر الملف", "طباعة السطر"], "q": "في مثال البحث في ملف Riyadh.txt، ما وظيفة الأمر <code>nb = line.count(word)</code>؟", "topic": "تطبيقات: المدن والبحث"}, {"answer": 3, "explain": "الدرجات تُقرأ كنصوص، فيُحوَّل النص إلى عدد صحيح قبل حساب المجموع والمعدل.", "options": ["لتحويل العدد إلى نص", "لطباعة الدرجة", "لحذف الدرجة من الملف", "لتحويل النص المقروء إلى عدد صحيح يمكن جمعه"], "q": "في مثال درجات الطالب، لماذا يُستخدم الأمر <code>gradeInt = int(grade)</code> بعد قراءة الدرجة من الملف؟", "topic": "تطبيقات: درجات الطالب"}, {"answer": 1, "explain": "مجموع الدرجات الخمس 453، والمعدل = المجموع ÷ العدد = 453 ÷ 5 = 90.6.", "options": ["المجموع 443 والمعدل 88.6", "المجموع 453 والمعدل 90.6", "المجموع 98 والمعدل 90.6", "المجموع 453 والمعدل 85"], "q": "درجات الطالب في ملف grades.txt هي 85 و90 و93 و87 و98. ما المجموع والمعدل اللذان يطبعهما البرنامج؟", "topic": "تطبيقات: درجات الطالب"}, {"answer": 1, "explain": "يُحوَّل المجموع والمعدل إلى نصوص للكتابة، ويُعاد فتح الملف بالإلحاق لإضافة المحتوى الجديد إلى نهايته.", "options": ["لتحويل الملف إلى قائمة", "لأن write تكتب نصوصًا، والإلحاق يضيف النتيجتين إلى نهاية الملف دون حذف الدرجات", "لأن الوضع a يقرأ الملف فقط", "لأن str تحذف الدرجات القديمة"], "q": "قبل إضافة المجموع والمعدل إلى نهاية ملف grades.txt، لماذا يُحوَّلان بـ <code>str()</code> ويُفتح الملف بالوضع <code>\"a\"</code>؟", "topic": "تطبيقات: درجات الطالب"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

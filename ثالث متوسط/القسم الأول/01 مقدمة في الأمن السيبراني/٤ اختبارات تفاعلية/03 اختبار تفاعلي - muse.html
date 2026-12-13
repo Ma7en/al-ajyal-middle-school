@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | مقدمة في الأمن السيبراني</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: مقدمة في الأمن السيبراني</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "الأمن السيبراني هو جميع الممارسات لحماية المعلومات من الوصول غير المصرح به بقصد الاستخدام غير المشروع أو التعديل أو الإتلاف أو النسخ أو التزوير.", "options": ["تسريع أجهزة الحاسب والشبكات", "حماية أجهزة الحاسب والشبكات والبرامج والبيانات من الوصول غير المصرح به", "إنشاء المواقع الإلكترونية وتطويرها", "تخزين البيانات على الإنترنت فقط"], "q": "ما المقصود بالأمن السيبراني <code>Cybersecurity</code>؟", "topic": "مفهوم الأمن السيبراني وأهميته"}, {"answer": 2, "explain": "كلما زادت أهمية المعلومات وكثر من يحتاجون الوصول إليها باستمرار، زادت عرضتها لهجمات القرصنة لسرقتها أو حجبها.", "options": ["لأن أجهزة الحاسب أصبحت أرخص", "لأن عدد المواقع الإلكترونية يتناقص", "لزيادة أهمية البيانات على الشبكة وضرورة توافرها دون انقطاع وكثرة مستخدميها", "لأن كلمات المرور لم تعد مستخدمة"], "q": "لماذا تزداد أهمية الأمن السيبراني باستمرار؟", "topic": "مفهوم الأمن السيبراني وأهميته"}, {"answer": 0, "explain": "عناصر المثلث الثلاثة هي السرية <code>Confidentiality</code> والتكامل <code>Integrity</code> والتوافر <code>Availability</code>.", "options": ["صح", "خطأ"], "q": "يهدف مثلث الحماية <code>CIA Triad</code> إلى حماية متوازنة للمعلومات من حيث سريتها وتكاملها وتوافرها.", "topic": "مثلث الحماية CIA"}, {"answer": 3, "explain": "السرية تعني أن يطلع على البيانات الأشخاص المعنيون والمصرح لهم فقط.", "options": ["التوافر", "التكامل", "التنوع", "السرية"], "q": "إتاحة البيانات للأشخاص المعنيين بها فقط والمسموح لهم بالاطلاع عليها، باستخدام اسم المستخدم وكلمة المرور وقوائم الصلاحيات، هو مفهوم:", "topic": "مثلث الحماية CIA"}, {"answer": 2, "explain": "التكامل هو الحفاظ على دقة وصحة المعلومات وعدم تعديلها إلا من المخولين، ومن أساليبه الأذونات والصلاحيات والتشفير.", "options": ["التوافر", "السرية", "التكامل", "الجاهزية العالية"], "q": "غيّر شخص غير مخوّل درجات الطلاب في نظام المدرسة دون إذن. أي عنصر من عناصر مثلث الحماية انتُهك أساسًا؟", "topic": "مثلث الحماية CIA"}, {"answer": 0, "explain": "التوافر هو ضمان الوصول للمعلومات في الوقت المناسب بطريقة موثوقة، ويدعمه النسخ الاحتياطي وسلامة الأجهزة المستضيفة وتحديثات النظام.", "options": ["النسخ الاحتياطي وتحديثات النظام وتحسين كفاءة الشبكة", "حذف النسخ الاحتياطية", "إيقاف الخوادم في أوقات الذروة", "منع جميع المستخدمين من الوصول نهائيًا"], "q": "أي إجراء مما يأتي يدعم توافر البيانات والمعلومات؟", "topic": "مثلث الحماية CIA"}, {"answer": 1, "explain": "في الاحتيال الإلكتروني يتقمص المجرم دور جهة موثوقة للحصول على معلومات شخصية ككلمات المرور المصرفية، غالبًا عبر مواقع تقلد المواقع الرسمية.", "options": ["المضايقات عبر الإنترنت", "الاحتيال الإلكتروني <code>Phishing Scams</code>", "انتهاك الخصوصية", "حجب الخدمات"], "q": "وصلتك رسالة تبدو من بنكك تطلب كلمة المرور المصرفية عبر موقع يقلد موقع البنك الرسمي. ما نوع هذه الجريمة؟", "topic": "الجرائم الإلكترونية"}, {"answer": 3, "explain": "سرقة الهوية هي انتحال شخصية الضحية باستخدام بياناته المسروقة لإجراء معاملات مالية أو أعمال غير قانونية.", "options": ["التسلل الإلكتروني", "المضايقات عبر الإنترنت", "الاحتيال الإلكتروني", "سرقة الهوية <code>Identity Theft</code>"], "q": "بعد سرقة بياناتك الشخصية، انتحل محتال شخصيتك وأجرى معاملات مالية باسمك. تُسمى هذه الجريمة:", "topic": "الجرائم الإلكترونية"}, {"answer": 2, "explain": "تشمل المضايقات عبر الإنترنت التهديدات والمشاركات المسيئة عبر البريد والرسائل الفورية ووسائل التواصل الاجتماعي.", "options": ["سرقة هوية", "انتهاكًا للخصوصية", "مضايقات عبر الإنترنت <code>Online Harassment</code>", "هجوم وسيط"], "q": "التهديدات عبر البريد الإلكتروني أو الرسائل الفورية أو المشاركات المسيئة في وسائل التواصل الاجتماعي تُعد:", "topic": "الجرائم الإلكترونية"}, {"answer": 0, "explain": "يصيب المتسللون أجهزة ضحاياهم ببرامج ضارة كمسجل المفاتيح لتتبع نشاطهم وجمع بياناتهم الخاصة دون علمهم.", "options": ["التسلل الإلكتروني <code>Cyberstalking</code>", "حجب الخدمات الموزع", "سرقة الهوية", "انتحال أسماء النطاقات"], "q": "برنامج <code>keylogger</code> الذي يسجل أزرار لوحة المفاتيح سرًا لمراقبة نشاط الضحية يرتبط بجريمة:", "topic": "الجرائم الإلكترونية"}, {"answer": 3, "explain": "انتهاك الخصوصية هو التطفل على الحياة الشخصية لشخص آخر، كاختراق جهازه أو قراءة بريده أو مراقبة أنشطته عبر الإنترنت.", "options": ["تحديث نظام التشغيل", "استخدام جدار الحماية", "النسخ الاحتياطي الدوري", "اختراق جهاز شخص وقراءة بريده الإلكتروني ومراقبة أنشطته"], "q": "أي مما يأتي يُعد انتهاكًا للخصوصية <code>Invasion of privacy</code>؟", "topic": "الجرائم الإلكترونية"}, {"answer": 1, "explain": "الاختراق الأمني هو تجاوز طرف غير مصرح به لتدابير الحماية، واختراق البيانات نتيجة له قد تؤدي لسرقة حسابات ومعلومات شخصية وبطاقات ائتمان.", "options": ["لا يوجد أي فرق بينهما", "اختراق البيانات يحدث كنتيجة للاختراق الأمني الذي يتجاوز تدابير الحماية للوصول إلى مناطق محمية", "الاختراق الأمني يحدث دائمًا بعد اختراق البيانات", "اختراق البيانات يقتصر على الأجهزة الشخصية فقط"], "q": "ما الفرق الجوهري بين الاختراق الأمني واختراق البيانات؟", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 2, "explain": "يميل المستخدمون لاستخدام نفس كلمة المرور في حسابات متعددة، فإذا سُرقت في اختراق نظام واحد تعرضت بقية الأنظمة للخطر.", "options": ["لأن كلمة المرور الواحدة أبطأ في تسجيل الدخول", "لأن المواقع تمنع تكرار كلمة المرور", "حتى لا تؤدي سرقة كلمة المرور في اختراق أحد الأنظمة إلى اختراق حساباتك الأخرى", "لتقليل حجم البيانات المخزنة"], "q": "لماذا يُنصح باستخدام كلمات مرور مختلفة لحساباتك المتعددة؟", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 0, "explain": "يهدف هجوم حجب الخدمات إلى تعطيل توفر مورد شبكة كموقع إلكتروني أو خادم بإغراقه بحركة المرور.", "options": ["صح", "خطأ"], "q": "هجوم حجب الخدمات <code>DoS</code> هو إغراق موقع أو خادم مستهدف بحركة المرور من جهاز حاسب واحد أو شبكة واحدة لجعله غير متاح للمستخدمين.", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 3, "explain": "هجوم حجب الخدمات الموزع إصدار أكثر تقدمًا يستخدم مصادر متعددة لحركة المرور، مما يصعّب منع الهجوم.", "options": ["أنه يستخدم جهازًا واحدًا فقط", "أنه لا يستهدف الخوادم", "أنه يعتمد على كلمات المرور", "أنه يستخدم أجهزة أو شبكات عديدة فيبدو الهجوم قادمًا من مواقع متعددة"], "q": "ما الذي يجعل هجوم حجب الخدمات الموزع <code>DDoS</code> أصعب في الدفاع ضده من هجوم <code>DoS</code>؟", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 1, "explain": "يجلس المهاجم في منتصف الاتصال ويمكنه قراءة الرسائل أو تعديلها أو إدخال رسائل جديدة لسرقة معلومات حساسة أو نشر برامج ضارة، ويُخفف منه بالتشفير والمصادقة.", "options": ["إغراق الخادم بحركة المرور", "التطفل بين اتصال المستخدم والتطبيق متظاهرًا بأنه الطرف الآخر لقراءة الرسائل أو تعديلها", "سرقة الجهاز ماديًا", "حذف ملفات تعريف الارتباط"], "q": "في هجوم الوسيط <code>Man-in-the-middle</code> يقوم المهاجم بـ:", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 2, "explain": "في انتحال أسماء النطاقات يعترض المهاجم استعلامات نظام اسم النطاق ويغيرها ليحوّل الضحايا إلى موقع ضار بدل الموقع المقصود.", "options": ["التنصت على الواي فاي", "التصيد الاحتيالي للبريد الإلكتروني", "انتحال أسماء النطاقات <code>DNS spoofing</code>", "حجب الخدمات"], "q": "كتبت عنوان موقع مدرستك فوصلك إلى موقع ضار لأن المهاجم اعترض استعلامات <code>DNS</code> وغيّرها. ما اسم هذا الهجوم؟", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 0, "explain": "التنصت على الواي فاي من أمثلة هجوم الوسيط، إذ يعترض المهاجم حركة مرور الشبكة غير المشفرة عبر نقطة وصول خادعة.", "options": ["التنصت على الواي فاي <code>WiFi eavesdropping</code>", "سرقة الهوية", "المضايقات عبر الإنترنت", "هجوم حجب الخدمات الموزع"], "q": "أنشأ مهاجم نقطة وصول واي فاي خادعة تبدو شرعية، فاتصل بها ضحايا واعترض حركة مرورهم غير المشفرة. هذا مثال على:", "topic": "الاختراق والهجمات الإلكترونية"}, {"answer": 3, "explain": "يحجب جدار الحماية المتسللين والنشاطات الضارة ويقنن البيانات المسموح بمرورها إلى جهازك، وقد يكون برنامجًا أو جهازًا خارجيًا في الشبكة.", "options": ["تسريع اتصال الإنترنت", "حفظ كلمات المرور مشفرة", "إنشاء النسخ الاحتياطية", "التحكم في حركة مرور البيانات الواردة والصادرة بتحليل حزم البيانات وتحديد السماح بمرورها من عدمه"], "q": "ما وظيفة جدار الحماية <code>Firewall</code>؟", "topic": "الوقاية من الجرائم الإلكترونية"}, {"answer": 1, "explain": "يقلل تحديث البرمجيات خطر برمجيات الاختراق وخاصة المعتمدة على ابتزاز المستخدم، بإزالة الثغرات الأمنية الحرجة.", "options": ["لأنه يزيد حجم التخزين", "لأنه يزيل الثغرات الأمنية الحرجة التي قد يستخدمها المتسللون للوصول إلى الأجهزة", "لأنه يلغي الحاجة إلى كلمات المرور", "لأنه يمنع انقطاع التيار الكهربائي"], "q": "لماذا يُعد التحديث الدوري لنظام التشغيل والتطبيقات من أهم حلول الأمن السيبراني؟", "topic": "الوقاية من الجرائم الإلكترونية"}, {"answer": 2, "explain": "يتطلب التحقق الثنائي طريقة إضافية كرمز التعريف الشخصي أو بصمة الإصبع أو رمز من تطبيق الهاتف، والمتعدد يتطلب أكثر من طريقتين.", "options": ["التواصل الرقمي الحذر", "النسخ الاحتياطي", "التحقق الثنائي أو المتعدد <code>Multi-factor Authentication</code>", "جدار الحماية"], "q": "سجلت دخولك باسم المستخدم وكلمة المرور، ثم طُلب منك رمز من تطبيق هاتفك الذكي. ما اسم هذه الطريقة؟", "topic": "الوقاية من الجرائم الإلكترونية"}, {"answer": 0, "explain": "احتفظ بثلاث نسخ على نوعين من الوسائط كالقرص المحلي والخارجي ونسخة خارجية أو سحابية، فاستعادة آخر نسخة هي وسيلة استرجاع البيانات عند الإصابة بالبرمجيات الضارة.", "options": ["ثلاث نسخ على نوعين مختلفين من وسائط التخزين، إحداها خارجية أو سحابية", "نسخة واحدة على القرص نفسه", "نسختان على القرص الصلب المحلي فقط", "لا حاجة لأي نسخة ما دام الجهاز يعمل"], "q": "وفق قاعدة النسخ الاحتياطي في الدرس، كم نسخة من بياناتك ينبغي الاحتفاظ بها وكيف؟", "topic": "الوقاية من الجرائم الإلكترونية"}, {"answer": 3, "explain": "يُنصح بتجنب الواي فاي العام دون <code>VPN</code> تشفّر حركة نقل البيانات بين الجهاز وخادمها، ويوصى بالشبكة الخلوية عند غيابها.", "options": ["الاتصال بها مباشرة وإدخال بياناتك المصرفية", "مشاركة كلمة مرورك مع الآخرين", "إيقاف برنامج مكافحة الفيروسات", "استخدام شبكة افتراضية خاصة <code>VPN</code> لتشفير حركة البيانات، أو الشبكة الخلوية عند عدم توفرها"], "q": "أنت في مقهى ولا توجد إلا شبكة واي فاي عامة. ما التصرف الأكثر أمانًا وفق الدرس؟", "topic": "الوقاية من الجرائم الإلكترونية"}, {"answer": 1, "explain": "تشمل المعلومات الشخصية أيضًا أرقام بطاقات الائتمان والحسابات المصرفية وغيرها مما يمكن استخدامه للسرقة أو انتحال الشخصية، وحمايتها تقلل خطر سرقة الهوية.", "options": ["صح", "خطأ"], "q": "تقتصر المعلومات الشخصية التي يجب حمايتها على الاسم الكامل والعنوان ورقم الهاتف وتاريخ الميلاد فقط.", "topic": "الوقاية من الجرائم الإلكترونية"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | إنشاء قواعد البيانات</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: إنشاء قواعد البيانات</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "كبائع التجزئة عبر الإنترنت الذي يخزن معلومات عملائه وطلباتهم وعناوين الشحن وتفاصيل الدفع بطريقة منظمة ومترابطة.", "options": ["ملف واحد يحتوي صورًا فقط", "برنامج لمعالجة النصوص", "جدول ورقي لحفظ الدرجات", "مجموعة من البيانات المخزنة بشكل منظم ومترابط يسمح بالوصول إليها وتعديلها وإدارتها بسهولة"], "q": "ما قاعدة البيانات <code>Database</code>؟", "topic": "مفاهيم قواعد البيانات ومجالاتها ومزاياها"}, {"answer": 1, "explain": "يسهّل النظام الوصول للمعلومات واسترجاعها ومعالجتها بسرعة، ويمنع وصول غير المصرح لهم، ويوفر النسخ الاحتياطي لحماية البيانات من الضياع.", "options": ["جهاز تخزين خارجي", "برنامج مصمم لإنشاء قواعد البيانات وإدارتها يعمل واجهة بين قاعدة البيانات والتطبيقات أو المستخدم الأخير", "نوع من أنواع البيانات", "جدول داخل قاعدة البيانات"], "q": "ما نظام إدارة قواعد البيانات <code>DBMS</code>؟", "topic": "مفاهيم قواعد البيانات ومجالاتها ومزاياها"}, {"answer": 0, "explain": "السجل مجموعة من الحقول تحتوي بيانات خاصة بعنصر معين، أما الحقل فيشبه الحاوية ويحتوي نوعًا معينًا من البيانات كاسم الشخص أو عمره.", "options": ["سجلًا", "حقلًا", "جدولًا", "مفتاحًا أجنبيًا"], "q": "في جدول بيانات الطلبة، الصف الذي يحتوي رقم الطالب واسمه وعائلته وصفه الدراسي ورقم فصله لطالب واحد يُسمى:", "topic": "مفاهيم قواعد البيانات ومجالاتها ومزاياها"}, {"answer": 2, "explain": "تُستخدم أيضًا في المؤسسات التعليمية لحفظ سجلات الطلبة، وفي البنوك لبيانات العملاء وودائعهم، وفي إدارة المرور لملفات السيارات والحوادث، وفي التجارة الإلكترونية لكتالوجات المنتجات والطلبات والشحن.", "options": ["لتصميم شعارات المستشفى", "لتشغيل الأجهزة الطبية مباشرة", "لحفظ سجلات المرضى وملفات الأطباء وملفات الأجهزة الطبية", "لإرسال الرسائل النصية فقط"], "q": "كيف تُستخدم قواعد البيانات في المستشفيات والمراكز الصحية؟", "topic": "مفاهيم قواعد البيانات ومجالاتها ومزاياها"}, {"answer": 3, "explain": "من المزايا أيضًا حفظ كم كبير من البيانات في مساحة قليلة، وحماية وتأمين البيانات، ومشاركتها بين المستخدمين، وتوفير الوقت بإنشاء التقارير وجدولتها تلقائيًا.", "options": ["زيادة الأخطاء عند إدخال البيانات", "الحاجة إلى مساحة تخزينية كبيرة", "صعوبة البحث عن البيانات", "تقليل الأخطاء بخاصية التحقق من صحة البيانات المدخلة، مع سهولة البحث والإضافة والتعديل والحذف"], "q": "أي مما يأتي من مزايا استخدام قاعدة البيانات؟", "topic": "مفاهيم قواعد البيانات ومجالاتها ومزاياها"}, {"answer": 1, "explain": "المراحل الست: تحديد المتطلبات، ثم تحليلها، ثم التصميم، ثم الإنشاء، ثم الاختبار، ثم الصيانة بالنسخ الاحتياطي ومراقبة الأداء وتحديث البنية.", "options": ["صيانة قاعدة البيانات", "تحديد المتطلبات: الغرض من القاعدة والبيانات المراد تخزينها والمستفيدون والمستخدمون", "اختبار قاعدة البيانات", "إنشاء الجداول في أكسس مباشرة"], "q": "ما أول مرحلة في بناء قاعدة بيانات مدرسة لحفظ بيانات الطلبة ودرجاتهم؟", "topic": "مراحل البناء وإنشاء الجداول في أكسس"}, {"answer": 0, "explain": "يبدأ التخطيط الجيد على الورق بعد جمع المتطلبات وتحليلها، ويوضح التصميم كيفية تجميع وربط بيانات الحقول في الجداول، مما يوفر الكثير من الوقت.", "options": ["مرحلة تصميم قاعدة البيانات", "مرحلة تحديد المتطلبات", "مرحلة الصيانة", "مرحلة الاختبار"], "q": "في أي مرحلة تُنشأ مخططات الجداول والحقول وكيفية ربط الجداول ببعضها قبل التنفيذ في البرنامج؟", "topic": "مراحل البناء وإنشاء الجداول في أكسس"}, {"answer": 2, "explain": "يوجد تشابه بين البرنامجين، لكن الفرق الرئيس في إمكانات أكسس من جداول متعددة مرتبطة بعلاقات وأدوات الاسترجاع والإدارة والعرض.", "options": ["أكسس لا يحتوي جداول", "إكسل ينشئ علاقات بين جداول متعددة", "أكسس يتيح إنشاء جداول متعددة مرتبطة بعلاقات وأدوات لاسترجاع البيانات وإدارتها كالاستعلامات والتقارير", "لا يوجد أي تشابه بينهما"], "q": "ما الفرق الرئيس بين مايكروسوفت أكسس <code>Microsoft Access</code> ومايكروسوفت إكسل <code>Microsoft Excel</code> وفق الدرس؟", "topic": "مراحل البناء وإنشاء الجداول في أكسس"}, {"answer": 3, "explain": "بعد فتح أكسس اختر قاعدة بيانات فارغة من قائمة جديد، واكتب اسمًا لها في صندوق الاسم، ثم اضغط إنشاء.", "options": ["نموذج فارغ", "تقرير فارغ", "استعلام فارغ", "قاعدة بيانات فارغة <code>Blank Database</code> ثم كتابة الاسم والضغط على إنشاء <code>Create</code>"], "q": "لإنشاء قاعدة بيانات جديدة في أكسس، ما الاختيار الصحيح من قائمة جديد <code>New</code>؟", "topic": "مراحل البناء وإنشاء الجداول في أكسس"}, {"answer": 1, "explain": "بعد إنشاء القاعدة يعرض أكسس جدولًا فارغًا باسم جدول1، وتستخدم طريقة عرض التصميم لإنشاء الجدول والتبديل لورقة البيانات لإدخال البيانات، ويمكن إضافة البيانات مباشرة في ورقة البيانات فيهيكل البرنامج الجدول مبدئيًا.", "options": ["طريقة عرض ورقة البيانات ثم طريقة عرض التصميم", "طريقة عرض التصميم <code>Design View</code> لتعريف الحقول، ثم طريقة عرض ورقة البيانات <code>Datasheet View</code> لإدخال البيانات", "معالج النماذج ثم التقارير", "العلاقات ثم الاستعلامات"], "q": "أردت تعريف أسماء الحقول وأنواع بياناتها في جدول، ثم إدخال البيانات فيه. ما الطريقتان المناسبتان على الترتيب؟", "topic": "مراحل البناء وإنشاء الجداول في أكسس"}, {"answer": 0, "explain": "النص القصير يصل إلى 255 حرفًا كاسم المادة، أما النص الطويل فيتجاوز طوله 255 حرفًا.", "options": ["نص طويل", "نص قصير", "نعم/لا", "ترقيم تلقائي"], "q": "حقل «ملف إنجاز الطالب» سيحتوي فقرة تتجاوز 255 حرفًا. ما نوع البيانات المناسب؟", "topic": "أنواع البيانات وخصائص الحقول"}, {"answer": 2, "explain": "أما الرقم فللبيانات الرقمية المستخدمة في العمليات الحسابية، وتاريخ/وقت للتاريخ والوقت، ونعم/لا للبيانات المنطقية <code>Boolean</code>.", "options": ["حساب مجموع الدرجات", "تخزين التواريخ والأوقات", "تزويد كل سجل بقيمة فريدة تميزه عن غيره، ويشيع استخدامه كمفتاح أساسي للجدول", "تخزين بيانات منطقية نعم/لا"], "q": "ما فائدة نوع البيانات ترقيم تلقائي <code>AutoNumber</code>؟", "topic": "أنواع البيانات وخصائص الحقول"}, {"answer": 3, "explain": "نوع نعم/لا مخصص للبيانات المنطقية مثل نعم/لا.", "options": ["نص طويل", "رقم", "تاريخ/وقت", "نعم/لا <code>Boolean</code>"], "q": "حقل «هل الطالب ناجح؟» قيمته إما نعم أو لا فقط. ما نوع بياناته؟", "topic": "أنواع البيانات وخصائص الحقول"}, {"answer": 1, "explain": "الحقل المطلوب لا يمكن تركه فارغًا، وفرضه يضمن تكامل البيانات ويمنع الأخطاء والتناقضات، وتظهر رسالة «يجب إدخال قيمة في الحقل».", "options": ["يُحفظ السجل فارغًا", "يعرض أكسس رسالة خطأ ويمنع حفظ السجل حتى يُكمل الحقل المطلوب", "يُحذف الجدول", "يُملأ الاسم تلقائيًا برقم"], "q": "ضبطت خاصية مطلوب <code>Required</code> لحقل الاسم على نعم، ثم حاولت حفظ سجل دون تعبئة الاسم. ماذا يحدث؟", "topic": "أنواع البيانات وخصائص الحقول"}, {"answer": 0, "explain": "من خصائص الحقل أيضًا حجم الحقل لتعيين أقصى حجم للبيانات، والتنسيق لعرض النصوص والأرقام والتواريخ، والقيمة الافتراضية التي تُعيّن تلقائيًا عند إضافة سجل جديد.", "options": ["قاعدة التحقق من الصحة", "القيمة الافتراضية", "حجم الحقل", "التنسيق"], "q": "شرط «ألا تزيد درجة الطالب عن 50» الذي يجب أن يتحقق عند إدخال قيمة جديدة في حقل الدرجة يُسمى:", "topic": "أنواع البيانات وخصائص الحقول"}, {"answer": 2, "explain": "يعتمد اختيار المفتاح الأساسي <code>Primary Key</code> على خصائص البيانات وقيودها، ويضمن أن يكون لكل سجل قيمة فريدة قابلة للتحديد.", "options": ["لأنه طويل", "لأنه يحتوي أحرفًا", "لأنه فريد، فلا يمكن لشخصين أن يكون لهما نفس رقم السجل المدني", "لأنه يتغير كل سنة"], "q": "لماذا يُعد رقم السجل المدني مفتاحًا أساسيًا جيدًا في جدول العملاء؟", "topic": "المفاتيح والعلاقات"}, {"answer": 3, "explain": "المفتاح الأجنبي حقل أو مجموعة حقول قيمته ونوعه مطابقان لمفتاح أساسي في جدول آخر ويُستخدم في الربط بين الجداول، ولربط حقلين يجب توافق نوع بياناتهما.", "options": ["حقلًا مطلوبًا", "ترقيمًا تلقائيًا", "قاعدة تحقق", "مفتاحًا أجنبيًا <code>Foreign Key</code>"], "q": "حقل «رقم الطالب» في جدول درجات الطلبة قيمته مطابقة لقيمة المفتاح الأساسي في جدول بيانات الطلبة ويُستخدم للربط بينهما. يُسمى هذا الحقل:", "topic": "المفاتيح والعلاقات"}, {"answer": 1, "explain": "علاقة رأس بأطراف هي الأكثر استخدامًا، وفيها يقابل السجل الواحد في الجدول الرئيس أكثر من سجل في الجدول المرتبط، والعكس غير صحيح.", "options": ["رأس برأس", "رأس بأطراف <code>one-to-many</code>", "أطراف بأطراف", "لا توجد علاقة"], "q": "كل معلم يعمل في مدرسة واحدة فقط، بينما يعمل بالمدرسة الواحدة أكثر من معلم. ما نوع العلاقة بين المدارس والمعلمين؟", "topic": "المفاتيح والعلاقات"}, {"answer": 0, "explain": "في علاقة رأس برأس يرتبط كل سجل في الجدول الأول بسجل واحد فقط في الثاني ويتساوى عدد السجلات، كعلاقة جدول الطالب بجدول البيانات الطبية.", "options": ["رأس برأس <code>one-to-one</code>", "رأس بأطراف", "أطراف بأطراف", "علاقة استعلام"], "q": "لكل معلم رقم وظيفي واحد خاص به، وكل رقم وظيفي يخص معلمًا واحدًا. ما نوع هذه العلاقة؟", "topic": "المفاتيح والعلاقات"}, {"answer": 2, "explain": "علاقة أطراف بأطراف قليلة الاستخدام، ويمثل كل صف في جدول الوصلات اقترانًا واحدًا بين سجلين من الجدولين.", "options": ["رأس برأس دون جدول إضافي", "رأس بأطراف بمفتاح أساسي واحد", "أطراف بأطراف <code>many-to-many</code> وتحتاج جدول وصلات كجدول المعلمين_الطلبة يربط الجدولين بمفاتيحهما الأساسية كمفاتيح خارجية", "لا يمكن تنفيذها في أكسس"], "q": "يمكن للطالب أخذ العديد من الدورات التدريبية، ويمكن أن تضم الدورة العديد من الطلبة. ما نوع العلاقة وما حل تنفيذها؟", "topic": "المفاتيح والعلاقات"}, {"answer": 3, "explain": "يضمن فرض التكامل المرجعي وجود قيمة المفتاح الخارجي كقيمة مفتاح أساسي في جدول آخر، فيمنع إدخال البيانات غير الصالحة أو حذفها بما يسبب تناقضات.", "options": ["يُحذف الطالب ودرجاته دائمًا", "تُحذف جميع الجداول", "يتحول رقم الطالب إلى نص", "لا يمكن حذف سجل الطالب لوجود سجلات مرتبطة به، بينما يمكن حذف سجل من جدول الدرجات لأنه ثانوي"], "q": "فعّلت فرض التكامل المرجعي <code>Enforce Referential Integrity</code>، ثم حاولت حذف سجل طالب له درجات مرتبطة في جدول درجات الطلبة. ماذا يحدث؟", "topic": "المفاتيح والعلاقات"}, {"answer": 1, "explain": "أما تتالي تحديث الحقول المرتبطة <code>Cascade Update Related Fields</code> فيحدّث الحقول ذات الصلة في جدول آخر تلقائيًا عندما يتغير شيء في أحد الجداول.", "options": ["منع حذف أي سجل", "عند حذف سجل في جدول واحد يحذف أكسس تلقائيًا أي سجلات مرتبطة به في جدول آخر", "تحديث الحقول المرتبطة تلقائيًا عند تغييرها", "إنشاء نسخة احتياطية قبل الحذف"], "q": "ما وظيفة خيار تتالي حذف السجلات المرتبطة <code>Cascade Delete Related Records</code>؟", "topic": "المفاتيح والعلاقات"}, {"answer": 0, "explain": "تسهّل النماذج إدخال البيانات وتعديلها وحذفها والبحث عنها، أما الاستعلامات فتسترجع البيانات من جدول أو أكثر وفق معايير يحددها المستخدم، والتقارير تعرض البيانات وتنسقها وتطبعها.", "options": ["صح", "خطأ"], "q": "النموذج <code>Form</code> واجهة رسومية تمكّن المستخدم من إدخال البيانات وتحريرها وعرضها في قاعدة البيانات، بينما الاستعلامات لاسترجاع البيانات وفق معايير والتقارير لعرضها وتنسيقها وطباعتها.", "topic": "النماذج وإدارة السجلات"}, {"answer": 2, "explain": "لأن حقل رقم المادة ترقيم تلقائي، فعند حذف سجل لن يُحذف رقم مادته من التسلسل، والسجل الجديد التالي بعد حذف رقم 4 سيكون برقم 5.", "options": ["4، لأن الرقم يُعاد استخدامه", "3", "5، لأن رقم المادة المحذوف لا يُستخدم مجددًا", "1، لأن الترقيم يبدأ من جديد"], "q": "حقل رقم المادة من نوع ترقيم تلقائي، وحذفت آخر سجل في الجدول وكان رقم مادته 4. ما رقم السجل الجديد التالي؟", "topic": "النماذج وإدارة السجلات"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

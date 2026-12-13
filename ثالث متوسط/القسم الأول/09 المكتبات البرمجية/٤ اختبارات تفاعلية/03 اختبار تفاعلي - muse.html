@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | المكتبات البرمجية</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: المكتبات البرمجية</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "هي موارد قابلة لإعادة الاستخدام في أي برنامج لأنها مستقلة عن البرامج المكتوبة.", "options": ["مبنى لحفظ الكتب الورقية", "برنامج لمكافحة الفيروسات", "نظام تشغيل جديد", "مجموعة تعليمات برمجية مدمجة سابقًا تُستخدم لتقليل وقت البرمجة الفعلية وقابلة لإعادة الاستخدام"], "q": "ما المكتبة البرمجية (Programming Library)؟", "topic": "مفهوم المكتبات"}, {"answer": 2, "explain": "يحتاج المستخدم فقط إلى معرفة وظيفة المكتبة، لا تفاصيلها الداخلية.", "options": ["يمكن كتابتها بأي لغة برمجة", "تُنظَّم لتُستخدم من برامج متعددة مختلفة لا علاقة بينها", "يجب على المستخدم معرفة تفاصيلها الداخلية كاملة قبل استخدامها", "تُستدعى وظيفتها عبر آلية توفرها لغة البرمجة"], "q": "أي مما يأتي ليس من خصائص المكتبة البرمجية في الدرس؟", "topic": "مفهوم المكتبات"}, {"answer": 0, "explain": "النموذج مجموعة دوال جاهزة تسمح بتنفيذ إجراءات دون كتابة مقطع برمجي كبير.", "options": ["حزمة ملفات تحتوي مقاطع برمجية تُستورد للبرنامج وامتدادها عادة .py", "دالة واحدة داخل مكتبة قياسية", "نافذة رسومية", "حزمة تُثبَّت بـ pip فقط"], "q": "ما النموذج البرمجي (Module) في بايثون؟", "topic": "مفهوم المكتبات"}, {"answer": 3, "explain": "من أمثلة النماذج القياسية: tkinter للواجهة الرسومية، وplatform لخصائص الجهاز، وturtle، وopenpyxl لإكسل.", "options": ["turtle وplatform", "math وdatetime", "sys وos", "tkinter وopenpyxl"], "q": "أي نموذج قياسي ذُكر لواجهة المستخدم الرسومية، وأيها لقراءة وكتابة ملفات إكسل؟", "topic": "مفهوم المكتبات"}, {"answer": 0, "explain": "أهميتها إعادة الاستخدام والمساعدة في تنظيم المشروعات وتقسيمها.", "options": ["إعادة استخدام المقطع البرمجي وتنظيم المشروعات وتقسيمها", "حذف الكود الزائد تلقائيًا", "تغيير لغة البرمجة", "منع الأخطاء نهائيًا"], "q": "ما أهمية النماذج البرمجية؟", "topic": "مفهوم المكتبات"}, {"answer": 1, "explain": "نماذجها متاحة بشكل موثوق لأي مقطع برمجي، وبعضها مدمج بلغة C وبعضها مكتوب ببايثون.", "options": ["خطأ", "صح"], "q": "صح أم خطأ: مكتبة بايثون القياسية تُثبَّت تلقائيًا عند تثبيت بايثون وتحتوي أكثر من 200 نموذج برمجي.", "topic": "مفهوم المكتبات"}, {"answer": 3, "explain": "توجد الدوال داخل النماذج البرمجية داخل المكتبات القياسية.", "options": ["المكتبة القياسية ثم النموذج ثم الدالة", "النموذج جزء من الدالة", "الدالة تحتوي المكتبة القياسية", "الدالة جزء من النموذج البرمجي، والنموذج جزء من المكتبة القياسية"], "q": "الترتيب الصحيح من الأصغر إلى الأكبر هو:", "topic": "مفهوم المكتبات"}, {"answer": 3, "explain": "ميزته توفير وقت الكتابة، لكن استيراد كل الدوال يضخم البرنامج ويزيد الصيانة والأمن.", "options": ["لا يمكن استدعاء أي دالة بعده", "يحذف النموذج من الجهاز", "يعمل فقط مع math", "يزيد حجم المقطع البرمجي النهائي وأعباء الصيانة والأمن دون سبب"], "q": "ما عيب استيراد الكل <code>from module_name import *</code>؟", "topic": "طرق الاستيراد"}, {"answer": 0, "explain": "هذه الطريقة تتيح اختيار الأجزاء التي تحتاجها فقط واستدعاءها بأسمائها.", "options": ["باسمها مباشرة <code>function_a()</code>", "باسم النموذج فقط", "لا يمكن استدعاؤها", "بكتابة import قبل كل استدعاء"], "q": "بعد تنفيذ <code>from module_name import function_a, function_b</code> كيف تُستدعى الدالة؟", "topic": "طرق الاستيراد"}, {"answer": 2, "explain": "تُستورد كل المحتويات وتتاح فقط بكتابة اسم النموذج ثم اسم الدالة.", "options": ["استيراد الكل بـ * ثم اسم الدالة", "نسخ كود النموذج كاملًا", "استيراد النموذج <code>import module_name</code> ثم <code>module_name.function_name()</code>", "عدم الاستيراد إطلاقًا"], "q": "ما أفضل طريقة للتعامل مع النموذج البرمجي بحسب الدرس، وكيف تُستدعى دالته؟", "topic": "طرق الاستيراد"}, {"answer": 0, "explain": "يمكن تنزيل مكتبات إضافية وتثبيتها، وبعدها تتصرف كالقياسية.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: المكتبات الخارجية مكتبات إضافية غير مثبتة في بايثون، وبعد تثبيتها تتصرف مثل المكتبة القياسية دون أوامر خاصة.", "topic": "طرق الاستيراد"}, {"answer": 3, "explain": "هدف نموذج sys معرفة المزيد عن نظام جهاز المستخدم ومشغل بايثون المثبت.", "options": ["الوقت والتاريخ", "محتويات مجلد", "نظام التشغيل فقط", "نسخة بايثون المستخدمة ومسار تخزين جميع نماذج بايثون القياسية"], "q": "ماذا يعرض <code>print(sys.version)</code> و<code>print(sys.path)</code>؟", "topic": "نماذج sys وos وdir"}, {"answer": 2, "explain": "تعرض هذه الدالة نظام التشغيل المستخدم.", "options": ["نسخة بايثون 32", "مسار العمل الحالي", "الجهاز يعمل بنظام تشغيل Windows 32bit", "عدد ملفات المجلد"], "q": "في مثال الدرس أعطى <code>print(sys.platform)</code> الناتج <code>'win32'</code>، ماذا يعني؟", "topic": "نماذج sys وos وdir"}, {"answer": 3, "explain": "getcwd اختصار get current working directory، وتعيد مسار العمل الحالي.", "options": ["إنشاء مجلد جديد", "حذف مجلد", "تغيير المسار الحالي", "معرفة اسم/مسار المجلد الحالي الذي يتعامل معه المقطع البرمجي"], "q": "ما وظيفة <code>os.getcwd()</code>؟", "topic": "نماذج sys وos وdir"}, {"answer": 0, "explain": "تُستخدم chdir لتغيير المسار، و\"..\" كوسيط يعيد المسار إلى الأصلي.", "options": ["يعيد المسار الحالي إلى المسار الأصلي", "يحذف سطح المكتب", "ينشئ مجلدًا جديدًا", "يعرض محتويات المجلد"], "q": "تتبع الكود: بعد <code>os.chdir(\"C:\\\\Users\\\\BL\\\\Desktop\")</code> ثم <code>os.chdir(\"..\")</code>، ماذا يفعل السطر الثاني؟", "topic": "نماذج sys وos وdir"}, {"answer": 1, "explain": "بعد الوصول للمسار المطلوب، ترجع listdir قائمة تحتوي أسماء ملفات هذا المجلد.", "options": ["نسخة بايثون", "قائمة بأسماء ملفات المجلد الحالي", "مسار العمل الحالي", "جميع دوال نموذج os"], "q": "ماذا ترجع <code>os.listdir()</code>؟", "topic": "نماذج sys وos وdir"}, {"answer": 2, "explain": "dir مفيدة مع النماذج وكل كائنات بايثون كالفئات والدوال والنصوص والأرقام.", "options": ["حذف النموذج", "تثبيت حزمة جديدة", "عرض جميع وظائف/خصائص وطرق الكائن أو النموذج كقائمة", "إنشاء نافذة رسومية"], "q": "ما فائدة دالة <code>dir()</code> عند استدعائها مثل <code>print(dir(os))</code>؟", "topic": "نماذج sys وos وdir"}, {"answer": 0, "explain": "يُعرِّف نموذج math الثوابت الرياضية pi وe أيضًا.", "options": ["3.14 تقريبًا و2.718 تقريبًا (الثابتان الرياضيان π وe)", "60 و1.047", "256 و4.47", "10 و1.0"], "q": "ماذا يطبع <code>print(math.pi)</code> و<code>print(math.e)</code>؟", "topic": "نموذج math"}, {"answer": 1, "explain": "radians تحوّل من الستيني إلى الدائري، وdegrees بالعكس؛ وناتج المثال 0.866 تقريبًا.", "options": ["لأن sin تقبل النصوص فقط", "لأن دوال الزوايا في بايثون تحتاج الزاوية بالتقدير الدائري لا الستيني", "لتقريب الناتج", "لتحويل الناتج إلى درجات"], "q": "لماذا نكتب <code>math.sin(math.radians(60))</code> بدل تمرير 60 مباشرة؟", "topic": "نموذج math"}, {"answer": 2, "explain": "log10 للوغاريتم ذي الأساس 10، وpow(a,b) ترفع a للقوة b، وsqrt للجذر التربيعي.", "options": ["2.302 و256.0 و4.472 تقريبًا", "1.0 و16.0 و10.0", "1.0 و256.0 و4.472 تقريبًا", "10.0 و256.0 و20.0"], "q": "تتبع النواتج: <code>math.log10(10)</code> و<code>math.pow(2,8)</code> و<code>math.sqrt(20)</code> على الترتيب:", "topic": "نموذج math"}, {"answer": 1, "explain": "ceil السقف وfloor الأرضية، وانتبه عند استخدامهما مع الأرقام السالبة.", "options": ["10 و11 و-10", "11 و10 و-11", "11 و10 و-10", "10.16 و10.16 و-10.16"], "q": "ما ناتج <code>math.ceil(10.1657)</code> و<code>math.floor(10.1657)</code> و<code>math.floor(-10.1657)</code>؟", "topic": "نموذج math"}, {"answer": 1, "explain": "tkinter حالة يُستورد فيها كامل النموذج بـ <code>from tkinter import *</code> لكثرة دواله المستخدمة.", "options": ["حذف النافذة، تلوينها، تصغيرها، إغلاقها", "إنشاء النافذة، عنوانها، حجمها، إبقاؤها مفتوحة", "استيراد النموذج، طباعة الوقت، التاريخ، الخروج", "رسم مستطيل، خط، صورة، تحديث الشاشة"], "q": "في مثال tkinter، ما وظائف الأسطر الأربعة على الترتيب: <code>Tk()</code>، <code>title(\"Hello Python\")</code>، <code>geometry(\"300x300\")</code>، <code>mainloop()</code>؟", "topic": "نماذج الوقت والواجهات والحزم"}, {"answer": 2, "explain": "ناتج المثال: 10:49 Wednesday AM.", "options": ["التاريخ بصيغة سنة-شهر-يوم", "مسار العمل الحالي", "الوقت بالساعة والدقيقة بتنسيق 24 ساعة، واليوم وما إذا كان صباحًا أم مساءً", "نسخة بايثون"], "q": "ماذا يعرض <code>time.strftime(\"%H:%M\")</code> و<code>time.strftime(\"%A %p\")</code> في مثال الدرس؟", "topic": "نماذج الوقت والواجهات والحزم"}, {"answer": 1, "explain": "الصيغة العامة: module_name.function_name().attribute_name، مثل today().day.", "options": ["الوقت الحالي؛ بـ hour وminute", "تاريخ اليوم مثل 2023-11-15؛ بسمات day وmonth وyear", "اسم اليوم فقط؛ بـ %A", "عدد الأيام المتبقية؛ بـ days"], "q": "ماذا يطبع <code>print(datetime.date.today())</code>، وكيف نحصل على اليوم والشهر والسنة منفصلة؟", "topic": "نماذج الوقت والواجهات والحزم"}, {"answer": 0, "explain": "يستخدم PIP فهرس PyPI كموقع افتراضي للبحث عن حزمة ثم يثبّتها ويديرها، بأمر install.", "options": ["PIP يثبّت حزمًا إضافية غير متوفرة في القياسية، وPyPI مستودع تُستضاف وتُنشر فيه معظم الحزم رسميًا", "PIP نموذج رسومي وPyPI نموذج رياضي", "كلاهما داخل المكتبة القياسية ولا يثبّتان شيئًا", "PIP لحذف بايثون وPyPI لتشغيله"], "q": "ما مدير حزم بايثون (PIP) وفهرس حزمة بايثون (PyPI)؟", "topic": "نماذج الوقت والواجهات والحزم"}, {"answer": 1, "explain": "يجب استدعاء init بعد الاستيراد وقبل أي دالة أخرى، وset_mode تحدد حجم النافذة بالبكسل عرضًا وارتفاعًا، وupdate تعرض الرسومات (تخزين مؤقت مزدوج).", "options": ["رسم المستطيل ثم الاستيراد ثم التهيئة", "<code>import pygame</code> ثم <code>pygame.init()</code> ثم <code>pygame.display.set_mode((400,300))</code> ثم الرسم و<code>pygame.display.update()</code>", "فتح النافذة قبل الاستيراد", "استدعاء quit قبل init"], "q": "في مثال pygame، ما الترتيب الصحيح لبدء إنشاء شاشة ورسم مستطيل؟", "topic": "نماذج الوقت والواجهات والحزم"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | حماية جهاز الحاسب الشخصي</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: حماية جهاز الحاسب الشخصي</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "الفيروسات من أبرز البرمجيات الضارة وبرامج التجسس التي تُثبّت دون موافقة المستخدم، وقد تتسبب في تعطل الأجهزة أو مراقبة أنشطة المستخدمين والتحكم بها.", "options": ["برامج رسمية تحدّث نظام التشغيل", "برامج تحسّن أداء الجهاز دائمًا", "برامج كالفيروسات وبرامج التجسس تُثبّت دون موافقة المستخدم أو معرفته وقد تعطّل الجهاز أو تراقب أنشطته أو تتحكم به", "برامج مكافحة الفيروسات فقط"], "q": "ما البرمجيات الضارة <code>Malwares</code>؟", "topic": "البرمجيات الضارة وعلاماتها"}, {"answer": 3, "explain": "من علامات الإصابة: بطء الأداء، والأعطال الفجائية، ورسائل الخطأ المتكررة، وكثرة النوافذ المنبثقة والإعلانات غير المناسبة.", "options": ["عمل الجهاز بسرعته المعتادة", "ظهور تحديث رسمي لنظام التشغيل", "إغلاق الجهاز بشكل طبيعي", "عرض مجموعة كبيرة من النوافذ المنبثقة وإعلانات غير مناسبة تتداخل مع محتوى الصفحة"], "q": "أي مما يأتي علامة محتملة على إصابة جهازك بالبرمجيات الضارة؟", "topic": "البرمجيات الضارة وعلاماتها"}, {"answer": 0, "explain": "من المؤشرات أيضًا عرض مواقع لم نزرها، وإرسال رسائل بريد لم نكتبها، وأشرطة أدوات أو رموز جديدة غير متوقعة في المتصفح أو سطح المكتب.", "options": ["صح", "خطأ"], "q": "تغيّر الصفحة الرئيسة للمتصفح فجأة وبشكل متكرر، واستنزاف بطارية الحاسب المحمول بسرعة أكبر مما ينبغي، قد يكونان مؤشرًا على إصابة الجهاز بالبرمجيات الضارة.", "topic": "البرمجيات الضارة وعلاماتها"}, {"answer": 1, "explain": "عدم استجابة الجهاز لمحاولات إزالة البرامج غير المرغوبة علامة إصابة، أما الاستجابة الطبيعية فليست علامة.", "options": ["عدم القدرة على إغلاق الجهاز أو إعادة تشغيله", "استجابة الجهاز الطبيعية وإزالة البرامج غير المرغوبة بسهولة", "وجود إعلانات في مواقع موثوقة كالمواقع الحكومية لا نراها عادة", "حدوث أعطال فجائية ورسائل خطأ متكررة"], "q": "أي مما يأتي ليس من علامات الإصابة بالبرمجيات الضارة الواردة في الدرس؟", "topic": "البرمجيات الضارة وعلاماتها"}, {"answer": 2, "explain": "الوقاية خير من العلاج: ثبّت وحدّث برامج مكافحة الفيروسات واستخدم جدار الحماية واضبط التحديث التلقائي.", "options": ["فتح جميع المرفقات", "إيقاف جدار الحماية", "تثبيت برامج مكافحة الفيروسات وتحديثها، وضبطها مع المتصفح ونظام التشغيل للتحديث التلقائي، واستخدام جدار الحماية", "تغيير إعدادات أمان المتصفح الافتراضية"], "q": "ما أول طرق الوقاية من البرمجيات الضارة في الدرس؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 3, "explain": "يمكنك تقليل التنزيلات التلقائية غير المرغوبة بالاحتفاظ بإعدادات الأمان الافتراضية لمتصفحك، والانتباه لتحذيرات أمان المتصفح قبل زيارة صفحة غير آمنة أو تنزيل ملف ضار.", "options": ["لأنها تبطئ الجهاز", "لأنها تمنع حفظ كلمات المرور", "لأنها تحذف تاريخ التصفح", "لأن الاحتفاظ بإعدادات الأمان الافتراضية يقلل التنزيلات التلقائية غير المرغوبة"], "q": "لماذا ينصح الدرس بعدم تغيير إعدادات أمان متصفحك؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 0, "explain": "يرسل المتسللون رسائل تبدو من شركات تعرفها وتثق بها، والضغط على روابطها قد يحمّل برامج ضارة أو يرسلك إلى موقع احتيالي.", "options": ["كتابة عنوان <code>URL</code> لموقع موثوق مباشرة في المتصفح بدلًا من الضغط على الرابط", "الضغط على الرابط فورًا", "إعادة إرسال البريد لأصدقائك", "فتح مرفقات البريد أولًا"], "q": "وصلك بريد يبدو من شركة تثق بها وفيه رابط يبدو موثوقًا. ما التصرف الأسلم؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 1, "explain": "من امتدادات ملفات الفيروسات: <code>.exe</code> و<code>.vbs</code> و<code>.cmd</code> و<code>.hta</code> و<code>.html</code> و<code>.scr</code> و<code>.msi</code> و<code>.msp</code> و<code>.pif</code>، فلا تفتح المرفقات إلا إذا عرفت المرسل.", "options": ["<code>.txt</code>", "<code>.exe</code>", "<code>.jpg</code>", "<code>.pdf</code>"], "q": "أي امتداد ملف مما يأتي ذكره الدرس ضمن امتدادات ملفات الفيروسات التي يجب الحذر من مرفقاتها؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 2, "explain": "من المرجح أن تتضمن المواقع التي تقدم خدمات تنزيل البرامج المجانية برامج ضارة، فاحصل على البرنامج مباشرة من المصدر.", "options": ["تنزيله من أي موقع يقدم تنزيلات مجانية", "تنزيله من إعلان منبثق", "الحصول عليه مباشرة من المصدر، لأن مواقع التنزيلات المجانية يُرجح أن تتضمن برامج ضارة", "طلب نسخة من صديق على وحدة تخزين خارجية دون فحصها"], "q": "تريد تنزيل برنامج مجاني. ما التصرف الصحيح وفق الدرس؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 3, "explain": "قد يُطلب منك أثناء التثبيت تثبيت برنامج إضافي، فارفض تنزيله أو ألغِ عملية التثبيت ككل.", "options": ["توافق دون قراءة الشاشة", "تثبّته لأنه جزء من التثبيت حتمًا", "تعيد تشغيل الجهاز", "تقرأ كل محتويات الشاشة وترفض تنزيل البرنامج الإضافي أو تلغي عملية التثبيت ككل"], "q": "أثناء تثبيت برنامج جديد ظهر طلب لتثبيت برنامج إضافي لا تعرفه. ماذا تفعل؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 0, "explain": "يدرج المحتالون برامج غير مرغوب فيها في إعلانات النوافذ المنبثقة التي قد تبدو سليمة، وخاصة المتعلقة بتحسين قدرات الجهاز.", "options": ["تجنب الضغط عليه، لأن المحتالين يدرجون برامج غير مرغوب فيها في مثل هذه الإعلانات", "الضغط عليه فورًا", "إدخال كلمة مرورك فيه", "تنزيل البرنامج المقترح"], "q": "ظهر إعلان منبثق يعدك بتحسين أداء جهاز الحاسب من مصدر لا تعرفه. ما التصرف الصحيح؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 1, "explain": "يمكن أن تصاب وحدات التخزين الخارجية بالبرمجيات الخبيثة، فافحصها قبل استخدامها، وناقش مسائل الأمان الحاسوبية مع الأصدقاء والعائلة.", "options": ["لزيادة مساحتها التخزينية", "لأنها قد تصاب بالبرمجيات الخبيثة خاصة عند نقل البيانات بكثافة بين الأجهزة الشخصية والعامة", "لأنها تحتاج إلى تحديث نظام التشغيل", "لأنها تحذف ملفات تعريف الارتباط"], "q": "لماذا يجب فحص وحدات التخزين الخارجية قبل استخدامها؟", "topic": "الوقاية من البرمجيات الضارة"}, {"answer": 2, "explain": "ثم حدّث برنامج الحماية وافحص الجهاز بحثًا عن الفيروسات وبرامج التجسس واحذف العناصر المشتبه بها وأعد تشغيل الجهاز.", "options": ["متابعة التسوق الإلكتروني والخدمات المصرفية كالمعتاد", "إدخال كلمات مرورك في مواقع جديدة", "التوقف عن التسوق الإلكتروني والخدمات المصرفية وأي نشاط يتضمن أسماء مستخدمين أو كلمات مرور أو معلومات حساسة", "فتح مزيد من المرفقات للتحقق"], "q": "اشتبهت بوجود برمجيات ضارة على جهازك. ما أول خطوة في الدرس؟", "topic": "التعامل مع البرمجيات الضارة وهجوم الفدية"}, {"answer": 3, "explain": "وعند الاستعانة بالدعم الفني جهّز الرقم التسلسلي للجهاز واعرف البرامج المثبتة وقدّم وصفًا موجزًا للمشكلة.", "options": ["حذف برنامج مكافحة الفيروسات", "مشاركة كلمة مرورك مع الدعم الفني", "إيقاف جدار الحماية", "إعادة تشغيل جهاز الحاسب لتطبيق التغييرات، والتحقق من أدوات المتصفح لحذف البرمجيات الضارة أو إعادة تعيينه لافتراضياته"], "q": "بعد تحديث برنامج الحماية وفحص الجهاز وحذف العناصر المشتبه بها، ما الخطوة التالية؟", "topic": "التعامل مع البرمجيات الضارة وهجوم الفدية"}, {"answer": 0, "explain": "يرى المستخدم نافذة تعلمه بالهجوم وتطلب الدفع ولا يمكنه إغلاقها، وتمنعه البرمجية من أداء أي وظائف على جهازه.", "options": ["صح", "خطأ"], "q": "هجوم الفدية <code>Ransomware</code> برمجية صُممت لقفل جهاز الحاسب أو منع الوصول إلى ملفاته لابتزاز الضحية بدفع أموال مقابل إلغاء القفل.", "topic": "التعامل مع البرمجيات الضارة وهجوم الفدية"}, {"answer": 1, "explain": "برنامج مكافحة الفيروسات الجيد جزء من الحل وليس الحل الوحيد؛ فالوقاية تشمل النسخ الاحتياطي دون اتصال والتحديثات و<code>MFA</code> وعدم فتح المرفقات وتقييد الصلاحيات.", "options": ["النسخ الاحتياطي <code>Offline</code> من أهم طرق الوقاية", "برنامج مكافحة فيروسات جيد وحده هو الحل الوحيد الكافي للوقاية", "التحديثات والمصادقة متعددة العوامل <code>MFA</code> من وسائل الوقاية", "عدم فتح المرفقات وتقييد الصلاحيات من وسائل الوقاية"], "q": "أي عبارة عن الوقاية من هجوم الفدية غير صحيحة وفق الدرس؟", "topic": "التعامل مع البرمجيات الضارة وهجوم الفدية"}, {"answer": 2, "explain": "جميع المعلومات المتداولة عبر الإنترنت تُسجّل بشكل دائم، وقد تبقى المعلومة المنشورة على الشبكة إلى الأبد دون ضمانات لاستردادها وتدميرها.", "options": ["على جهازك فقط ولا يغادره أبدًا", "في ذاكرة المتصفح المؤقتة فقط", "على القرص الصلب لجهازك وخادم مزود خدمة الإنترنت وقواعد بيانات حكومية أو خاصة", "لا يُخزّن في أي مكان"], "q": "أين يُخزّن السجل الرقمي المفصل للبيانات التي تعالجها أو تنقلها عبر الإنترنت؟", "topic": "المعلومات المتداولة وبيانات المتصفح"}, {"answer": 3, "explain": "توفر ملفات تعريف الارتباط طريقة للمواقع للتعرف على المستخدم ومتابعة تفضيلاته.", "options": ["برامج مكافحة فيروسات", "كلمات مرور محفوظة", "سجل الصفحات التي زرتها", "ملفات نصية صغيرة ينشئها الموقع وتُخزّن في جهازك مؤقتًا أو بشكل دائم ليتعرف الموقع عليك ويتابع تفضيلاتك"], "q": "ما ملفات تعريف الارتباط <code>Cookies</code>؟", "topic": "المعلومات المتداولة وبيانات المتصفح"}, {"answer": 0, "explain": "من المهم حذف ملفات تعريف الارتباط عند استخدام أجهزة الحاسب العامة، ويستحسن حذفها دوريًا من جهازك الخاص أيضًا لحماية خصوصيتك وتفادي بطء المتصفح.", "options": ["حذف ملفات تعريف الارتباط وبيانات التصفح وكلمات المرور المحفوظة", "ترك حسابك مسجلًا للدخول", "حفظ كلمة مرورك في المتصفح", "تثبيت برامج جديدة على الجهاز"], "q": "استخدمت جهاز حاسب عامًا في مكتبة المدرسة. ما التصرف المهم بعد الانتهاء؟", "topic": "المعلومات المتداولة وبيانات المتصفح"}, {"answer": 1, "explain": "افتح إيدج ثم الإعدادات، ثم الخصوصية والبحث والخدمات، وتحت مسح بيانات الاستعراض اختر ما تريد مسحه ثم اضغط مسح الآن.", "options": ["الإعدادات ثم مسح الآن مباشرة", "الإعدادات <code>Settings</code> ثم الخصوصية والبحث والخدمات ثم اختيار ما تريد مسحه ثم مسح الآن <code>Clear now</code>", "حذف المتصفح ثم إعادة تثبيته", "إغلاق جميع علامات التبويب فقط"], "q": "لحذف بيانات التصفح في مايكروسوفت إيدج <code>Microsoft Edge</code>، ما الترتيب الصحيح؟", "topic": "المعلومات المتداولة وبيانات المتصفح"}, {"answer": 2, "explain": "مشاركة المعلومات الخاصة قد تعرضك لسرقة الهوية والاحتيال، وتشمل المعلومات الخطرة جواز السفر ورخصة القيادة ووثائق التأمين ومعلومات الحساب المصرفي.", "options": ["هوايتك المفضلة", "صورة لمنظر طبيعي", "رقم الهوية الوطنية وتاريخ ومكان الميلاد وأرقام بطاقات الائتمان والرقم السري <code>PIN</code>", "اسم مدرستك العام"], "q": "أي معلومة يجب ألا تنشرها على شبكات التواصل الاجتماعي؟", "topic": "التصفح والتواصل الآمن"}, {"answer": 3, "explain": "تحتوي مواقع الشبكات الاجتماعية على إعدادات خصوصية يمكن تعديلها لمزيد من الحماية، ويجب التحقق ممن يضيفك صديقًا واختيار الجديرين بالثقة فقط.", "options": ["زيادة عدد المتابعين", "إلغاء كلمة المرور", "منع حذف الحساب", "حجب بعض المعلومات عن الغرباء وغير الأصدقاء والحد من المعلومات المتوفرة في نتائج البحث"], "q": "ما فائدة الضبط الصحيح لإعدادات الخصوصية في مواقع الشبكات الاجتماعية؟", "topic": "التصفح والتواصل الآمن"}, {"answer": 0, "explain": "يُفعّل من الإعدادات ثم التحديث والأمان ثم أمن <code>Windows</code> ثم التحكم في التطبيق والمستعرض وإعدادات الحماية حسب السمعة، لكنه لا يحمي من الملفات الضارة على مواقع الشبكة الداخلية.", "options": ["صح", "خطأ"], "q": "يحمي ويندوز ديفندر سمارت سكرين <code>Windows Defender SmartScreen</code> جهازك من مواقع وتطبيقات الاحتيال الإلكتروني والبرامج والملفات الضارة.", "topic": "التصفح والتواصل الآمن"}, {"answer": 1, "explain": "إنشاء كلمات مرور قوية يمنع المتسللين من الوصول إلى حسابك واستخدامه لنشر الرسائل غير المرغوب فيها أو الهجمات الضارة.", "options": ["أربعة أرقام متسلسلة لا تتغير", "ثمانية رموز على الأقل تدمج الأحرف والأرقام وتُغيّر بشكل دوري", "اسمك وتاريخ ميلادك", "كلمة واحدة قصيرة تستخدمها في كل حساباتك"], "q": "وفق الدرس، ما مواصفات كلمة المرور القوية لحسابات التواصل الاجتماعي؟", "topic": "التصفح والتواصل الآمن"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>
