@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | قسم الذكاء الاصطناعي</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: قسم الذكاء الاصطناعي</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "يستخدم الذكاء الاصطناعي البيانات لاتخاذ القرارات واكتشاف أنماط قد لا يلاحظها الناس، ويعمل دون كلل.", "options": ["على التخمين العشوائي دون معلومات", "على البيانات، فيكتشف أنماطًا قد يغفل عنها الناس", "على إيقاف الحاسب عن العمل لفترات طويلة", "على حذف المعلومات الكبيرة بدل تنظيمها"], "q": "على ماذا يعتمد الذكاء الاصطناعي (AI) لاتخاذ القرارات؟", "topic": "مفهوم الذكاء الاصطناعي وكيف يتعلم"}, {"answer": 3, "explain": "من قدراته التنبؤ والفرز والتنظيم والتعديل بناءً على البيانات الجديدة، ويعمل دون كلل.", "options": ["التنبؤ بالنتائج", "فرز وتنظيم كميات كبيرة من المعلومات", "تعديل إجراءاته بناءً على البيانات الجديدة", "العمل بتعب ويحتاج إلى راحة كالبشر تمامًا"], "q": "أي مما يلي ليس من قدرات الذكاء الاصطناعي المذكورة في الدرس؟", "topic": "مفهوم الذكاء الاصطناعي وكيف يتعلم"}, {"answer": 0, "explain": "يمكن للذكاء الاصطناعي في أنظمة المرور تغيير توقيت الإشارات بناءً على البيانات لتقليل الازدحام.", "options": ["يغيّر توقيت إشارات المرور لتقليل الازدحام المروري", "يلغي إشارات المرور نهائيًا", "يمنع السيارات من استخدام الطرق", "يرسم مخطط معلومات بياني للسائقين"], "q": "في مثال أنظمة المرور في الدرس، كيف يساعد الذكاء الاصطناعي؟", "topic": "مفهوم الذكاء الاصطناعي وكيف يتعلم"}, {"answer": 2, "explain": "يُدرَّب الحاسب ببيانات التدريب، فيتعلم كيفية حل المشكلات، ثم يستطيع اتخاذ القرارات بنفسه بناءً على البيانات.", "options": ["بقراءة الكتب المدرسية فقط", "بالتدريب المكثف كالرياضي دون أي بيانات", "يدرّبه خبير الذكاء الاصطناعي باستخدام بيانات التدريب المتاحة، فيتعلم حل المشكلات من خلال التدريب", "بإعادة تشغيل نفسه مرات كثيرة"], "q": "كيف يتعلم الحاسب في الذكاء الاصطناعي وفق الدرس؟", "topic": "مفهوم الذكاء الاصطناعي وكيف يتعلم"}, {"answer": 0, "explain": "التدريب بالبيانات يجعل الحاسب قادرًا على اتخاذ قراراته بنفسه اعتمادًا عليها.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: بعد تدريب الحاسب، يستطيع اتخاذ القرارات بنفسه بناءً على البيانات.", "topic": "مفهوم الذكاء الاصطناعي وكيف يتعلم"}, {"answer": 2, "explain": "تطبيقات الترجمة مثل Google Translate تساعد على القراءة والكتابة بلغات مختلفة.", "options": ["تتبع اللياقة البدنية والتنبيه عند المرض", "إنشاء صور واقعية للأفلام", "أدوات تساعد على القراءة والكتابة بلغات مختلفة مثل ترجمة جوجل (Google Translate)", "نقل الأدوية إلى قرية نائية"], "q": "أي مثال يطابق تطبيقات ترجمة اللغات في الدرس؟", "topic": "تطبيقات الذكاء الاصطناعي اليومية"}, {"answer": 1, "explain": "يمكن للذكاء الاصطناعي إنشاء صور ومقاطع فيديو واقعية تُستخدم في الأفلام.", "options": ["تغيير توقيت إشارات المرور", "إنشاء صور أو مقاطع فيديو واقعية للأفلام", "اختبار أداء جسر قبل تعديله", "ترجمة اسم شيء توجّه إليه الهاتف"], "q": "ماذا تستطيع تطبيقات إنشاء الصور ومقاطع الفيديو بالذكاء الاصطناعي أن تفعل؟", "topic": "تطبيقات الذكاء الاصطناعي اليومية"}, {"answer": 3, "explain": "تطبيقات الصحة تتتبع اللياقة البدنية وتنبّه في حال مرض الشخص أو تعرضه للخطر.", "options": ["تطبيقات الترجمة", "الواقع المختلط", "التوائم الرقمية", "تطبيقات الصحة"], "q": "طالب يرتدي جهازًا يتتبع لياقته البدنية وينبّهه إذا مرض أو تعرّض للخطر. إلى أي تطبيق من تطبيقات الدرس ينتمي هذا؟", "topic": "تطبيقات الذكاء الاصطناعي اليومية"}, {"answer": 0, "explain": "الواقع المعزز يضيف عناصر رقمية إلى العالم الحقيقي، ومثاله توجيه الهاتف نحو شيء فيترجم الذكاء الاصطناعي اسمه إلى لغة أخرى.", "options": ["يضيف صورًا أو معلومات رقمية إلى المشاهد في العالم الحقيقي، ويتعرف الذكاء الاصطناعي على الأشياء ويعرض المعلومات ذات الصلة فورًا", "يغمرك في عالم رقمي بالكامل دون أي عناصر حقيقية", "نسخة افتراضية من جسر حقيقي تُحدَّث بالبيانات", "آلة طائرة تنقل الأشياء عن بُعد"], "q": "ما الواقع المعزز (AR)؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 1, "explain": "هذا مثال الدرس على AR: يتعرف الذكاء الاصطناعي على الشيء ويعرض ترجمة اسمه فورًا.", "options": ["يختفي الشيء من المشهد الحقيقي", "يترجم الذكاء الاصطناعي اسم الشيء إلى لغة أخرى", "ينتقل الشيء إلى قرية نائية", "يتحول الهاتف إلى طائرة بدون طيار"], "q": "في تعلّم اللغات بالواقع المعزز، ماذا يحدث عند توجيه هاتفك نحو شيء ما؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 2, "explain": "VR عالم رقمي كامل تنغمس فيه، بينما AR يضيف إلى العالم الحقيقي.", "options": ["يضيف معلومة رقمية صغيرة إلى المشهد الحقيقي فقط", "يعمل دون أي ذكاء اصطناعي", "يغمرك في عالم رقمي بالكامل، ويتحكم الذكاء الاصطناعي في كيفية تفاعل الشخصيات والبيئات مع خياراتك", "يحدّث نسخة افتراضية من مكان حقيقي ببيانات فورية"], "q": "ما الذي يميز الواقع الافتراضي (VR) عن الواقع المعزز؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 3, "explain": "مثال الدرس: مرضى أنشأهم الذكاء الاصطناعي في محاكاة VR يصفون الأعراض ويتفاعلون مع العلاج المختار.", "options": ["نقل الأدوية جوًا إلى المرضى", "ترجمة أسماء الأدوات الطبية فقط", "رسم مخطط معلومات بياني في كانفا", "إنشاء مرضى يصفون الأعراض ويتفاعلون مع العلاج الذي تحدده"], "q": "في المحاكاة الطبية المدعومة بالواقع الافتراضي، ما دور الذكاء الاصطناعي؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 0, "explain": "MR يمزج الواقعي والافتراضي، ومثاله وضع نموذج مبنى افتراضي على قطعة أرض خالية والتجول حوله في التصميم الهندسي.", "options": ["يمزج بين العناصر الواقعية والافتراضية، ويعدّل الذكاء الاصطناعي كيفية تفاعل هذه العناصر مع محيطك", "عالم رقمي بالكامل بلا عناصر حقيقية", "ترجمة فورية لأسماء الأشياء بالهاتف", "روبوتات تقدم الطعام في مطعم"], "q": "ما الواقع المختلط (MR)؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 1, "explain": "مزج النموذج الافتراضي بالأرض الحقيقية والتفاعل مع المحيط هو مثال الدرس على الواقع المختلط.", "options": ["الواقع الافتراضي VR", "الواقع المختلط MR", "الطائرات بدون طيار Drones", "تطبيقات الصحة"], "q": "مهندس وضع نموذجًا افتراضيًا لمبنى على قطعة أرض خالية حقيقية وتجوّل حوله قبل البناء. ما التقنية المستخدمة؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 2, "explain": "التوأم الرقمي نسخة افتراضية محدّثة ببيانات فورية من شيء حقيقي.", "options": ["صورة واقعية ينشئها الذكاء الاصطناعي لفيلم", "نسختان من الهاتف نفسه", "نسخة افتراضية من كائن أو نظام أو مكان حقيقي، يحدّثها الذكاء الاصطناعي باستخدام بيانات في الوقت الفعلي", "مريض افتراضي في محاكاة طبية"], "q": "ما التوأم الرقمي (Digital Twin)؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 3, "explain": "اختبار التغيير على التوأم الرقمي يكشف الأداء المتوقع بأمان قبل التطبيق الحقيقي.", "options": ["لترجمة اسم الجسر إلى لغة أخرى", "لإنشاء فيديو واقعي عن الجسر", "لتقليل ازدحام المرور مباشرة", "لمعرفة أداء الجسر بعد التغيير قبل إجراء أي تغييرات عليه في الحياة الواقعية"], "q": "لماذا يختبر المهندسون التغييرات على توأم رقمي لجسر قبل تنفيذها؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 0, "explain": "الدرونز آلات طائرة تلتقط الصور والفيديو وتوصل الأشياء وتساعد في الطوارئ وتُتحكم عن بُعد؛ تغيير إشارات المرور مثال أنظمة المرور.", "options": ["تغيير توقيت إشارات المرور في المدينة", "التقاط الصور وتسجيل الفيديوهات", "توصيل الأشياء والمساعدة في حالات الطوارئ", "التحكم بها عن بُعد"], "q": "أي مما يلي مختلف عن البقية في قدرات الطائرات بدون طيار (Drones) المذكورة في الدرس؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 1, "explain": "يُستخدم الذكاء الاصطناعي لتوجيه رحلة الدرون وتجنب الأشجار والمباني في مثال توصيل الأدوية.", "options": ["ترجمة أسماء الأدوية", "توجيه رحلتها لتتجنب العوائق وتصل بأمان", "إنشاء مخطط معلومات بياني", "تتبع لياقة سكان القرية"], "q": "طائرة بدون طيار تنقل الأدوية إلى قرية نائية وتتجنب الأشجار والمباني أثناء رحلتها. ما دور الذكاء الاصطناعي هنا؟", "topic": "تقنيات تستخدم الذكاء الاصطناعي"}, {"answer": 2, "explain": "الدرس يركز على استبدال الوظائف وأثره المزدوج على الشركات والناس، وضرورة استخدام التقنية بحذر وبما ينفع المجتمع.", "options": ["بطء إنشاء الصور في كانفا", "صعوبة ترجمة اللغات", "استبدال الوظائف: قيام الذكاء الاصطناعي بوظائف كان البشر يقومون بها، ما قد يساعد الشركات لكنه قد يفقد الناس وظائفهم", "ازدحام المرور في المدن"], "q": "ما القضية الأخلاقية الرئيسة التي ناقشها الدرس في أخلاقيات الذكاء الاصطناعي؟", "topic": "أخلاقيات الذكاء الاصطناعي"}, {"answer": 3, "explain": "مثال المطعم يوضح الحاجة لاستخدام يفيد الجميع وخلق وظائف جديدة بدل فقدانها فقط.", "options": ["منع استخدام أي تقنية في المطاعم", "استخدام الذكاء الاصطناعي بأكبر قدر ممكن دون تفكير", "الاكتفاء بفائدة الشركات فقط", "التفكير في استخدام الذكاء الاصطناعي بطريقة تفيد الجميع وإيجاد طريقة لخلق وظائف جديدة"], "q": "مطعم يستخدم الروبوتات لتقديم الطعام بدلًا من تعيين الموظفين. ما التفكير الأخلاقي الذي يدعو إليه الدرس؟", "topic": "أخلاقيات الذكاء الاصطناعي"}, {"answer": 0, "explain": "هذه خلاصة الدرس في الأخلاقيات: قوة الأداة تستدعي الحذر والنظر في نفع المجتمع.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: الذكاء الاصطناعي أداة قوية، لكن يجب استخدامها بحذر.", "topic": "أخلاقيات الذكاء الاصطناعي"}, {"answer": 1, "explain": "كانفا أداة تصميم أونلاين لغير المصممين أيضًا، ويمكن فيها اختيار قالب وخلفية وإضافة نص وصور وعناصر والرسم.", "options": ["طائرة بدون طيار للتصوير", "أداة تصميم عبر الإنترنت تساعد على إنشاء عناصر مرئية كالملصقات والشرائح ورسوميات التواصل الاجتماعي والفيديوهات حتى لو لم تكن مصممًا", "نظام مرور ذكي", "توأم رقمي لمبنى"], "q": "ما كانفا (Canva) وفق الدرس؟", "topic": "كانفا والمخطط المعلوماتي"}, {"answer": 2, "explain": "في كانفا المدعوم بالذكاء الاصطناعي تصف الصورة المطلوبة فيولّدها لك، فيسرع التصميم.", "options": ["يغيّر توقيت إشارات المرور أثناء التصميم", "يمنع إضافة النصوص والصور", "تصف الصورة التي تريدها فينشئها الذكاء الاصطناعي نيابة عنك، ما يسهّل عملية التصميم ويسرّعها", "يترجم التصميم إلى لغات مختلفة فقط"], "q": "كيف يستخدم كانفا الذكاء الاصطناعي لتسهيل التصميم؟", "topic": "كانفا والمخطط المعلوماتي"}, {"answer": 3, "explain": "هذه خطوات الدرس الأولى قبل الضغط على الوسائط السحرية (Magic Media) وكتابة طلب المخطط.", "options": ["الضغط على الوسائط السحرية أولًا ثم فتح الموقع", "كتابة الطلب في الدردشة قبل إنشاء المشروع", "اختيار قالب ملصق ثم حذف النص", "الانتقال إلى canva.com، الضغط على إنشاء (+) لبدء مشروع جديد، ثم من نافذة إنشاء تصميم اختيار المزيد (More) ثم معلومات رسومية عمودي (Infographic portrait)"], "q": "ما الترتيب الصحيح لبدء إنشاء مخطط معلومات بياني عمودي في كانفا؟", "topic": "كانفا والمخطط المعلوماتي"}, {"answer": 0, "explain": "طلب المهمة كان مخططًا معلوماتيًا عن أجهزة الإدخال والإخراج، وظهر في النتيجة تعريفا جهاز الإدخال كلوحة المفاتيح والفأرة وجهاز الإخراج كالشاشة والطابعة.", "options": ["«أنشئ مخطط معلومات بياني يمثل أجهزة الإدخال والإخراج في جهاز الحاسب» ثم الضغط على Enter", "«ترجم اسم هذا الشيء إلى لغة أخرى»", "«غيّر توقيت إشارات المرور»", "«أنشئ توأمًا رقميًا لجسر»"], "q": "في مهمة الدرس، ماذا كُتب في مربع الدردشة بعد الضغط على الوسائط السحرية (Magic Media)؟", "topic": "كانفا والمخطط المعلوماتي"}, {"answer": 1, "explain": "ملاحظة الدرس: نتائج توليد النص والصورة والفيديو تختلف كل مرة، وإعادة المحاولة خيار متاح عند عدم الرضا.", "options": ["الأداة معطلة ويجب تركها", "في كل مرة تطلب فيها نصًا أو صورة أو فيديو تكون النتيجة مختلفة بعض الشيء، ويمكنك المحاولة مرة أخرى إذا لم تكن النتيجة صحيحة أو مرضية", "يجب تغيير اسم الحساب في كانفا", "النتيجة المختلفة تعني أن المخطط اكتمل"], "q": "طلبت من أداة ذكاء اصطناعي إنشاء صورة فلم تعجبك النتيجة، وطلبتها مرة أخرى فجاءت مختلفة. ما تفسير الدرس ونصيحته؟", "topic": "كانفا والمخطط المعلوماتي"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | أدوات التواصل والمواطنة الرقمية</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: أدوات التواصل والمواطنة الرقمية</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"topic": "أدوات التواصل والمدونات الصغيرة", "q": "أيّ مما يلي من أدوات التواصل الشائعة التي ذكرها الكتاب؟", "options": ["وسائل التواصل الاجتماعي والرسائل الفورية والبريد الإلكتروني والتدوين المصغر", "الطابعات والماسحات الضوئية", "معالجات النصوص فقط", "أقراص التخزين الخارجية"], "answer": 0, "explain": "تُستخدم أدوات التواصل في التعليم والأعمال، ويصبح استخدامها مفيدًا عندما تحكمه قواعد التواصل الأخلاقي: واضح وموجز وصادق ومسؤول."}, {"topic": "أدوات التواصل والمدونات الصغيرة", "q": "ما المدونات الصغيرة (Microblogging)؟", "options": ["مواقع لنشر الكتب الطويلة", "مزيج من التدوين والمراسلة الفورية يتيح إنشاء رسائل قصيرة ونشرها ومشاركتها عبر الإنترنت", "برامج لتحرير الصور", "خدمة بريد إلكتروني للشركات"], "answer": 1, "explain": "رسائلها موجزة، وتتضمن نصوصًا وصورًا وفيديو وصوتًا وارتباطات تشعبية، وأشهر منصاتها X (تويتر سابقًا)."}, {"topic": "أدوات التواصل والمدونات الصغيرة", "q": "ما الفرق بين المدونات الصغيرة والمدونات العادية من حيث المنشورات؟", "options": ["الصغيرة منشوراتها أطول وأقل تكرارًا", "لا فرق بينهما", "الصغيرة منشوراتها أقصر لكنها أكثر تكرارًا، والعادية عكس ذلك", "العادية لا تُنشر على الإنترنت"], "answer": 2, "explain": "تستغرق كتابة المحتوى في المدونات الصغيرة بضع ثوانٍ، بينما المنشورات الطويلة في المدونات العادية تحتاج وقتًا أطول."}, {"topic": "أدوات التواصل والمدونات الصغيرة", "q": "في منصة X (تويتر سابقًا)، ما حدّ حروف المنشورات كما ورد في الكتاب، ومتى أُطلق تويتر؟", "options": ["140 حرفًا، وأُطلق عام 2023", "لا حد للحروف، وأُطلق عام 2000", "500 حرف، وأُطلق عام 2010", "280 حرفًا، وأُطلق في يوليو 2006 ثم تغير اسمه إلى X عام 2023"], "answer": 3, "explain": "كان الحد قديمًا 140 حرفًا، والمنشورات الآن محدودة بـ280 حرفًا، وتغيّر الاسم إلى X في 2023."}, {"topic": "أدوات التواصل والمدونات الصغيرة", "q": "ماذا يُسمى الأشخاص الذين وافقوا على تلقي منشوراتك على X؟", "options": ["المتابعون (Followers)", "المتابَعون", "المشرفون", "الزوار"], "answer": 0, "explain": "من يوافق على تلقي منشوراتك فهو من متابعيك، وإذا أضفت شخصًا لقائمة من تقرأ منشوراتهم فأنت تتابعه (Follow)."}, {"topic": "المواطنة والهوية الرقمية", "q": "ما المواطنة الرقمية (Digital Citizenship)؟", "options": ["امتلاك أحدث الأجهزة الرقمية", "الاستخدام الآمن والمسؤول للتقنيات الرقمية، وكونك عضوًا نشطًا ومحترمًا في المجتمع الرقمي", "عدد المتابعين على وسائل التواصل", "حفظ كلمات المرور في ملف واحد"], "answer": 1, "explain": "هي وسيلة لإعداد الطلبة للعيش والعمل في مجتمع مليء بالتقنيات الرقمية وتعزيز الاستخدام الآمن لها."}, {"topic": "المواطنة والهوية الرقمية", "q": "أيّ مجموعة تمثل المبادئ الأساسية للمواطنة الرقمية في الكتاب؟", "options": ["الألعاب، الفيديو، الموسيقى، الصور", "السرعة، التخزين، الطباعة، المسح الضوئي", "الهوية الرقمية، التواصل الرقمي، آداب السلوك على الإنترنت، الملكية الفكرية، القانون الرقمي", "الشراء، البيع، الإعلان، التسويق"], "answer": 2, "explain": "هذه المبادئ الخمسة يجب أن يكون كل مواطن رقمي على دراية بها."}, {"topic": "المواطنة والهوية الرقمية", "q": "أيّ مما يلي يُعد بيانات شخصية؟", "options": ["عنوان موقع إخباري عام", "لون خلفية هاتفك", "اسم لعبة مشهورة", "اسمك ورقم هاتفك ورقم هويتك"], "answer": 3, "explain": "أي بيانات تتعلق بشخص ويمكن أن تحدد هويته تسمى بيانات شخصية، كالاسم واللقب ورقم الهاتف والهوية."}, {"topic": "المواطنة والهوية الرقمية", "q": "ما الهوية الرقمية؟", "options": ["مجموعة معلومات تتعلق بشخص ما موجودة في شكل رقمي، من تاريخ الميلاد إلى الصور والمنشورات والحساب البنكي عبر الإنترنت", "صورة ملفك الشخصي فقط", "اسم المستخدم وحده", "كلمة مرور حسابك"], "answer": 0, "explain": "تشمل الهوية الرقمية كل ما يخصك رقميًا: تاريخ الميلاد والصور المرفوعة والمنشورات والتعليقات والحساب البنكي."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "طلب منك موقع غير معروف اسمك وعنوانك ورقم هاتفك. ما التصرف الصحيح؟", "options": ["إعطاؤه كل البيانات فورًا", "عدم إعطاء بياناتك الشخصية لغرباء أو مواقع غير معروفة، والحذر دائمًا حتى مع المواقع المعروفة", "إعطاؤه رقم الهاتف فقط", "مشاركة البيانات مع أصدقائك ليجربوا"], "answer": 1, "explain": "يجب حماية نفسك وعدم إعطاء الاسم أو العنوان أو رقم الهاتف لغرباء أو مواقع غير معروفة."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "صحيحة أم خطأ: المحتوى الذي عيّنته على أنه خاص (Private) آمن بنسبة 100%.", "options": ["صحيحة", "خطأ"], "answer": 1, "explain": "لا تفترض ذلك؛ فقد يتعرض للاختراق أو تُسرق هاتفك، كما أن حذف المنشور لا يضمن زواله لأن غيرك قد يحتفظ بنسخة، وهذا هو البصمة الرقمية."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "أيّ إجراء يحمي خصوصيتك على منصات التواصل الاجتماعي؟", "options": ["تعيين رؤية ملفك الشخصي على عام (Public)", "نشر صورك مع موقع مدرستك", "ضبط إعدادات الخصوصية واختيار من يمكنه رؤية معلوماتك ومنشوراتك، ومصادقة من تعرفهم شخصيًا فقط", "قبول طلبات صداقة من الجميع"], "answer": 2, "explain": "تعرّف على إعدادات الخصوصية وعدّلها وفق مستوى الأمان المناسب، وتجنب كشف اسمك أو عنوانك أو مدرستك."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "ما مصطلح «نيتيكيت» (Netiquette)؟", "options": ["برنامج حماية من الفيروسات", "خدمة بريد إلكتروني", "نوع من المدونات الصغيرة", "قواعد السلوك الجيدة على الإنترنت، وهو مزيج من كلمتي شبكة (Net) وآداب (Etiquette)"], "answer": 3, "explain": "تتعلق قواعد النيتيكيت بالبريد الإلكتروني والمراسلة الفورية والمحادثة والمنتديات والمدونات ومواقع التواصل."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "عند إرسال بريد إلكتروني لأكثر من مستلم واحد مع احترام خصوصيتهم، ماذا تستخدم؟", "options": ["نسخة مخفية الوجهة (BCC)", "إظهار كل العناوين للجميع", "كتابة العناوين في نص الرسالة", "إرسال الرسالة نفسها عشر مرات"], "answer": 0, "explain": "من آداب الإنترنت احترام خصوصية الآخرين وعدم مشاركة عناوين بريدهم، واستخدام BCC عند تعدد المستلمين."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "لماذا يجب تجنب الكتابة بأحرف كبيرة في رسائلك على الإنترنت؟", "options": ["لأنها تستهلك مساحة أكبر", "لأنها أشبه بالصراخ، مع تجنب التعابير الوقحة والأخطاء الإملائية والنحوية", "لأنها ممنوعة تقنيًا", "لأنها تبطئ إرسال الرسالة"], "answer": 1, "explain": "من آداب السلوك استخدام لغة مناسبة وعدم الكتابة بأحرف كبيرة لأنها تُفهم كصراخ."}, {"topic": "الخصوصية وآداب الإنترنت", "q": "أيّ قاعدة من قواعد الحوار على الإنترنت صحيحة؟", "options": ["احذف كل مشاركة لا توافق عليها", "لا تحترم آراء من يخالفك", "احترم آراء الآخرين دائمًا حتى لو لم تتفق معهم، وعبّر بطريقة مهذبة دون لغة بذيئة", "استخدم علامات التعجب بكثرة في كل جملة"], "answer": 2, "explain": "لا تحذف المشاركات المخالفة لرأيك، بل اشرح وجهة نظرك، ولا تحذف إلا ما يتضمن أشياء سيئة لك أو لأصدقائك."}, {"topic": "التنمر الإلكتروني", "q": "ما التنمر الإلكتروني (Cyberbullying)؟", "options": ["خلاف عابر لمرة واحدة بين صديقين", "نقد عمل فني بأسلوب مهذب", "إرسال رسالة ترحيب لزميل جديد", "أي عمل ترهيب أو عدوان أو تحرش سلوكي عبر أجهزة الاتصال الرقمية بطريقة متعمدة ومتكررة"], "answer": 3, "explain": "يحدث عبر الرسائل القصيرة والبريد وغرف المحادثة ووسائل التواصل والمنتديات، ويصعب الحد منه لعدم وجود قيود على عدد المستلمين."}, {"topic": "التنمر الإلكتروني", "q": "نشر شخصٌ صور زميله ومحادثاته الخاصة على نطاق واسع دون إذنه. ما نوع هذا التنمر؟", "options": ["تنمر نشر المعلومات والصور الشخصية", "التنمر اللفظي", "التنمر الجماعي والنبذ", "تنمر صنّاع المحتوى"], "answer": 0, "explain": "يحدث هذا النوع عندما ينشر شخص أو يشارك المعلومات الشخصية والمحادثات والصور ومقاطع الفيديو دون إذن مالكها."}, {"topic": "التنمر الإلكتروني", "q": "اخترق شخص حساب زميله لينتحل شخصيته وينشر باسمه. هذا مثال على:", "options": ["التنمر اللفظي فقط", "اختراق الحسابات الشخصية وانتحال الشخصية", "المشاع الإبداعي", "البرمجيات التجريبية"], "answer": 1, "explain": "من أنواع التنمر اختراق الحساب للمراقبة أو انتحال شخصية الضحية، أو إنشاء حساب وهمي ينتحلها."}, {"topic": "التنمر الإلكتروني", "q": "تعرضت لتعليقات مسيئة متكررة على الإنترنت. ما التصرف الصحيح وفق نصائح الكتاب؟", "options": ["الرد بإساءة مثلها", "حذف حسابك نهائيًا دون إخبار أحد", "تجاهلها وعدم الرد، وحظر المتنمر والإبلاغ عنه، وإخبار والديك وطلب المساعدة", "لوم نفسك على ما يقوله المتنمرون"], "answer": 2, "explain": "تجاهل الإساءة واحظر وأبلغ، ولا ترد بإساءة مثلها، وتحدث عن تعرضك للتنمر واطلب مساعدة المقربين والمختصين."}, {"topic": "الملكية الفكرية والتراخيص", "q": "ما الملكية الفكرية (Intellectual Property)؟", "options": ["امتلاك أجهزة حاسب كثيرة", "اسم شركة برمجيات", "حق نسخ أي محتوى من الإنترنت", "أي شيء أصيل ينشئه شخص ما بعقله، ويجب احترام استعماله وحفظ حقوق أصحابه"], "answer": 3, "explain": "على الإنترنت مواد كثيرة أنشأها الناس بوقتهم الثمين، فمن الضروري احترامها وحفظ حقوق أصحابها الأصليين."}, {"topic": "الملكية الفكرية والتراخيص", "q": "أردت استخدام صورة من الإنترنت في مشروعك المدرسي. ما التصرف المحترم للملكية الفكرية؟", "options": ["ذكر مصدر الصورة وطلب الإذن قبل استخدام عمل الآخرين، أو تضمين رابط الموقع بدل إعادة النشر", "تنزيلها ونشرها كما لو كانت ملكك", "حذف اسم صاحبها", "بيعها لزملائك"], "answer": 0, "explain": "اذكر دائمًا مصدر الصور أو المعلومات، واطلب الإذن، وضمّن الروابط بدل تنزيل المحتويات وإعادة نشرها."}, {"topic": "الملكية الفكرية والتراخيص", "q": "نسخ طالب عمل زميله حرفيًا أو أعاد صياغته وادعى أنه عمله الخاص. ماذا يسمى هذا؟", "options": ["المشاع الإبداعي", "الانتحال (Plagiarism)", "الترخيص الحر", "البصمة الرقمية"], "answer": 1, "explain": "الانتحال هو نسخ عمل شخص آخر حرفيًا أو إعادة صياغته على أنه عملك، ولا تنسخ شيئًا لواجبك دون الإشارة لمصدره حتى لو كان مجانيًا."}, {"topic": "الملكية الفكرية والتراخيص", "q": "صحيحة أم خطأ: مواد المشاع الإبداعي (Creative Commons) خالية تمامًا من حقوق النشر ويفقد مبتكرها حقوقه.", "options": ["صحيحة", "خطأ"], "answer": 1, "explain": "المشاع الإبداعي أدوات تطوعية تتيح مشاركة العمل بشروط معينة، ولا يفقد المبتكر حقوق النشر الخاصة به."}, {"topic": "الملكية الفكرية والتراخيص", "q": "ما رخصة البرمجيات (Software License)؟", "options": ["برنامج مجاني دائمًا", "كلمة مرور البرنامج", "عقد أنشأه مصمم البرنامج يتعلق باستخدامه وإعادة توزيعه، ويُستخدم لحماية البرامج من الإجراءات غير القانونية", "تحديث تلقائي للبرنامج"], "answer": 2, "explain": "عند استخدام برمجيات مسجلة الملكية يجب أن يكون لديك ترخيص، وغالبًا يُشترى مع البرنامج."}, {"topic": "الملكية الفكرية والتراخيص", "q": "أيّ وصف ينطبق على البرمجيات التجريبية (Shareware)؟", "options": ["مجانية بوظائف أقل، والدفع لفتح كل المزايا", "مفتوحة المصدر يمكن تعديل كودها", "للاستخدام الشخصي فقط ولا يجوز استخدامها تجاريًا", "تتوفر للمستخدم دون تكلفة وعلى أساس تجريبي ليجرّبها ويحكم عليها قبل شراء ترخيص الإصدار الكامل"], "answer": 3, "explain": "الغرض منح المستخدم فرصة تجربة البرنامج قبل شراء الترخيص الكامل، أما الفريميوم فمجاني بوظائف أقل."}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

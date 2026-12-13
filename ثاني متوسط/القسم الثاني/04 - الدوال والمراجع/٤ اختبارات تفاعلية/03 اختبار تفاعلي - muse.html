@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الدوال والمراجع</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: الدوال والمراجع</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"topic": "الدوال النصية", "q": "لماذا نستخدم الدوال النصية في إكسل رغم أنه يختص أساسًا بالبيانات الرقمية؟", "options": ["لأن البيانات قد تحتوي على نصوص كثيرة، فتسهّل الدوال النصية التعامل معها", "لتحويل كل النصوص إلى أرقام تلقائيًا", "لإلغاء الحاجة إلى كتابة الصيغ", "لحماية ورقة العمل من التعديل"], "answer": 0, "explain": "يذكر الكتاب أن إكسل يختص بالبيانات الرقمية، لكن عند كثرة النصوص تساعد الدوال النصية على تسهيل الأمور."}, {"topic": "الدوال النصية", "q": "أيّ دالة ليست من الدوال النصية الأربع الواردة في الدرس؟", "options": ["<code>SUBSTITUTE</code>", "<code>SUM</code>", "<code>LEFT</code>", "<code>MID</code>"], "answer": 1, "explain": "الدوال النصية في الدرس هي SUBSTITUTE وLEFT وMID وRIGHT، أما SUM فهي دالة جمع رقمية."}, {"topic": "دالة SUBSTITUTE", "q": "ما وظيفة دالة التبديل <code>SUBSTITUTE</code>؟", "options": ["استخراج حروف من منتصف النص", "حساب عدد حروف النص", "تبديل جزء من النص أو كله في الخلية بنص جديد وفق شرط محدد", "ترتيب النصوص أبجديًا"], "answer": 2, "explain": "تبدّل SUBSTITUTE جزءًا من النص أو كامله بآخر جديد، مثل استبدال كلمة «التقنية» بكلمة «الإنترنت»."}, {"topic": "دالة SUBSTITUTE", "q": "في مثال الكتاب، الخلية A2 تحتوي «أ و» ويراد ظهور الاسم الكامل في B2. ما النص الجديد (New_text) الذي كُتب؟", "options": ["أ و", "A2", "الاسم", "أحمد وليد"], "answer": 3, "explain": "كُتب في مربع New_text الاسم «أحمد وليد» ليحل محل الأحرف الأولى «أ و»."}, {"topic": "دالة SUBSTITUTE", "q": "في نافذة وسيطات دالة <code>SUBSTITUTE</code>، ماذا يمثل مربع Text (النص) في مثال الكتاب؟", "options": ["الخلية A2 التي تحتوي على جزء النص المراد تبديله", "النص الجديد الذي تريد إدراجه", "عدد الحروف المراد استخراجها", "اسم الدالة نفسها"], "answer": 0, "explain": "مربع Text هو الخلية A2 المحتوية على النص الأصلي، بينما Old_text هو الكلمة المراد تغييرها وNew_text هو البديل."}, {"topic": "دالة SUBSTITUTE", "q": "من أين نصل إلى دالة <code>SUBSTITUTE</code> كما في خطوات الكتاب؟", "options": ["علامة تبويب الشريط الرئيسي ثم مجموعة رقم", "علامة تبويب الصيغ، مجموعة مكتبة الدالات، ثم نص (Text)", "علامة تبويب إدراج ثم جدول", "علامة تبويب عرض ثم إظهار الصيغ"], "answer": 1, "explain": "نضغط الخلية B2 ثم من تبويب الصيغ ومجموعة مكتبة الدالات نختار نص ثم SUBSTITUTE."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "في جملة الكتاب «أثر استخدام التقنية على حياتك»، أيّ دالة استُخدمت لاستخراج كلمة «حياتك»؟", "options": ["<code>RIGHT</code>", "<code>MID</code>", "<code>LEFT</code>", "<code>SUBSTITUTE</code>"], "answer": 2, "explain": "دالة اليسار LEFT تستخرج عددًا من الحروف من الجانب الأيسر، ومثالها في الكتاب استخراج كلمة «حياتك»."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "لاستخراج كلمة «التقنية» من منتصف جملة «أثر استخدام التقنية على حياتك» نستخدم:", "options": ["<code>SUBSTITUTE</code>", "<code>LEFT</code>", "<code>RIGHT</code>", "<code>MID</code>"], "answer": 3, "explain": "دالة الوسط MID تستخرج عددًا من الحروف من منتصف النص، ومثالها استخراج «التقنية»."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "صحيحة أم خطأ: تستخرج دالة اليسار <code>LEFT</code> الحروف من الجانب الأيمن من النص.", "options": ["صحيحة", "خطأ"], "answer": 1, "explain": "LEFT تستخرج من الجانب الأيسر، أما الجانب الأيمن فهو عمل دالة RIGHT."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "في مثال تاريخ الميلاد، لاستخراج يوم الميلاد في الخلية D2 كُتب في مربع Text:", "options": ["<code>DAY(C2)</code>", "<code>YEAR(C2)</code>", "<code>MONTH(C2)</code>", "<code>C2</code> فقط دون دالة"], "answer": 0, "explain": "لاستخراج اليوم كُتب DAY(C2) مع عدد حروف 2 في Num_Chars، وظهرت النتيجة في D2."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "عند استخدام دالة <code>MID</code> لاستخراج الشهر في الخلية E2، ما قيمة Start_num وNum_chars في الكتاب؟", "options": ["Start_num تساوي 2 وNum_chars تساوي 4", "Start_num تساوي 1 وNum_chars تساوي 2", "Start_num تساوي 0 وNum_chars تساوي 1", "Start_num تساوي 4 وNum_chars تساوي 2"], "answer": 1, "explain": "كُتب MONTH(C2) في Text، وبدء العد 1 وهو موقع الحرف الأول للشهر، وعدد الحروف 2."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "لاستخراج السنة في الخلية F2 بدالة <code>RIGHT</code>، كم عدد الحروف (Num_Chars) الذي كُتب؟", "options": ["2", "1", "4", "3"], "answer": 2, "explain": "كُتب YEAR(C2) في Text وعدد الحروف 4 لاستخراج سنة الميلاد كاملة."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "إذا كانت الكلمة «الأبجدية» في الخلية A1، فما الذي تعرضه الصيغة <code>=MID(A1;3;4)</code>؟", "options": ["لأبج", "الأب", "بجدي", "أبجد"], "answer": 3, "explain": "تبدأ MID من الحرف الثالث وتأخذ 4 حروف، فتكون النتيجة «أبجد» كما في تدريب الكتاب."}, {"topic": "دوال LEFT وMID وRIGHT", "q": "ما الصيغة الصحيحة لالتقاط الأحرف الأربعة الأولى من سلسلة البيانات في الخلية B4؟", "options": ["<code>=LEFT(B4;4)</code>", "<code>=RIGHT(B4;4)</code>", "<code>=LEFT(B4;4;4)</code>", "<code>=LEFT(4;0;B4)</code>"], "answer": 0, "explain": "تأخذ LEFT وسيطتين: النص وعدد الحروف، فالصيغة =LEFT(B4;4) كما في تدريب الكتاب."}, {"topic": "المراجع النسبية", "q": "ماذا يحدث للصيغة عند نسخ خلية تحتوي على مرجع نسبي؟", "options": ["تبقى كما هي تمامًا في كل الخلايا", "تتغير تلقائيًا بحسب الموضع النسبي للصفوف والأعمدة", "تتحول إلى نص ثابت", "تُحذف من الخلية الأصلية"], "answer": 1, "explain": "المرجع النسبي يتغير عند النسخ اعتمادًا على الموضع النسبي للصفوف والأعمدة."}, {"topic": "المراجع النسبية", "q": "في مثال المنتجات كُتبت في D2 الصيغة <code>=B2*C2</code> لحساب السعر الإجمالي. ماذا تصبح عند نسخها إلى D3؟", "options": ["<code>=B2*C2</code>", "<code>=B3*C2</code>", "<code>=B3*C3</code>", "<code>=C3*B2</code>"], "answer": 2, "explain": "بتغير الصف يتغير رقم صف المراجع، فتصبح في D3 الصيغة =B3*C3."}, {"topic": "المراجع النسبية", "q": "صحيحة أم خطأ: يمكن استخدام أمري النسخ واللصق بدلًا من أداة التعبئة التلقائية لنسخ الصيغ.", "options": ["صحيحة", "خطأ"], "answer": 0, "explain": "يذكر الكتاب أنه يمكن استخدام النسخ واللصق بدلًا من التعبئة التلقائية، التي تملأ خلايا كثيرة بسرعة لنسخ الصيغ والدوال."}, {"topic": "المراجع المطلقة والمختلطة", "q": "كيف ننشئ مرجعًا مطلقًا لا يتغير عند نسخه؟", "options": ["بتكرار المرجع مرتين في الصيغة", "بوضع علامة # قبل المرجع", "بكتابة المرجع بين قوسين", "بوضع علامة الدولار ($) قبل حرف العمود ورقم الصف مثل <code>$A$1</code>"], "answer": 3, "explain": "علامة الدولار تجعل المرجع مطلقًا، فيظل العمود والصف ثابتين عند النسخ أو التعبئة التلقائية."}, {"topic": "المراجع المطلقة والمختلطة", "q": "في مثال الضريبة، قيمة 1.15 في الخلية F2 وكُتبت في B2 الصيغة <code>=C2/$F$2</code>. ماذا تصبح في B3؟", "options": ["<code>=C3/$F$2</code>", "<code>=C3/$F$3</code>", "<code>=C2/$F$2</code>", "<code>=B3/$F$2</code>"], "answer": 0, "explain": "يتغير مرجع C2 إلى C3، بينما يبقى $F$2 ثابتًا لأن مرجع الضريبة مطلق."}, {"topic": "المراجع المطلقة والمختلطة", "q": "أيّ مفتاح يطبّق المرجع المطلق على الخلية المحددة بسرعة؟", "options": ["<code>F1</code>", "<code>F4</code>", "<code>Ctrl + Enter</code>", "<code>Shift</code>"], "answer": 1, "explain": "يمكن الضغط على الخلية المراد قفلها ثم الضغط على F4 لتطبيق المرجع المطلق، أما Ctrl+Enter فيبقيك في الخلية النشطة."}, {"topic": "المراجع المطلقة والمختلطة", "q": "المرجع <code>B$7</code> في صيغة حساب السعر بعد تخفيض 50% هو:", "options": ["مرجع مطلق للعمود", "مرجع نسبي كامل", "مرجع مختلط: الصف ثابت والعمود نسبي", "مرجع مطلق كامل"], "answer": 2, "explain": "علامة الدولار قبل رقم الصف تثبّت الصف، فيسمى مرجعًا مطلقًا للصف، وهو أحد شكلي المرجع المختلط."}, {"topic": "المراجع المطلقة والمختلطة", "q": "عند نسخ الصيغة <code>=B2*$G2</code> من B3 إلى C3 (أفقيًا)، ماذا تصبح؟", "options": ["<code>=C3*$G3</code>", "<code>=B2*$G2</code>", "<code>=C2*$H2</code>", "<code>=C2*$G2</code>"], "answer": 3, "explain": "يتغير العمود النسبي B إلى C، بينما يبقى عمود G ثابتًا بعلامة الدولار أمامه."}, {"topic": "رسائل الخطأ", "q": "ظهرت في خليتك الرسالة <code>####</code>. ما المشكلة والحل؟", "options": ["القيمة أكبر من الخلية، اضبط عرض العمود", "قسمة على صفر، تحقق من الأرقام", "المرجع غير صالح، تحقق من الصيغة", "النص غير معروف في الصيغة"], "answer": 0, "explain": "تظهر #### عندما تكون القيمة أو النص أكبر من الخلية، والحل ضبط عرض العمود لإظهار المعلومات."}, {"topic": "رسائل الخطأ", "q": "أيّ رسالة خطأ تظهر عند محاولة القسمة على صفر؟", "options": ["<code>#VALUE!</code>", "<code>#DIV/0!</code>", "<code>#REF!</code>", "<code>#NAME?</code>"], "answer": 1, "explain": "تظهر #DIV/0! عند القسمة على 0، وعليك التحقق من الأرقام."}, {"topic": "رسائل الخطأ", "q": "حذفتَ صفًا كانت تشير إليه صيغة، فظهرت رسالة خطأ. أيّ رسالة هي الأرجح؟", "options": ["<code>#NUM!</code> لأن البيانات الرقمية غير صالحة", "<code>####</code> لأن العمود ضيق", "<code>#REF!</code> لأن المرجع أصبح غير صالح", "<code>#NULL!</code> لأن المراجع غير مفصولة"], "answer": 2, "explain": "تظهر #REF! عندما يكون المرجع غير صالح، كما عند حذف صف أو عمود تشير إليه الصيغة."}, {"topic": "رسائل الخطأ", "q": "صحيحة أم خطأ: تظهر رسالة <code>#NAME?</code> عندما لا يتم التعرف على النص الموجود في الصيغة.", "options": ["صحيحة", "خطأ"], "answer": 0, "explain": "هذا هو شرح الكتاب لرسالة #NAME?، أما #VALUE! فتتطلب التحقق من طريقة كتابة الصيغة أو الخلايا المشار إليها."}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>
