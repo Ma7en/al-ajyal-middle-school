@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | جداول بيانات إكسل في بايثون</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: جداول بيانات إكسل في بايثون</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "باستخدام بايثون يمكنك أتمتة بعض المهام المتكررة وإجراء عمليات حسابية معقدة بشكل أسرع من العمل مع إكسل فقط.", "options": ["لرسم الصور فقط", "لأتمتة المهام المتكررة وإجراء العمليات الحسابية المعقدة بشكل أسرع", "لاستبدال ملفات إكسل نهائيًا", "لأن إكسل لا يحتوي على جداول"], "q": "لماذا نستخدم بايثون إلى جانب إكسل رغم أننا نعرف استخدام إكسل؟", "topic": "لماذا بايثون مع إكسل والمكتبة"}, {"answer": 2, "explain": "لاستخدام بايثون مع إكسل تحتاج إلى مكتبة تسمى أوبن بيكسل openpyxl.", "options": ["<code>pandas</code>", "<code>excelpy</code>", "<code>openpyxl</code> أوبن بيكسل", "<code>numpy</code>"], "q": "ما اسم المكتبة اللازمة لاستخدام بايثون مع إكسل في هذا الدرس؟", "topic": "لماذا بايثون مع إكسل والمكتبة"}, {"answer": 3, "explain": "الخطوات: الضغط على Packages، ثم كتابة openpyxl في البحث، ثم اختيارها والضغط على Install حتى تظهر رسالة اكتمال التثبيت.", "options": ["استيراد المكتبة بـ import", "كتابة openpyxl في شريط البحث", "الضغط على Install", "الضغط على Packages الحزم في نافذة PyCharm"], "q": "رتّب خطوات تثبيت <code>openpyxl</code> في <code>PyCharm</code> كما في الكتاب: ما الخطوة الأولى؟", "topic": "لماذا بايثون مع إكسل والمكتبة"}, {"answer": 1, "explain": "بعد التثبيت تحتاج إلى استيراد المكتبة بأمر import openpyxl حتى تكون متاحة في مقطعك البرمجي.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يكفي تثبيت مكتبة <code>openpyxl</code> في <code>PyCharm</code> لاستخدامها، ولا حاجة إلى استيرادها في المقطع البرمجي.", "topic": "لماذا بايثون مع إكسل والمكتبة"}, {"answer": 2, "explain": "يُطلق على ملف إكسل اسم دفتر العمل Workbook، ويمكن أن يحتوي على أكثر من ورقة عمل واحدة.", "options": ["ورقة عمل Worksheet", "حزمة Package", "دفتر العمل Workbook", "خلية Cell"], "q": "ماذا يُطلق على ملف إكسل في مكتبة <code>openpyxl</code>؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 1, "explain": "للعمل على ملف إكسل موجود تستخدم دالة تحميل دفتر العمل load_workbook، وهي وحدة داخل مكتبة openpyxl.", "options": ["<code>openpyxl.create_workbook()</code>", "<code>openpyxl.load_workbook()</code>", "<code>openpyxl.read_excel()</code>", "<code>openpyxl.save()</code>"], "q": "ما الدالة المستخدمة للعمل على ملف إكسل موجود سابقًا؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 0, "explain": "عليك وضع الملف في نفس المجلد مع المقطع البرمجي، أو استخدام المسار المطلق للملف.", "options": ["يجب وضعه في المجلد نفسه مع المقطع البرمجي أو استخدام المسار المطلق للملف", "يجب أن يكون على سطح المكتب حتمًا", "لا أهمية لمكانه أبدًا", "يجب حذفه قبل التحميل"], "q": "عند تحميل ملف مثل <code>nutrition.xlsx</code> بـ <code>load_workbook(path)</code>، ما الشرط المتعلق بمكان الملف؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 3, "explain": "سمة sheetnames تعرض أسماء الأوراق التي يحتوي عليها دفتر العمل، وهي في المثال arabic وenglish.", "options": ["<code>12</code>", "<code>[\"nutrition\"]</code>", "<code>A1</code>", "<code>[\"arabic\", \"english\"]</code>"], "q": "في مثال الكتاب: <code>sheet_name = wb.sheetnames</code> ثم طباعتها، ما المخرجات لملف التغذية؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 1, "explain": "يُحمَّل الأمر الورقة المسماة arabic في المتغير sheet_obj بأخذها من دفتر العمل كمفتاح.", "options": ["<code>sheet_obj = load_workbook('arabic')</code>", "<code>sheet_obj = wb['arabic']</code>", "<code>sheet_obj = openpyxl['arabic']</code>", "<code>sheet_obj = wb.sheetnames</code>"], "q": "كيف تحمّل ورقة «arabic» في متغير كما في أمثلة الكتاب؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 0, "explain": "لمعرفة عدد الصفوف والأعمدة في الورقة تستخدم سمة الصف الأقصى max_row وسمة العمود الأقصى max_column.", "options": ["عدد الصفوف وعدد الأعمدة الموجودة في الورقة", "اسم الورقة ولونها", "قيمة أول خلية وآخر خلية", "عدد أوراق دفتر العمل"], "q": "ماذا تعطيك سمتا <code>max_row</code> و<code>max_column</code> في ورقة العمل؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 0, "explain": "ملف التغذية في المثال يحتوي على 12 صفًا و12 عمودًا كما ظهر في المخرجات.", "options": ["إجمالي الصفوف 12 والأعمدة 12", "إجمالي الصفوف 3 والأعمدة 11", "إجمالي الصفوف 10 والأعمدة 10", "إجمالي الصفوف 1 والأعمدة 2"], "q": "في مثال الكتاب طبع <code>sheet_obj.max_row</code> و<code>sheet_obj.max_column</code> لورقة arabic. ما النتيجتان؟", "topic": "دفاتر العمل وأوراق العمل"}, {"answer": 3, "explain": "تحتوي كل خلية على خاصيتين رئيسيتين هما موقعها في الملف وقيمتها.", "options": ["لونها وحجم خطها", "نوعها ومسارها", "اسمها وعدد أوراقها", "موقعها في الملف وقيمتها"], "q": "ما الخاصيتان الرئيسيتان لكل خلية في ورقة عمل إكسل؟", "topic": "الوصول إلى الخلايا وقيمها"}, {"answer": 1, "explain": "طباعة كائن الخلية تعرض اسم الورقة وموقع الخلية، ونوعه class openpyxl.cell.cell.Cell، لا القيمة نفسها.", "options": ["<code>12</code>", "<code>&lt;Cell \"arabic\".A1&gt;</code> أي اسم الورقة وموقع الخلية", "قيمة الخلية A1 مباشرة", "اسم ملف التغذية"], "q": "ماذا يطبع <code>print(cell)</code> إذا كان <code>cell = sheet_obj[\"A1\"]</code> في ورقة arabic؟", "topic": "الوصول إلى الخلايا وقيمها"}, {"answer": 2, "explain": "للحصول على قيمة الخلية تحتاج إلى استدعاء سمة قيمة كائن الخلية value.", "options": ["باستخدام <code>wb.save()</code>", "باستخدام <code>type(cell)</code>", "باستدعاء سمة القيمة <code>cell.value</code>", "باستخدام <code>wb.sheetnames</code>"], "q": "كيف تحصل على قيمة الخلية لا موقعها؟", "topic": "الوصول إلى الخلايا وقيمها"}, {"answer": 2, "explain": "للحصول على سعرات الحليب عليك أولًا العثور على موقعها وهو C3، ثم استدعاء سمة القيمة في هذه الخلية.", "options": ["الخلية D12", "الخلية B1", "الخلية C3", "الخلية A1"], "q": "في مثال الكتاب، أين يقع عدد السعرات الحرارية <code>kCal</code> للحليب في ملف التغذية؟", "topic": "الوصول إلى الخلايا وقيمها"}, {"answer": 2, "explain": "تُستخدم iter_rows عندما تريد جميع قيم صف أو أكثر، وiter_cols عندما تريد جميع قيم عمود أو أكثر في ورقة العمل.", "options": ["iter_rows للأعمدة وiter_cols للصفوف", "iter_rows للتثبيت وiter_cols للاستيراد", "iter_rows للحصول على قيم صف أو أكثر، وiter_cols للحصول على قيم عمود أو أكثر", "كلتاهما لحفظ الملف"], "q": "متى تستخدم دالة <code>iter_rows</code> ومتى تستخدم <code>iter_cols</code>؟", "topic": "iter_rows وiter_cols"}, {"answer": 1, "explain": "إذا لم تحدد الفهرس الأصغر والأكبر للصف والعمود فسيبدأ نطاق البحث من الخلية الأولى A1.", "options": ["من آخر خلية في الورقة", "من الخلية الأولى A1", "لا يبدأ أبدًا", "من الخلية C3"], "q": "إذا لم تحدد الفهارس في <code>iter_rows</code> أو <code>iter_cols</code>، من أين يبدأ نطاق البحث؟", "topic": "iter_rows وiter_cols"}, {"answer": 0, "explain": "min_row وmax_row كلاهما 3 فيُختار صف واحد هو صف الحليب، ومن العمود 3 إلى 11، ثم تطبع الحلقات المتداخلة قيمة كل خلية.", "options": ["صف الحليب الثالث من العمود 3 إلى العمود 11", "العمود الثالث كاملًا", "ثلاثة صفوف و11 عمودًا كلها", "الخلية C11 فقط"], "q": "في مثال الحقائق الغذائية للحليب: <code>rows = sheet_obj.iter_rows(min_row=3, max_row=3, min_col=3, max_col=11)</code> ماذا يختار هذا؟", "topic": "iter_rows وiter_cols"}, {"answer": 3, "explain": "استُخدمت حلقات for المتداخلة لطباعة قيمة كل خلية: الخارجية تمر على الصفوف أو الأعمدة والداخلية على الخلايا.", "options": ["لتثبيت المكتبة", "لأن print لا تعمل إلا مرتين", "لحفظ الملف مرتين", "لأن النتيجة صفوف داخلها خلايا، فتمر الخارجية على كل صف والداخلية على كل خلية فيه وتطبع cell.value"], "q": "لماذا استُخدمت حلقتا <code>for</code> متداخلتان لطباعة قيم <code>rows</code> أو <code>cols</code>؟", "topic": "iter_rows وiter_cols"}, {"answer": 1, "explain": "يُختار عمود السعرات الثالث من الصف 3 إلى 12، فتُطبع سعرات جميع المكونات: 61 143 149 ... إلخ.", "options": ["حقائق الحليب فقط", "السعرات الحرارية لجميع المكونات من الصف 3 إلى 12 في العمود الثالث", "أسماء الأوراق", "عناوين الأعمدة فقط"], "q": "في مثال السعرات: <code>cols = sheet_obj.iter_cols(min_col=3, max_col=3, min_row=3, max_row=12)</code> ما الذي يُطبع؟", "topic": "iter_rows وiter_cols"}, {"answer": 0, "explain": "يمكنك تغيير قيمة الخلية بدالة cell مع فهرس الصف والعمود، فالصف 1 والعمود 2 هو الخلية B1.", "options": ["<code>sheet_obj.cell(row=1, column=2).value = \"30 جرام\"</code>", "<code>print(\"30 جرام\")</code>", "<code>wb.sheetnames = \"30 جرام\"</code>", "<code>sheet_obj.max_row = \"30 جرام\"</code>"], "q": "كيف تغيّر قيمة خلية باستخدام دالة الخلية <code>cell(row, column)</code> كما في تغيير B1 إلى «30 جرام»؟", "topic": "كتابة القيم وحفظها"}, {"answer": 3, "explain": "لحفظ دفتر العمل بعد التغيير تستخدم wb.save باسم الملف، فإذا فتحت الملف مرة أخرى تغيرت القيم.", "options": ["<code>import openpyxl</code>", "<code>wb.load_workbook(\"nutrition.xlsx\")</code>", "<code>print(cell.value)</code>", "<code>wb.save(\"nutrition.xlsx\")</code>"], "q": "ما الأمر الذي يحفظ تغييراتك في ملف إكسل بعد تعديل القيم ببايثون؟", "topic": "كتابة القيم وحفظها"}, {"answer": 0, "explain": "عند حفظ التغييرات يجب أن يكون الملف مفتوحًا في بايثون فقط؛ فإذا كان مفتوحًا في إكسل في الوقت نفسه لن تحدث التغييرات وستظهر رسالة خطأ.", "options": ["خطأ", "صح"], "q": "صح أم خطأ: يمكن حفظ التغييرات من بايثون بينما ملف إكسل مفتوح في برنامج إكسل في الوقت نفسه دون مشكلة.", "topic": "كتابة القيم وحفظها"}, {"answer": 2, "explain": "يجب تغيير كل قيمة وفق الصيغة new_value = old_value * 30 / 100.", "options": ["<code>new_value = old_value * 100 / 30</code>", "<code>new_value = old_value / 30</code>", "<code>new_value = old_value * 30 / 100</code>", "<code>new_value = old_value + 30</code>"], "q": "لتحويل القيم الغذائية من كل 100 جرام إلى كل 30 جرام، ما الصيغة المستخدمة في الكتاب؟", "topic": "كتابة القيم وحفظها"}, {"answer": 3, "explain": "قيم الخلايا من نوع كائن، فتحتاج إلى تحويلها إلى عدد عشري float لإجراء العمليات الحسابية، وتمر الحلقتان على كل صف وكل عمود.", "options": ["لأن float تحفظ الملف", "لأن float تغلق إكسل", "لأن float تطبع القيم", "لأن قيم الخلايا من نوع كائن object وتحتاج إلى تحويلها إلى عدد عشري لإجراء العمليات الحسابية"], "q": "في كود تحويل القيم استُخدمت حلقتان <code>for row in range(3,13)</code> و<code>for col in range(2,12)</code> مع <code>float(old_value)</code>. لماذا التحويل إلى <code>float</code>؟", "topic": "كتابة القيم وحفظها"}, {"answer": 1, "explain": "يختبر الكود قيمة العمود الخامس لكل صف من 3 إلى 12، فإذا كانت أصغر من 2 طبع قيمة العمود الأول أي اسم المكون.", "options": ["حذف الصفوف التي قيمتها أصغر من 2", "طباعة أسماء المكونات التي قيمة عمودها الخامس أصغر من 2", "طباعة أسماء أوراق العمل", "تغيير كل القيم إلى 2"], "q": "تدريب الكتاب: كود يمر بـ <code>for row in range(3,13)</code> ويقرأ <code>column=5</code> فإذا كانت القيمة أصغر من 2 طبع قيمة <code>column=1</code> في الصف نفسه. ما وظيفته؟", "topic": "كتابة القيم وحفظها"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

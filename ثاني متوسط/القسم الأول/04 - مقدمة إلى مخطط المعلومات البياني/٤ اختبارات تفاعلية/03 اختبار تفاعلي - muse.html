@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | مقدمة إلى مخطط المعلومات البياني</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: مقدمة إلى مخطط المعلومات البياني</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "يُعرّف بأنه تمثيل مرئي ملخص للمعلومات أو البيانات أو المعرفة، ويستخدم واسعًا لسهولة قراءته وفهمه وتذكره.", "options": ["برنامج لتحرير الفيديو", "جدول نصي طويل بلا صور", "تمثيل مرئي ملخص للمعلومات أو البيانات أو المعرفة", "قائمة بأسماء الملفات"], "q": "ما تعريف مخطط المعلومات البياني؟", "topic": "مفهوم مخطط المعلومات البياني وأغراضه"}, {"answer": 3, "explain": "من أغراضه أيضًا عرض عوامل التغير في البيانات عبر الزمن وتقديم عناصر البيانات لإحداث تأثير بصري قوي، لا إخفاؤها.", "options": ["نقل رسالة محددة بسرعة", "تبسيط عرض كمية كبيرة من المعلومات", "توضيح العلاقة بين البيانات وكيفية ارتباطها", "إخفاء البيانات عن الجمهور"], "q": "أي غرض ليس من أغراض استخدام مخطط المعلومات البياني في الدرس؟", "topic": "مفهوم مخطط المعلومات البياني وأغراضه"}, {"answer": 0, "explain": "من أغراضه عرض عوامل التغير في البيانات على مدار فترة زمنية كإظهار الترتيب الزمني للأحداث.", "options": ["صح", "خطأ"], "q": "طالب يريد إظهار الترتيب الزمني لأحداث تاريخية وتغيرها على مدار فترة زمنية، فمخطط المعلومات البياني مناسب لذلك.", "topic": "مفهوم مخطط المعلومات البياني وأغراضه"}, {"answer": 1, "explain": "يجذب الانتباه ويولد الاهتمام ويقدم الموضوع مركزًا ومختصرًا.", "options": ["زيادة عدد الصفحات وتعقيد المعلومات", "جذب الانتباه وتوليد الاهتمام، وتقديم الموضوع بطريقة مركزة ومختصرة", "الاستغناء عن المصادر والدقة", "حذف الصور والرسوم"], "q": "ما مميزتا استخدام مخطط المعلومات البياني اللتان ذكرهما الدرس؟", "topic": "مفهوم مخطط المعلومات البياني وأغراضه"}, {"answer": 2, "explain": "الكفاءة والدقة تعني تسلسلًا سهل الفهم ببيانات موثوقة وصحيحة.", "options": ["كتابة نصوص طويلة معقدة", "استخدام ألوان كثيرة فقط", "عرض المعلومات في تسلسل سهل الفهم يتضمن إحصائيات ومراجع وحقائق وجداول زمنية موثوقة وصحيحة", "تجاهل ترتيب المعلومات"], "q": "ماذا تعني خاصية «الكفاءة والدقة» في مخطط المعلومات البياني؟", "topic": "خصائص مخطط المعلومات البياني"}, {"answer": 0, "explain": "البساطة والوضوح من الخصائص الرئيسة إلى جانب الكفاءة والدقة والجاذبية والفعالية والتوازن.", "options": ["صح", "خطأ"], "q": "خاصية «البساطة والوضوح» تعني إثراء ودعم النصوص المعقدة لتبسيط وتسهيل فهم المعلومات.", "topic": "خصائص مخطط المعلومات البياني"}, {"answer": 3, "explain": "التوازن بين كمية البيانات والتصميم أمر بالغ الأهمية لتوصيل الرسالة الصحيحة، وتقديم معلومات كافية دون مبالغة.", "options": ["لم يخلّ بأي خاصية", "الجاذبية والفعالية فقط", "الكفاءة والدقة فقط", "التوازن بين كمية البيانات وتصميم المخطط"], "q": "مخطط مليء بكمية هائلة من البيانات وتصميم مزدحم فلم تصل رسالته، أي خاصية أخلّ بها صاحبه؟", "topic": "خصائص مخطط المعلومات البياني"}, {"answer": 1, "explain": "المخطط المفرد يعتمد على تمثيل بصري واحد لعرض بيانات محددة، ويُختار النوع حسب طبيعة البيانات.", "options": ["مخطط الخريطة", "المخطط المفرد", "المخطط الهرمي", "مخطط السيرة الذاتية المرئية"], "q": "تريد عرض بيانات محددة بتمثيل بصري واحد كالمخطط الدائري أو مخطط الأعمدة، فأي نوع تختار؟", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 2, "explain": "المخطط القائم على صورة مناسب للكتيبات والملصقات التوضيحية، كتدريب مخطط قائم على صورة عن المملكة العربية السعودية.", "options": ["المخطط الزمني", "مخطط المقارنة", "مخطط قائم على صورة أو صورة بيانية", "المخطط الانسيابي"], "q": "أي نوع يناسب إنشاء الكتيبات والملصقات التوضيحية ويعتمد على الصور ونصوص وبيانات حول نقطة ما؟", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 3, "explain": "المخطط الزمني يعرض الأحداث بترتيب زمني ويناسب إظهار التغير بمرور الوقت أو ارتباط شيء بآخر.", "options": ["مخطط المقارنة", "المخطط الهرمي", "المخطط المفرد", "المخطط الزمني"], "q": "تريد إظهار كيفية تغير شيء ما بمرور الوقت وتسهيل فهم قصة طويلة ومعقدة، فأي نوع أنسب؟", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 0, "explain": "هذا هو وصف مخطط المقارنة في الدرس.", "options": ["صح", "خطأ"], "q": "مخطط المقارنة طريقة مرئية لمقارنة الخيارات المختلفة وإبراز أوجه الاختلاف بين الأشياء المتشابهة وأوجه التشابه بين المختلفة وإثبات أن أحد الخيارات أفضل.", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 1, "explain": "مخطط الخريطة أو الموقع يقدم المعلومات بصريًا فيما يتعلق بالمناطق الجغرافية.", "options": ["المخطط الانسيابي", "مخطط الخريطة أو الموقع", "المخطط التوضيحي", "المخطط المفرد"], "q": "تريد مقارنة أماكن وثقافات وفق مناطقها الجغرافية ببيانات دقيقة تم التحقق منها، فأي نوع تختار؟", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 2, "explain": "المخطط الانسيابي يلخص الخطوات المتبعة في صنع منتج أو سلسلة عملية ويسهل تصور التعليمات المعقدة.", "options": ["مخطط السيرة الذاتية المرئية", "مخطط الخريطة", "المخطط الانسيابي", "المخطط المفرد"], "q": "تريد تلخيص خطوات صنع منتج أو وصف سلسلة عملية معقدة من التعليمات، فأي نوع أنسب؟", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 3, "explain": "المخطط التوضيحي مثالي لعلم الأحياء والصحة والتعليم والتسويق، أما السيرة الذاتية المرئية فتناسب الإعلان والتسويق والتصميم الجرافيكي.", "options": ["لأنه سيرة ذاتية", "لأنه يعرض الأحداث بترتيب زمني فقط", "لأنه يقارن الأماكن الجغرافية", "لأنه يبسط المعلومات المعقدة ويشرحها بطريقة مرئية وفعالة، ويناسب الصحة والتعليم والأحياء والتسويق"], "q": "في تدريب الدرس، أنشأت مخططًا توضيحيًا حول مرض الزهايمر يشمل تعريفه وأعراضه وكيفية التعامل مع مريضه، لماذا يناسب هذا النوع؟", "topic": "أنواع مخطط المعلومات البياني"}, {"answer": 0, "explain": "هذه هي الخطوات الست المتسلسلة في الدرس.", "options": ["اختيار الموضوع، تحديد الجمهور، تحديد الأهداف، جمع البيانات، التصميم، المراجعة والنشر", "جمع البيانات ثم اختيار الموضوع ثم النشر", "التصميم ثم تحديد الجمهور ثم جمع البيانات", "المراجعة ثم اختيار الموضوع ثم التصميم"], "q": "ما الترتيب الصحيح لخطوات تصميم مخطط المعلومات البياني؟", "topic": "خطوات تصميم مخطط المعلومات البياني"}, {"answer": 1, "explain": "اختيار الموضوع هو الخطوة الأولى، ويُحدد الجمهور بناء على المستوى المعرفي المتوقع، ويعالج المخطط إحدى مشاكل الجمهور ويحلها.", "options": ["اختر موضوعًا مملًا لا مصادر له", "اختر موضوعًا مثيرًا للاهتمام يمكن دعمه بسهولة بالمصادر الصحيحة للمعلومات والبيانات", "اختر أكبر موضوع ممكن", "لا تفكر في الموضوع قبل التصميم"], "q": "عند اختيار موضوع المخطط، ما النصيحة في الدرس؟", "topic": "خطوات تصميم مخطط المعلومات البياني"}, {"answer": 2, "explain": "تنوع البيانات يشمل النصوص والمعلومات الرقمية والصور والخرائط الجغرافية والرسوم البيانية.", "options": ["الطباعة والمشاركة", "اختيار الألوان والخطوط", "جمع المعلومات والبيانات الموثوقة من مصادر مختلفة متنوعة، ثم فرزها للوصول إلى المادة العلمية في شكلها النهائي بعد المعالجة والتنظيم", "حذف العناصر وإضافة العناوين"], "q": "ما المهمتان الرئيسيتان في مرحلة جمع البيانات؟", "topic": "خطوات تصميم مخطط المعلومات البياني"}, {"answer": 1, "explain": "الخطوة الأخيرة هي المراجعة والنشر: تراجع المخطط للتأكد من مناسبته وخلوه من الأخطاء ثم تنشره، كما تذكر مصادر معلوماتك.", "options": ["صح", "خطأ"], "q": "قبل نشر مخططك لا حاجة لمراجعته ما دمت انتهيت من تصميمه.", "topic": "خطوات تصميم مخطط المعلومات البياني"}, {"answer": 3, "explain": "كانفا يجعل الأفكار المعقدة وكميات البيانات الكبيرة سهلة الفهم، ويتيح صورًا ورسومات وخطوطًا مفتوحة المصدر، وبترقية الحساب أدوات ومحتوى مميزًا.", "options": ["برنامج جداول بيانات", "برنامج لتحرير الفيديو يعمل دون إنترنت فقط", "متصفح إنترنت", "تطبيق مجاني سهل لتصميم الرسومات، وعملك محفوظ على الشبكة ويمكن الوصول إليه من أي حاسب متصل بالإنترنت"], "q": "ما تطبيق كانفا (<code>Canva</code>) وما ميزة كونه تطبيقًا سحابيًا؟", "topic": "التصميم بكانفا"}, {"answer": 0, "explain": "<code>Templates</code> للقوالب، و<code>Uploads</code> لتحميل عناصرك، و<code>Elements</code> لبنات البناء، و<code>Text</code> لإضافة العناوين والنصوص، و<code>Background</code> للخلفية.", "options": ["عناصر كلبنات البناء التي تستخدمها لبناء تصميمك", "قوالب متعددة لكل تصميم", "تحميل عناصرك الخاصة كالصور والرسومات", "إضافة خلفية للتصميم"], "q": "أي وصف يطابق أداة «العناصر» (<code>Elements</code>) في واجهة كانفا؟", "topic": "التصميم بكانفا"}, {"answer": 1, "explain": "توجد عشرات الآلاف من القوالب، ويمكنك تغيير الألوان والصور وغيرها حسب رغبتك، واختيار النوع المناسب لمشروعك.", "options": ["ملفات فيديو جاهزة لا يمكن تعديلها", "تصميمات سابقة الإنشاء مرنة وقابلة للتخصيص بالكامل؛ من الشريط الجانبي تضغط <code>Templates</code> وتختار المناسب فيوضع في تصميمك", "صور لا يمكن تغيير ألوانها", "خطوط فقط"], "q": "ما قوالب كانفا وكيف تختار قالبًا من مكتبتها؟", "topic": "التصميم بكانفا"}, {"answer": 2, "explain": "عند الضغط على عنصر يظهر شريط علوي بخيارات التعديل، ويمكن تحريك العنصر بسحبه إلى موضعه الجديد.", "options": ["الحذف بإغلاق كانفا، والحجم لا يتغير", "الحذف من قائمة ملف، والحجم من العناصر", "تضغط على العنصر ثم <code>Delete</code> أو مفتاح <code>Delete</code>، وتغيّر الحجم بالضغط المستمر على أي زاوية وسحبها لتكبيره أو تصغيره", "لا يمكن حذف العناصر"], "q": "كيف تحذف عنصرًا من مخطط المعلومات البياني وكيف تغيّر حجم عنصر؟", "topic": "التصميم بكانفا"}, {"answer": 0, "explain": "يُدرج الشكل في وسط ورقة العمل ثم تنقله بالسحب والإفلات، والأشكال والصور مكون رئيس للتصميم الجرافيكي تجذب الانتباه وتبرز بيانات معينة.", "options": ["صح", "خطأ"], "q": "لإضافة شكل إلى مخططك، تضغط من الشريط الجانبي على <code>Elements</code> ثم في قسم <code>Shapes & Lines</code> تضغط <code>See all</code> وتسحب الشكل وتفلته في المحرر.", "topic": "التصميم بكانفا"}, {"answer": 3, "explain": "المخطط لا يحتاج فقرات نص طويلة، بل صورًا تعرض البيانات بطريقة محفزة بصريًا تثير اهتمام المتلقي ويفهمها.", "options": ["من <code>Templates</code> ثم اختيار قالب", "لا يمكن إضافة صور من الجهاز", "من قائمة ملف ثم تنزيل", "من الشريط الجانبي <code>Uploads</code> ثم <code>Upload media</code> واختيار الصور وفتحها ثم الضغط على الصورة المرادة فتُضاف"], "q": "كيف تضيف صورة من جهاز الحاسب إلى مخططك في كانفا؟", "topic": "التصميم بكانفا"}, {"answer": 0, "explain": "يخزن كانفا بياناتك على السحابة فتتاح من أي حاسب متصل بالإنترنت، وتفتح مخططك من مشاريعك <code>Your projects</code> بالضغط على صورته المصغرة فيفتح في علامة تبويب جديدة.", "options": ["كانفا يحفظ تصميماتك تلقائيًا على السحابة، وللتصدير من قائمة ملف <code>File</code> تختار تنزيل <code>Download</code> ونوع الملف مثل <code>PNG</code> أو <code>PDF</code> للمشاركة مع الزملاء", "يجب طباعته فورًا وإلا ضاع", "الحفظ ممكن لكن التصدير مستحيل", "يُحفظ على جهاز واحد فقط ولا يمكن فتحه من غيره"], "q": "طالب أنهى مخططًا عن الزكاة ويريد حفظه وتصديره ومشاركته، ما الصحيح وفق الدرس؟", "topic": "التصميم بكانفا"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

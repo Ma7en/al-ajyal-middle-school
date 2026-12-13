@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الدوال</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الدوال</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "الدالة مجموعة أوامر مجمعة باسم واحد، ويتم تنفيذها من خلال استدعائها عند الحاجة لها.", "options": ["حلقة تتكرر عددًا محددًا من المرات", "مجموعة أوامر جُمعت في مكان واحد وأُعطيت اسمًا وتُنفذ باستدعائها عند الحاجة", "متغير يخزن رقمًا واحدًا", "شرط يختبر قيمة منطقية"], "q": "ما الدالة <code>Function</code> في بايثون؟", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 0, "explain": "من الدوال الجاهزة print وlen وrange وinput، أما البقية فدوال أنشأها المستخدم في أمثلة الدرس.", "options": ["<code>len()</code> دالة الطول", "<code>printMax()</code>", "<code>helloFunction()</code>", "<code>my_function()</code>"], "q": "أي مما يأتي دالة جاهزة في بايثون سبق استخدامها في الدروس؟", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 0, "explain": "يُعرَّف الجزء الأول من الدالة بالكلمة الأساسية def، وهي تخبر الحاسب أنك تريد تعريف دالة جديدة.", "options": ["<code>def</code>", "<code>call</code>", "<code>define</code>", "<code>function</code>"], "q": "ما الكلمة الأساسية التي يبدأ بها تعريف دالة جديدة في بايثون؟", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 1, "explain": "النقطتان في نهاية رأس الدالة تشيران إلى أن ما يلي هو محتوى الدالة ويجب وضع مسافة بادئة له.", "options": ["إنهاء البرنامج", "الإشارة إلى أن ما يلي مجموعة أوامر يجب وضع مسافة بادئة لها", "استدعاء الدالة", "فصل المعاملات"], "q": "في رأس الدالة <code>def my_function():</code> ما وظيفة النقطتين الرأسيتين في النهاية؟", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 1, "explain": "التعريف وحده لا ينفذ الأوامر؛ تُنفذ الدالة عند استدعائها باسمها متبوعًا بأقواس.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: بمجرد تعريف الدالة تُنفذ أوامرها فورًا دون استدعاء.", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 2, "explain": "لاستدعاء دالة استخدم اسم الدالة متبوعًا بأقواس، فتطبع مرحبًا.", "options": ["<code>my_function</code> دون أقواس", "<code>call my_function</code>", "<code>my_function()</code>", "<code>def my_function</code>"], "q": "كيف تستدعي دالة اسمها <code>my_function</code> تطبع «مرحبًا»؟", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 2, "explain": "الميزة الرئيسة أنه يمكنك استدعاء الدالة مرارًا وتكرارًا، فتساعد في المهام والمشكلات المتكررة.", "options": ["تلغي الحاجة إلى المتغيرات", "تعمل دون أي أوامر داخلها", "يمكن استدعاؤها مرارًا وتكرارًا من المقطع الرئيس دون إعادة كتابة أوامرها", "تجعل البرنامج أقصر دائمًا بسطر واحد"], "q": "ما الميزة الرئيسة للدوال كما يذكر الدرس؟", "topic": "مفهوم الدالة وتعريفها واستدعاؤها"}, {"answer": 3, "explain": "المعاملات هي المتغيرات المعلنة في تعريف الدالة، والوسائط هي القيم الممررة إليها لتنفيذها، فتتلقى المتغيرات المحلية قيم الوسائط.", "options": ["المعاملات خارج الدالة والوسائط داخلها فقط", "المعاملات قيم تُمرر عند الاستدعاء، والوسائط أسماء في التعريف", "لا فرق بينهما إطلاقًا", "المعاملات متغيرات تُعلن في تعريف الدالة، والوسائط القيم التي تُمرر إليها عند الاستدعاء"], "q": "ما الفرق بين المعاملات <code>Parameters</code> والوسائط <code>Arguments</code>؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 0, "explain": "الدالة تقارن a وb بجملة if-elif-else، ولأن 4 أكبر من 3 تطبع أن 4 هو الأكبر.", "options": ["<code>4 هو الأكبر.</code>", "لا شيء", "<code>3 هو الأكبر.</code>", "<code>3 يساوي 4</code>"], "q": "في مثال الكتاب <code>def printMax(a, b):</code> ثم الاستدعاء <code>printMax(3, 4)</code>، ما المخرجات؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 2, "explain": "تُحدد المعاملات داخل الأقواس وتُفصل بفاصلة، وعند الاستدعاء تُدخل القيم بنفس الطريقة والترتيب.", "options": ["بمسافة في التعريف وفاصلة في الاستدعاء", "بنقطتين رأسيتين", "بفاصلة في الحالتين وبنفس الترتيب", "لا حاجة لأي فاصل"], "q": "كيف تُفصل المعاملات داخل أقواس تعريف الدالة، وكيف تُدخل قيمها عند الاستدعاء؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 1, "explain": "الوسيط الأول 15 يذهب إلى age والثاني ريم إلى name، فتطبع الدالة اسمي ريم عمري 15.", "options": ["خطأ لأن النص قبل الرقم", "<code>اسمي ريم عمري 15</code>", "<code>عمري ريم اسمي 15</code>", "<code>اسمي 15 عمري ريم</code>"], "q": "تتبع «جرب بنفسك»: <code>def profileMessage(age, name):<br>&nbsp;&nbsp;print(\"اسمي\", name, \"عمري\", age)<br>profileMessage(15, \"ريم\")</code> ما المخرجات؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 0, "explain": "تُستخدم return لإنهاء تنفيذ الدالة وإرجاع قيمة التعبير، فيعود التنفيذ مباشرة إلى النقطة التي تلي أمر الاستدعاء.", "options": ["إنهاء تنفيذ استدعاء الدالة وإرجاع قيمة إلى نقطة الاستدعاء", "تكرار أوامر الدالة", "طباعة نص على الشاشة", "تعريف متغير عام"], "q": "ما وظيفة عبارة الإرجاع <code>return</code>؟", "topic": "عبارة الإرجاع"}, {"answer": 2, "explain": "الدالة ترجع a*a أي 5×5=25، وتُخزن في finalNumber ثم تُطبع.", "options": ["10", "5", "25", "<code>a*a</code>"], "q": "تتبع مثال الكتاب: <code>def squareRoot(a):<br>&nbsp;&nbsp;return a*a<br>finalNumber = squareRoot(5)<br>print(finalNumber)</code> ما المطبوع؟", "topic": "عبارة الإرجاع"}, {"answer": 1, "explain": "لا يمكن استخدام عبارة الإرجاع خارج الدالة.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يمكن استخدام عبارة <code>return</code> خارج الدالة في المقطع الرئيس.", "topic": "عبارة الإرجاع"}, {"answer": 1, "explain": "عبارة الإرجاع ترد قيمة على مستخدم الدالة، بينما ينتج عن أمر الطباعة نص مطبوع على الشاشة.", "options": ["لا فرق بينهما", "return تعيد قيمة إلى مستخدم الدالة يمكن تخزينها واستخدامها، بينما print تنتج نصًا مطبوعًا فقط", "print تعيد قيمة وreturn تطبع نصًا", "return تعمل خارج الدالة وprint داخلها فقط"], "q": "ما الفرق الجوهري بين <code>return</code> و<code>print</code> داخل الدالة؟", "topic": "عبارة الإرجاع"}, {"answer": 1, "explain": "لأن y=3 أكبر من x=2 تنفذ فرع else وترجع y أي 3، فتطبعها print.", "options": ["الأرقام متساوية.", "3", "2", "5"], "q": "دالة <code>maximum(x, y)</code> في الكتاب ترجع الأكبر أو «الأرقام متساوية.». ما ناتج <code>print(maximum(2, 3))</code>؟", "topic": "عبارة الإرجاع"}, {"answer": 2, "explain": "في حال عدم إضافة عبارة إرجاع فإن الدالة لا تعيد أي شيء، وإن كانت قد تطبع نصًا.", "options": ["يتوقف البرنامج بخطأ حتمًا", "تطبع الدالة اسمها", "الدالة لا تعيد أي شيء", "ترجع الدالة صفرًا دائمًا"], "q": "ماذا يحدث إذا لم تُضف عبارة إرجاع إلى دالتك؟", "topic": "عبارة الإرجاع"}, {"answer": 3, "explain": "الدالة ترجع خمسة أمثال الوسيط: 5×2=10، و5×5=25، و5×6=30.", "options": ["7 ثم 10 ثم 11", "2 ثم 5 ثم 6", "30 ثم 25 ثم 10", "10 ثم 25 ثم 30"], "q": "تتبع «جرب بنفسك»: <code>def f(x):<br>&nbsp;&nbsp;return 5*x<br>print(f(2))<br>print(f(5))<br>print(f(6))</code> ما المخرجات بالترتيب؟", "topic": "عبارة الإرجاع"}, {"answer": 0, "explain": "تُعيَّن الوسائط الافتراضية بوضع = متبوعًا بالقيمة الافتراضية بعد تسمية المعامل في تعريف الدالة.", "options": ["بوضع عامل الإسناد <code>=</code> متبوعًا بالقيمة الافتراضية بعد اسم المعامل", "بوضع علامة استفهام بعد الاسم", "بوضع القيمة بين قوسين مربعين", "بكتابة كلمة default قبل الاسم"], "q": "كيف تُعيَّن قيمة افتراضية لمعامل في تعريف الدالة؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 2, "explain": "إذا استُدعيت الدالة بدون وسائط تُستخدم القيمة الافتراضية، فتطبع مرحبًا.", "options": ["لا يطبع شيئًا", "خطأ لعدم تمرير وسيط", "يطبع «مرحبًا» باستخدام القيمة الافتراضية", "يطبع كلمة message"], "q": "في مثال الكتاب: <code>def helloFunction(message=\"مرحبًا\"):<br>&nbsp;&nbsp;print(message)</code> ما ناتج <code>helloFunction()</code> دون وسائط؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 0, "explain": "القيمة الافتراضية تُستخدم فقط إذا لم تُمرر قيمة أخرى؛ فإذا مررت قيمة مختلفة طُبعت هي.", "options": ["يطبع «مرحبًا من بايثون!» لأن القيمة الممررة تحل محل الافتراضية", "يطبع الرسالتين معًا", "يطبع «مرحبًا» الافتراضية", "خطأ لأن المعامل له قيمة افتراضية"], "q": "ما ناتج الاستدعاء الثاني في المثال: <code>helloFunction(message=\"مرحبًا من بايثون!\")</code>؟", "topic": "المعاملات والوسائط والوسائط الافتراضية"}, {"answer": 3, "explain": "المتغيرات المحلية نطاقها داخل الدالة، ولا يمكن الوصول إلى المعاملات إلا من خلال الدالة نفسها.", "options": ["متغير يُقرأ من لوحة المفاتيح", "متغير لا تتغير قيمته أبدًا", "متغير يُستخدم في البرنامج كله", "متغير نطاقه داخل الدالة حيث صُرّح عنه، ويبدأ من تعريفها وينتهي عند توقفها عن التنفيذ"], "q": "ما المتغير المحلي <code>Local Variable</code>؟", "topic": "المتغيرات المحلية والعامة"}, {"answer": 1, "explain": "x داخل الدالة متغير محلي، فتغييره إلى 2 لا يؤثر في x في الجزء الرئيس التي تبقى 50.", "options": ["2", "50", "خطأ", "52"], "q": "تتبع مثال الكتاب: <code>x=50<br>def func(x):<br>&nbsp;&nbsp;print(\"x=\",x)<br>&nbsp;&nbsp;x=2<br>&nbsp;&nbsp;print(\"لقد غيرت x إلى\",x)<br>func(x)<br>print(\"لا تزال x =\",x)</code> ما قيمة x في السطر الأخير؟", "topic": "المتغيرات المحلية والعامة"}, {"answer": 1, "explain": "يُستخدم الأمر global للإشارة إلى أن المتغير عام، فيؤدي إسناد قيمة إليه داخل الدالة إلى تغيير قيمته في الجزء الرئيس.", "options": ["<code>public</code>", "<code>global</code>", "<code>main</code>", "<code>outer</code>"], "q": "ما الكلمة التي تخبر بايثون أن الاسم داخل الدالة متغير عام <code>global</code> وليس محليًا؟", "topic": "المتغيرات المحلية والعامة"}, {"answer": 0, "explain": "بسبب global غيّرت الدالة قيمة x العامة إلى 2، فتطبع الطباعة الأخيرة أن قيمة x هي 2.", "options": ["2", "50", "52", "غير معرفة"], "q": "في مثال المتغير العام: <code>x=50</code> وداخل <code>func()</code> يوجد <code>global x</code> ثم <code>x=2</code>. ما قيمة x بعد استدعاء الدالة؟", "topic": "المتغيرات المحلية والعامة"}, {"answer": 3, "explain": "total داخل الدالة محلي قيمته 30، أما total في المقطع الرئيس فلم يتأثر وبقي 0 رغم إرجاع القيمة دون تخزينها.", "options": ["داخل الدالة 10 وخارجها 20", "داخل الدالة 0 وخارجها 30", "داخل الدالة 30 وخارجها 30", "داخل الدالة 30 وخارجها 0"], "q": "تدريب الكتاب: <code>total=0<br>def sum(arg1,arg2):<br>&nbsp;&nbsp;total=arg1+arg2<br>&nbsp;&nbsp;print(\"المجموع داخل الدالة:\",total)<br>&nbsp;&nbsp;return total<br>sum(10,20)<br>print(\"المجموع خارج الدالة:\",total)</code> ما المخرجات؟", "topic": "المتغيرات المحلية والعامة"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

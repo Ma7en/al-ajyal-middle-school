@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | المعاملات الشرطية والمعاملات المنطقية في بايثون</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: المعاملات الشرطية والمعاملات المنطقية في بايثون</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "باي تشارم بيئة تطوير متكاملة IDE مخصصة لبايثون توفر وحدات وحزمًا وأدوات مساعدة.", "options": ["متصفح مواقع إلكترونية", "نظام تشغيل جديد", "برنامج لتصميم المخططات البيانية", "بيئة تطوير متكاملة IDE تُستخدم خصيصًا للغة بايثون"], "q": "ما بيئة التواصل باي تشارم PyCharm Community بحسب الكتاب؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 3, "explain": "تتوافق باي تشارم مع Windows وLinux وmacOS، ويمكن تنزيلها مجانًا من موقع JetBrains.", "options": ["ويندوز فقط", "لينكس فقط", "أندرويد فقط", "ويندوز ولينكس وماك أو إس"], "q": "مع أي أنظمة تشغيل تتوافق بيئة باي تشارم؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 0, "explain": "ينبه الكتاب إلى منصات مثل Google Colab التي تدعم بايثون دون حاجة إلى التثبيت.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يمكنك استخدام منصات عبر الإنترنت مثل جوجل كولاب Google Colab لكتابة برامج بايثون وتشغيلها دون تثبيت بيئة على جهازك.", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 3, "explain": "ينشئ البرنامج تلقائيًا مجلدًا باسم PythonProject تُحفظ فيه الملفات، ويمكن تسميته باسم آخر عند التثبيت.", "options": ["main.py", "Documents", "PythonFiles", "PythonProject"], "q": "ما اسم المجلد الذي ينشئه باي تشارم تلقائيًا أول مرة لحفظ ملفاتك؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 0, "explain": "تضغط File ثم New وتحدد Python File وتكتب اسمًا لملفك ثم Enter.", "options": ["File ثم New ثم Python File ثم كتابة اسم الملف والضغط على Enter", "Run ثم File ثم New", "Search ثم PyCharm ثم Enter", "Save All ثم Python File ثم Run"], "q": "ما ترتيب خطوات إنشاء ملف بايثون جديد في باي تشارم؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 1, "explain": "الحفظ تلقائي في باي تشارم، وSave All خيار للحفظ اليدوي.", "options": ["لا يحفظها أبدًا", "يحفظها تلقائيًا، ويمكنك أيضًا الضغط على Save All لحفظها يدويًا", "يحفظها عند إغلاق الجهاز فقط", "يحفظها في مجلد آخر كل مرة"], "q": "كيف يحفظ باي تشارم التغييرات التي تجريها على ملفاتك؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 2, "explain": "بالضغط الأيمن على الملف واختيار Run تتم معالجة المقطع وتظهر النتيجة أسفل الشاشة في نافذة التشغيل Run.", "options": ["تحذف ملف main.py", "تضغط على Background", "تضغط بزر الفأرة الأيمن على ملفك وتختار Run 'file name'", "تكتب اسم الملف في شريط البحث"], "q": "لتشغيل مقطعك البرمجي في باي تشارم، ماذا تفعل؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 3, "explain": "تظهر النواتج في نافذة Run، وأثناء المعالجة يتم فحص وكشف الأخطاء في المقطع البرمجي.", "options": ["في الشريط الجانبي، وتُحذف الأخطاء تلقائيًا", "في ملف جديد، ولا يُفحص شيء", "في أعلى الشاشة فقط", "في نافذة التشغيل Run أسفل الشاشة، ويتم فحص الأخطاء وكشفها في المقطع"], "q": "أين تظهر نتائج تشغيل المقطع البرمجي، وماذا يحدث أثناء المعالجة؟", "topic": "بيئة PyCharm وإنشاء الملفات"}, {"answer": 0, "explain": "المعاملات الشرطية تقارن القيم وتعود بصواب True أو خطأ False، وبناءً على النتيجة تُنفذ العمليات المقابلة.", "options": ["تُستخدم للتحكم في مسار المقطع البرمجي واتخاذ قرار بمقارنة القيم وإرجاع True أو False", "تُستخدم لجمع الأعداد فقط", "تُستخدم لحفظ الملفات", "تُستخدم لطباعة النصوص"], "q": "ما وظيفة المعاملات الشرطية في بايثون؟", "topic": "المعاملات الشرطية"}, {"answer": 2, "explain": ">= تعني أكبر من أو يساوي، و!= تعني لا يساوي، بينما == تعني يساوي و<= أصغر من أو يساوي.", "options": ["<=> و ==", "<= و !=", ">= و !=", "> و <"], "q": "أي معامل يعني «أكبر من أو يساوي» وأي معامل يعني «لا يساوي»؟", "topic": "المعاملات الشرطية"}, {"answer": 1, "explain": "5 أصغر من 6، فالمقارنة x<y نتيجتها True كما في مثال الكتاب الأول.", "options": ["False", "True", "5", "6"], "q": "تتبع الكود: <code>x=5<br>y=6<br>k=x&lt;y<br>print(k)</code> ما الناتج؟", "topic": "المعاملات الشرطية"}, {"answer": 2, "explain": "5 لا تساوي 6، فتكون نتيجة x==y هي False.", "options": ["True", "11", "False", "خطأ في الصيغة"], "q": "تتبع الكود: <code>x=5<br>y=6<br>z=x==y<br>print(z)</code> ما الناتج؟", "topic": "المعاملات الشرطية"}, {"answer": 0, "explain": "x-y يساوي 0، و0 أصغر من أو يساوي 0، فالنتيجة True.", "options": ["True", "False", "0", "-5"], "q": "تتبع الكود من مثال الكتاب: <code>x=5<br>y=5<br>m=x-y&lt;=0<br>print(m)</code> ما الناتج؟", "topic": "المعاملات الشرطية"}, {"answer": 2, "explain": "الخلط بينهما خطأ شائع ينبه إليه الكتاب: = للإسناد وتغيير القيمة، و== للمقارنة والمساواة.", "options": ["لا فرق بينهما", "الإسناد يقارن فقط والمساواة تغير القيمة", "الإسناد يغير قيمة المتغير، والمساواة تقرأ قيمته فقط لترى هل يساوي شيئًا ما", "كلاهما للجمع"], "q": "ما الفرق بين معامل الإسناد <code>=</code> ومعامل المساواة <code>==</code>؟", "topic": "المعاملات الشرطية"}, {"answer": 1, "explain": "5 ليست أكبر من 7 فالناتج False، و8<=8 صحيحة، و5+9=14 أكبر من أو يساوي 14 فكلاهما True.", "options": ["True ثم True ثم True", "False ثم True ثم True", "False ثم False ثم True", "True ثم False ثم False"], "q": "في «جرب بنفسك»: <code>a=5&gt;7<br>print(a)</code> و <code>b=8&lt;=8<br>print(b)</code> و <code>c=5+9&gt;=14<br>print(c)</code> ما النواتج بالترتيب؟", "topic": "المعاملات الشرطية"}, {"answer": 1, "explain": "and تعود بـ True فقط إذا كانت كلتا العبارتين صحيحة.", "options": ["إذا كانت إحدى العبارتين صحيحة", "إذا كانت كلتا العبارتين صحيحة", "إذا كانت كلتا العبارتين خاطئة", "دائمًا"], "q": "متى تعود المعاملة المنطقية <code>and</code> بالقيمة True؟", "topic": "المعاملات المنطقية وجدول الحقيقة"}, {"answer": 0, "explain": "or تكفيها عبارة واحدة صحيحة، وnot تعكس الناتج: خطأ إذا كان صوابًا وصواب إذا كان خطأ.", "options": ["or إذا كانت إحدى العبارات صحيحة، وnot تعود بالقيمة العكسية", "or إذا كانت كل العبارات خاطئة، وnot تجمع القيم", "or دائمًا False، وnot تسند قيمة", "or إذا تساوت القيم، وnot تقارن فقط"], "q": "متى تعود المعاملة المنطقية <code>or</code> بالقيمة True، وماذا تفعل <code>not</code>؟", "topic": "المعاملات المنطقية وجدول الحقيقة"}, {"answer": 2, "explain": "جدول الحقيقة يعرض كل المدخلات الممكنة والمخرجات المقابلة لكل معامل منطقي.", "options": ["جدول لحفظ أسماء الملفات", "جدول لترتيب المعاملات فقط", "جدول يسرد جميع المدخلات الممكنة للمتغير ويعرض مخرجاته وفقًا للمعامل المنطقي", "جدول لطباعة النواتج"], "q": "ما جدول الحقيقة؟", "topic": "المعاملات المنطقية وجدول الحقيقة"}, {"answer": 3, "explain": "في الصف الأخير من الجدول: and وor كلاهما False، وnot A تعكس False إلى True.", "options": ["True وTrue وFalse", "False وTrue وTrue", "True وFalse وTrue", "False وFalse وTrue"], "q": "بحسب جدول الحقيقة في الكتاب، إذا كان A=False وB=False فما ناتج <code>A and B</code> و<code>A or B</code> و<code>not A</code>؟", "topic": "المعاملات المنطقية وجدول الحقيقة"}, {"answer": 0, "explain": "5<10 صحيحة و6<8 صحيحة، وand بين صحيحتين تعود بـ True.", "options": ["True", "False", "5", "خطأ"], "q": "تتبع مثال الكتاب: <code>x=5<br>y=6<br>k=x&lt;10 and y&lt;8<br>print(k)</code> ما الناتج؟", "topic": "المعاملات المنطقية وجدول الحقيقة"}, {"answer": 1, "explain": "x or y تساوي True، وnot False تساوي True، وand بينهما True.", "options": ["False", "True", "None", "خطأ في الصيغة"], "q": "تتبع مثال الكتاب: <code>x=True<br>y=False<br>m=(x or y) and (not False)<br>print(m)</code> ما الناتج؟", "topic": "المعاملات المنطقية وجدول الحقيقة"}, {"answer": 2, "explain": "يبدأ الترتيب بالأقواس ثم الأس ** ثم الضرب والقسمة ثم الجمع والطرح ثم المقارنة ثم not وand وor.", "options": ["or ثم and ثم not ثم المقارنة", "المقارنة ثم الجمع ثم الأقواس", "الأقواس () ثم ** ثم * / ثم + - ثم معاملات المقارنة ثم not ثم and ثم or", "الجمع ثم الأقواس ثم or"], "q": "ما ترتيب أولوية المعاملات في البرمجة كما عرضه الكتاب من الأعلى؟", "topic": "أولوية المعاملات وتتبع الكود"}, {"answer": 1, "explain": "a>b أي 2>5 خاطئة، فتكون and كلها False مهما كانت العبارة الثانية.", "options": ["True", "False", "2", "10"], "q": "في تدريب الكتاب: <code>a=2<br>b=5<br>c=10<br>x=a&gt;b and b&gt;c</code> ما قيمة x؟", "topic": "أولوية المعاملات وتتبع الكود"}, {"answer": 2, "explain": "a+b=7 أصغر من 10 فالعبارة الأولى صحيحة، ويكفي ذلك لتكون or صحيحة True.", "options": ["False", "7", "True", "15"], "q": "في تدريب الكتاب نفسه: <code>a=2<br>b=5<br>c=10<br>y=(a+b)&lt;c or (b+c)&lt;a</code> ما قيمة y؟", "topic": "أولوية المعاملات وتتبع الكود"}, {"answer": 1, "explain": "a>0 صحيحة فتكون or صحيحة، ثم not تعكسها إلى False.", "options": ["True", "False", "2", "خطأ"], "q": "في تدريب الكتاب نفسه: <code>a=2<br>b=5<br>z=not(a&gt;0 or b&lt;0)</code> ما قيمة z؟", "topic": "أولوية المعاملات وتتبع الكود"}, {"answer": 3, "explain": "or وnot من المعاملات المنطقية لا الرياضية، أما بقية التصنيفات فصحيحة.", "options": ["<code>+</code> معامل رياضي", "<code>=</code> و<code>+=</code> من معاملات الإسناد", "<code>&gt;</code> و<code>==</code> و<code>!=</code> من المعاملات الشرطية", "<code>or</code> و<code>not</code> من المعاملات الرياضية"], "q": "أي مما يلي مختلف في تصنيف المعاملات بحسب تدريب الكتاب الأول؟", "topic": "أولوية المعاملات وتتبع الكود"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

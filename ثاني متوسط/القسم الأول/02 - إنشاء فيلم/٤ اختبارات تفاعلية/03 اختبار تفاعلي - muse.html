@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | إنشاء فيلم</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: إنشاء فيلم</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "يساعد التخطيط والمهارة في تجنب الاهتزاز وعدم تساوي اللقطات ومحدودية الزوايا لإنتاج فيديو عالي الجودة.", "options": ["صوت واضح أكثر من اللازم", "ألوان كثيرة جدًا ومدة طويلة", "صورة مهتزة ولقطات غير متساوية في المدة وزوايا كاميرا محدودة عند ارتفاع الكتف", "لا توجد أي مشكلات"], "q": "ما المشكلات الشائعة في مقاطع الفيديو المنزلية مقارنة بأفلام دار السينما؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 3, "explain": "تبدأ بالسيناريو وهو الخطة التفصيلية للأحداث والمكان والزمان والشخصيات.", "options": ["قائمة بأسماء الممثلين فقط", "جدول بمواعيد التصوير", "رسم لكل مشهد", "الخطة التفصيلية لأحداث الفيلم بما في ذلك المكان والزمان والشخصيات"], "q": "ما «النص» أو السيناريو (<code>Script</code>) في إنشاء الفيلم؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 2, "explain": "عناصر الخطة: الأحداث والحوار والأبطال، ولا علاقة لأسعار التذاكر بها.", "options": ["الأحداث مكتوبة بزمن المضارع", "الحوار وهو كل ما تقوله الشخصيات", "سعر تذاكر عرض الفيلم", "الأبطال وهم الشخصيات الرئيسة"], "q": "أي عنصر ليس من عناصر خطة السيناريو التي ذكرها الدرس؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 3, "explain": "تتكون الأفلام من مشاهد يحدث كل منها في مكان وزمان محددين وينتهي عندما يتغير أحدهما، كدخول الأخوين المطبخ في مثال الإفطار.", "options": ["عند انتهاء الحوار فقط", "عند ظهور البطل", "بعد دقيقة واحدة دائمًا", "عندما يتغير مكان المشهد أو زمانه"], "q": "متى ينتهي المشهد في الفيلم؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 0, "explain": "هذا هو مثال المشهد الأول في الدرس، وينتهي بدخول الأخوين المطبخ لتغير الموقع.", "options": ["صح", "خطأ"], "q": "في مثال الدرس، يدور سيناريو الفيلم الأول حول محادثة صباحية بين أحمد وخالد حول وجبة الإفطار المفضلة: البيض والخبز مع المربى والتمر والحليب.", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 0, "explain": "هذه الأسئلة الثلاثة تساعدك على تحديد اتجاه الفيلم قبل كتابة السيناريو.", "options": ["ما موضوع فيلمك؟ وما محوره الرئيس؟ وما الرسالة التي تريد مشاركتها؟", "كم سيكلف الفيلم؟ ومن سيشتريه؟", "ما نوع الكاميرا؟ وما لونها؟", "متى ستعرضه في السينما؟"], "q": "قبل أن تبدأ فيلمك، أي أسئلة يقترح الدرس التفكير فيها؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 1, "explain": "جدول التصوير هو التخطيط للجزء المرئي بتقسيم كل مشهد إلى لقطات وتحديد عددها وشكلها.", "options": ["مخطط القصة مباشرة", "إنشاء جدول التصوير (<code>Découpage</code>) بتقسيم كل مشهد إلى لقطات", "تصوير الفيلم فورًا", "حفظ المشروع وتصديره"], "q": "ما الخطوة التالية بعد كتابة سيناريو الفيلم؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 0, "explain": "هذا تعريف اللقطة في الدرس، ويوضح جدول التصوير بُعد الكاميرا عن الأشخاص والزاوية وحركة الكاميرا.", "options": ["صح", "خطأ"], "q": "تبدأ اللقطة عندما تبدأ التسجيل وتنتهي عندما تتوقف عن التسجيل.", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 2, "explain": "مخطط القصة يشبه الرسم التشبيهي للفيلم ويساعد على تصوره قبل بدء التصوير، وهو الخطوة الأخيرة قبل التصوير.", "options": ["جدول التصوير", "قائمة التشغيل", "مخطط القصة (<code>Storyboard</code>)", "المخطط الزمني"], "q": "طالب يريد تصور فيلمه قبل التصوير برسم كل مشهد ومكان الشخصيات وكيفية تحركها، ما الأداة المناسبة؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 3, "explain": "أولًا النص، ثانيًا جدول التصوير، ثالثًا مخطط القصة، وبعدها يصبح التصوير سهلًا وممتعًا.", "options": ["مخطط القصة ثم النص ثم جدول التصوير", "جدول التصوير ثم مخطط القصة ثم النص", "التصوير ثم النص ثم مخطط القصة", "النص ثم جدول التصوير ثم مخطط القصة"], "q": "ما الترتيب الصحيح لخطوات التخطيط المسبق؟", "topic": "التخطيط المسبق لإنشاء فيلم"}, {"answer": 0, "explain": "افترض الدرس أنك التقطت صورًا ولقطات لمدينة الرياض وتحررها لإنشاء مقطع عنها، أما الحياة البرية والهواية فمن التدريبات.", "options": ["مقطع فيديو عن مدينة الرياض من صور ولقطات التقطتها لها", "فيلم عن الحياة البرية", "مباراة كرة قدم لفريق المدرسة", "عرض عن هوايتك المفضلة"], "q": "في تطبيق الدرس العملي، ما المشروع الذي تنشئه ببرنامج شوت كت (<code>Shotcut</code>)؟", "topic": "واجهة شوت كت والمخطط الزمني"}, {"answer": 1, "explain": "نافذة المصدر تعرض المقطع الحالي، بينما قائمة التشغيل <code>Playlist</code> تنظم المقاطع.", "options": ["تنظيم مقاطع الفيديو في المشروع", "عرض المقطع الحالي أو التسلسل الزمني والتحكم في التشغيل ومزامنة الفيديو بالصوت", "إضافة مسارات جديدة", "حفظ المشروع"], "q": "ما وظيفة نافذة المصدر (<code>Source Window</code>) في واجهة شوت كت؟", "topic": "واجهة شوت كت والمخطط الزمني"}, {"answer": 2, "explain": "المخطط الزمني <code>Timeline</code> من أهم اللوحات، وفيه تتم كل إجراءات التحرير ويمكن ترتيب المقاطع بسحبها.", "options": ["قائمة التشغيل (<code>Playlist</code>)", "نافذة المصدر (<code>Source Window</code>)", "المخطط الزمني (<code>Timeline</code>)", "المشاريع الأخيرة"], "q": "أي لوحة تُعد من أهم لوحات التحكم في شوت كت وتعرض جميع مسارات الفيديو وعناصر التحكم الرئيسة لكل مسار؟", "topic": "واجهة شوت كت والمخطط الزمني"}, {"answer": 1, "explain": "الملفات المستوردة تُضاف إلى قائمة التشغيل <code>Playlist</code> أولًا، ثم تضيفها أنت إلى المخطط الزمني للتحرير.", "options": ["صح", "خطأ"], "q": "عند استيراد الملفات في برنامج شوت كت تُضاف مباشرة إلى المخطط الزمني (<code>Timeline</code>).", "topic": "واجهة شوت كت والمخطط الزمني"}, {"answer": 3, "explain": "يمكن أيضًا سحب المقاطع وإفلاتها على لوحة قائمة التشغيل <code>Playlist</code>.", "options": ["الضغط على زر الحذف في المخطط الزمني", "سحب الملفات إلى سلة المحذوفات", "فتح برنامج الصور ثم الحفظ", "الضغط على <code>Open File</code> ثم تحديد الملفات ثم <code>Open</code> فتُضاف إلى قائمة التشغيل"], "q": "ما خطوات استيراد الملفات إلى مشروع شوت كت؟", "topic": "استيراد الملفات وإضافتها وحذفها"}, {"answer": 0, "explain": "بعد الإلحاق يظهر المقطع في المخطط الزمني محددًا بإطار أحمر، ويشير الخط الأبيض إلى موضع التشغيل.", "options": ["بالضغط ضغطة مزدوجة على الملف ثم زر الإلحاق من لوحة تحكم المخطط الزمني", "بالضغط على زر الحذف", "بتغيير اسم الملف", "بإغلاق البرنامج وإعادة فتحه"], "q": "كيف تضيف ملف فيديو من قائمة التشغيل إلى المخطط الزمني للتحرير؟", "topic": "استيراد الملفات وإضافتها وحذفها"}, {"answer": 1, "explain": "مدة كل صورة ثابتة 4 ثوانٍ افتراضيًا، وتغيّرها بوضع المؤشر على الطرف الأيمن والسحب.", "options": ["ثانية واحدة، ولا يمكن تغييرها", "4 ثوانٍ، بسحب طرفها الأيمن يمينًا أو يسارًا", "10 ثوانٍ، من قائمة ملف", "دقيقة كاملة، بزر الإلحاق"], "q": "أدرجت صورة ثابتة في المخطط الزمني، ما مدة عرضها الافتراضية وكيف تغيّرها؟", "topic": "استيراد الملفات وإضافتها وحذفها"}, {"answer": 1, "explain": "يمكنك تحديد الملف ثم الضغط على زر الحذف من شريط المخطط الزمني، كحذف الصورة «عينة <code>5.jpg</code>» في مثال الدرس.", "options": ["صح", "خطأ"], "q": "لا يمكن حذف مقطع من المخطط الزمني بعد إضافته إلى شوت كت.", "topic": "استيراد الملفات وإضافتها وحذفها"}, {"answer": 2, "explain": "هذا هو موقف الدرس نفسه: قد تستورد ملفات ثم لا تحتاجها أو لا تناسب فكرة المشروع فتحذفها من المخطط الزمني.", "options": ["تركها لأن الحذف مستحيل", "حذف المشروع كله", "تحديدها في المخطط الزمني والضغط على زر الحذف من شريطه", "إعادة تسميتها فقط"], "q": "استوردت صورة ثم تبين أنها لا تناسب فكرة مشروعك عن الرياض، ما الإجراء الصحيح؟", "topic": "استيراد الملفات وإضافتها وحذفها"}, {"answer": 3, "explain": "مرشح موازنة اللون الأبيض يضبط الألوان لتبدو طبيعية، ويطبق باختيار النقطة الأكثر بياضًا كمياه النافورة في المثال.", "options": ["جعل الصورة بالأبيض والأسود", "تدوير الصورة", "زيادة حجم الصورة", "ضبط الألوان لتبدو الصورة طبيعية بشكل مثالي"], "q": "ماذا تعني موازنة اللون الأبيض (<code>White Balance</code>)؟", "topic": "مرشحات تحرير الصور والفيديو"}, {"answer": 0, "explain": "من حقل اللون المحايد <code>Neutral color</code> تضغط ملتقط اللون ثم النقطة الأكثر بياضًا في المقطع.", "options": ["النقطة الأكثر بياضًا في المقطع، مثل نوافير مياه النافورة", "أي نقطة عشوائية", "النقطة الأكثر سوادًا", "خارج إطار الصورة"], "q": "عند تطبيق مرشح موازنة اللون الأبيض على صورة «عينة <code>2.jpg</code>»، على أي نقطة تضغط بأداة ملتقط اللون (<code>Color Picker</code>)؟", "topic": "مرشحات تحرير الصور والفيديو"}, {"answer": 1, "explain": "تدرج الألوان عملية التلاعب بلون الصور وتباينها لتحقيق مظهر أسلوبي، وتضبط فيه الظلال والدرجات النصفية والنقاط البارزة.", "options": ["لا فرق بينهما", "تصحيح الألوان يجعل الصور تبدو كما في الحياة الواقعية، بينما ينشئ تدرج الألوان تدرجًا بصريًا بأسلوب معين", "تدرج الألوان يجعل الصورة كما في الحياة الواقعية تمامًا", "تدرج الألوان يخص الصوت فقط"], "q": "ما الفرق بين تدرج الألوان (<code>Color Grading</code>) وتصحيح الألوان؟", "topic": "مرشحات تحرير الصور والفيديو"}, {"answer": 2, "explain": "تضبط أشرطة الظلال والدرجات النصفية والنقاط البارزة حتى يصل الجزء العلوي من شكل الموجة البيضاء إلى القيمة 100.", "options": ["قائمة التشغيل", "نافذة المصدر", "شكل الفيديو الموجي (<code>Video Waveform</code>) من قائمة عرض ثم نطاقات", "المشاريع الأخيرة"], "q": "أي لوحة تستخدمها لتحليل سطوع المقاطع وقياس التباين عند تطبيق مرشح التدرج اللوني؟", "topic": "مرشحات تحرير الصور والفيديو"}, {"answer": 3, "explain": "<code>Sepia Tone</code> من أكثر المرشحات استخدامًا أثناء تحرير الصور، ويطبق بالإعدادات الافتراضية كما على صورة «عينة <code>4.jpg</code>».", "options": ["يجعلها زرقاء باردة", "يحذف ألوانها كلها", "يزيد سرعتها", "يضيف تأثيرًا دافئًا هادئًا على العين ويحسّن الصورة بمظهر دافئ"], "q": "ما أثر مرشح البني الداكن (<code>Sepia Tone</code>) على الصورة؟", "topic": "مرشحات تحرير الصور والفيديو"}, {"answer": 0, "explain": "أمر حفظ باسم <code>Save As</code> ينشئ ملف <code>.mlt</code>، لذلك احفظ مشروعك من وقت لآخر ولا تنقل ملفاته الأصلية أو تحذفها.", "options": ["ملف <code>.mlt</code> بصيغة <code>XML</code> يسجل موقع الفيديو الأصلي والتعديلات، فإذا نقلت الأصلي أو حذفته فلن يفتح المشروع", "ملف <code>.mp4</code> يعمل دائمًا", "ملف صورة <code>.jpg</code>", "ملف صوت <code>.mp3</code>"], "q": "حفظت مشروعك في شوت كت باسم «الرياض_المملكة العربية السعودية»، ما نوع الملف الناتج وما تحذير الدرس بشأنه؟", "topic": "حفظ المشروع وفتحه"}, {"answer": 1, "explain": "فتح المشروع يتيح استئناف العمل على مشروع حفظته سابقًا، كما في مثال مشروع الرياض في مجلد المستندات.", "options": ["بالضغط على زر الحذف", "من قائمة ملف <code>File</code> ثم فتح ملف <code>Open File</code> ثم اختيار المشروع من المستندات والضغط على فتح", "بإعادة استيراد كل الملفات من الكاميرا", "لا يمكن فتح المشاريع المحفوظة"], "q": "كيف تفتح مشروعًا حفظته سابقًا لاستئناف العمل عليه؟", "topic": "حفظ المشروع وفتحه"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

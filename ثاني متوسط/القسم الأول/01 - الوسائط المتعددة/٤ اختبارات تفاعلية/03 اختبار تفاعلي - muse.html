@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الوسائط المتعددة</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الوسائط المتعددة</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "في مثال الدرس يدل الامتداد <code>.jpg</code> على أن نوع الملف صورة بتنسيق <code>JPEG</code>، فالامتداد وسيلة التمييز بين ملفات الوسائط.", "options": ["أن الملف صوتي مضغوط", "أن الملف فيديو عالي الدقة", "أن الملف صورة بتنسيق <code>JPEG</code>", "أن الملف رسم موجّه"], "q": "لديك ملف اسمه «مدرستي.<code>jpg</code>»، ماذا يخبرك الامتداد <code>.jpg</code>؟", "topic": "أنواع ملفات الوسائط وامتداداتها"}, {"answer": 0, "explain": "امتدادات الصوت الشائعة في الدرس: <code>.wav</code> و<code>.wma</code> و<code>.mp3</code> و<code>.aac</code>.", "options": ["<code>.wav</code> و<code>.mp3</code> و<code>.aac</code>", "<code>.jpg</code> و<code>.png</code> و<code>.gif</code>", "<code>.mp4</code> و<code>.mkv</code> و<code>.mov</code>", "<code>.svg</code> و<code>.eps</code> و<code>.ai</code>"], "q": "أي مجموعة تضم امتدادات ملفات صوتية فقط؟", "topic": "أنواع ملفات الوسائط وامتداداتها"}, {"answer": 3, "explain": "<code>.bmp</code> امتداد صورة، بينما <code>.avi</code> و<code>.mp4</code> و<code>.webm</code> امتدادات ملفات فيديو.", "options": ["<code>.avi</code>", "<code>.mp4</code>", "<code>.webm</code>", "<code>.bmp</code>"], "q": "أي مما يأتي مختلف عن الباقي من حيث نوع الملف؟", "topic": "أنواع ملفات الوسائط وامتداداتها"}, {"answer": 0, "explain": "هذا ما يوضحه الدرس في الفرق بين الصور النقطية والرسومات الموجهة ذات الامتدادات مثل <code>.svg</code> و<code>.eps</code>.", "options": ["صح", "خطأ"], "q": "تتكون الرسومات الموجّهة من مسارات لكل منها صيغة رياضية «متجه»، على عكس الصور التي تتكون من وحدات بكسل ملونة.", "topic": "أنواع ملفات الوسائط وامتداداتها"}, {"answer": 3, "explain": "جودة الفيديو تعتمد بشكل أساسي على الجهاز المستخدم، وكاميرات الفيديو مصممة خصيصًا لهذا الغرض.", "options": ["لأنها أخف وزنًا", "لأنها لا تحتاج إلى تخزين", "لأنها أرخص ثمنًا", "لأنها مصممة خصيصًا لتسجيل الفيديو"], "q": "لماذا تنتج كاميرات الفيديو عادة مقاطع بجودة أفضل من الهواتف الذكية؟", "topic": "مقاطع الفيديو وضغطها"}, {"answer": 0, "explain": "<code>HD</code> يوفر وضوحًا وجودة أعلى مقارنة بـ <code>SD</code>، لكنه يحتاج مساحة تخزين أكبر.", "options": ["<code>HD</code> أوضح وأعلى جودة لكنه يتطلب مساحة تخزين أكبر", "<code>SD</code> أوضح ويتطلب مساحة أكبر", "<code>HD</code> بلا صوت دائمًا", "لا فرق بينهما إلا في الاسم"], "q": "ما الفرق الرئيس بين الفيديو عالي الدقة <code>HD</code> والفيديو ذي الدقة القياسية <code>SD</code>؟", "topic": "مقاطع الفيديو وضغطها"}, {"answer": 1, "explain": "ضغط الفيديو يقلل حجم الملف فيسهل تخزينه ومشاركته، وهو مثال العرض المسرحي في الدرس.", "options": ["حذف الصوت من المقطع", "ضغط مقطع الفيديو لتقليل حجم الملف", "تغيير اسم الملف فقط", "تحويله إلى صورة ثابتة"], "q": "صوّرت عرضًا مسرحيًا في مدرستك وكان ملفه كبيرًا وتريد مشاركته، ما الحل الذي يقترحه الدرس؟", "topic": "مقاطع الفيديو وضغطها"}, {"answer": 1, "explain": "الضغط يقلل حجم الملف، وقد يؤدي أحيانًا إلى انخفاض الجودة، وإن كانت الطرق الحديثة تحقق فقدانًا ضئيلًا غير ملحوظ.", "options": ["صح", "خطأ"], "q": "عند ضغط ملف فيديو يزداد حجمه ليشغل مساحة تخزين أكبر.", "topic": "مقاطع الفيديو وضغطها"}, {"answer": 3, "explain": "ذكر الدرس الهواتف الذكية والكاميرات الرقمية و<code>DSLRs</code> وكاميرات الإنترنت، ولم يذكر الطابعات.", "options": ["الهواتف الذكية", "الكاميرات الرقمية ذات العدسة الأحادية العاكسة <code>DSLRs</code>", "كاميرات الإنترنت المتصلة بأجهزة الحاسب", "الطابعات ثلاثية الأبعاد"], "q": "أي جهاز لم يذكره الدرس ضمن أجهزة تسجيل الفيديو الحديثة؟", "topic": "مقاطع الفيديو وضغطها"}, {"answer": 1, "explain": "برنامج الترميز يضغط الفيديو لحفظه على الحاسب ويفك ضغطه حتى تتمكن من مشاهدته.", "options": ["رسم الصور وتحريرها", "ضغط ملف الفيديو لتصغير حجمه وفك ضغطه لمشاهدته", "إضافة الترجمة فقط", "تنظيم الملفات في مجلدات"], "q": "ما وظيفة برنامج الترميز (<code>Codec</code>)؟", "topic": "برامج الترميز والحاويات"}, {"answer": 2, "explain": "الحاوية مجموعة ملفات تظهر كملف واحد، وقد تتضمن أيضًا أشياء أخرى مثل الترجمة.", "options": ["مجلد على سطح المكتب", "بطاقة ذاكرة الكاميرا", "مجموعة من الملفات تظهر كملف واحد وتشتمل غالبًا على ترميز الفيديو والصوت", "برنامج لتشغيل الوسائط"], "q": "ما «الحاوية» في ملفات الفيديو؟", "topic": "برامج الترميز والحاويات"}, {"answer": 1, "explain": "امتدادات ملفات الفيديو تظهر نوع الحاوية، لا نوع الترميز والضغط المستخدم.", "options": ["صح", "خطأ"], "q": "امتداد ملف الفيديو يوضح نوع الترميز والضغط المستخدم فيه مباشرة.", "topic": "برامج الترميز والحاويات"}, {"answer": 2, "explain": "إذا لم يعمل الملف فترميزه غير مثبت، والحلان: مشغل وسائط مثل <code>VLC</code> يدعم تنسيقات كثيرة، أو تثبيت حزمة ترميز إضافية.", "options": ["الملف تالف حتمًا ويجب حذفه", "الشاشة لا تدعم الألوان، فغيّرها", "ترميزه غير مثبت؛ ثبّت مشغلًا مثل <code>VLC</code> أو حزمة ترميز إضافية", "امتداد الملف طويل، فقصّره"], "q": "حاولت تشغيل ملف وسائط فلم يعمل على حاسبك، ما التفسير والحل وفق «نصيحة ذكية» في الدرس؟", "topic": "برامج الترميز والحاويات"}, {"answer": 0, "explain": "يستخدم <code>H.264</code> لمقاطع الفيديو عالية الدقة وبث مقاطع الفيديو على الإنترنت، بينما <code>MPEG-2</code> تنسيق أقراص <code>DVD</code>.", "options": ["<code>H.264</code>", "<code>DivX</code>", "<code>XviD</code>", "<code>MPEG-2</code>"], "q": "أي تنسيق ترميز يستخدم لمقاطع الفيديو عالية الدقة وبث الفيديو على الإنترنت؟", "topic": "برامج الترميز والحاويات"}, {"answer": 0, "explain": "هذا ما ذكره الدرس عن أكثر أنواع ملفات الفيديو شيوعًا اليوم.", "options": ["صح", "خطأ"], "q": "أصبحت ملفات <code>.mp4</code> أكثر شيوعًا اليوم نظرًا لتوافقها مع الأجهزة المحمولة، إلى جانب ملفات <code>.avi</code> المستخدمة منذ سنوات طويلة.", "topic": "برامج الترميز والحاويات"}, {"answer": 2, "explain": "يوجد نوعان رئيسان: غير مضغوطة مثل <code>WAV</code> كبيرة الحجم عالية الجودة، ومضغوطة مثل <code>MP3</code> و<code>WMA</code> أصغر حجمًا.", "options": ["<code>WAV</code> مضغوط صغير و<code>MP3</code> غير مضغوط كبير", "كلاهما ملفا فيديو", "<code>WAV</code> غير مضغوط يحافظ على الجودة لكنه كبير، و<code>MP3</code> مضغوط أصغر حجمًا", "لا فرق بينهما"], "q": "ما الفرق بين ملفي <code>WAV</code> و<code>MP3</code>؟", "topic": "ملفات الصوت"}, {"answer": 1, "explain": "للمشاركة عبر الإنترنت تحتاج ملفات أصغر للإرسال بسرعة، ولأفضل جودة دون اهتمام بالمساحة استخدم تنسيقًا غير مضغوط مثل <code>WAV</code>.", "options": ["<code>WAV</code> للإرسال و<code>MP3</code> للنظام عالي الدقة", "<code>MP3</code> المضغوط للإرسال السريع و<code>WAV</code> غير المضغوط لأفضل جودة", "<code>.jpg</code> للحالتين", "حذف التسجيل وإعادة تسجيله"], "q": "تريد إرسال تسجيل صوتي عبر الإنترنت بسرعة، وتريد أيضًا نسخة بأفضل جودة على نظام صوت عالي الدقة <code>Hi-Fi</code>. ما الاختيار الأنسب؟", "topic": "ملفات الصوت"}, {"answer": 3, "explain": "معدل العينة هو كمية التفاصيل بالصوت، وهو من الخاصيتين الصوتيتين المهمتين مع معدل البت.", "options": ["سرعة تشغيل الملف", "عدد الملفات في المجلد", "حجم الملف بالميجابايت", "كمية التفاصيل في الصوت"], "q": "ماذا يعني «معدل العينة» (<code>Sample rate</code>) في الملفات الصوتية؟", "topic": "ملفات الصوت"}, {"answer": 0, "explain": "معدل البت يستخدم لتحديد درجة الضغط، وعلاقته بالجودة والحجم طردية كما في الدرس.", "options": ["صح", "خطأ"], "q": "كلما زاد معدل البت (<code>Bit rate</code>) زادت الجودة ومساحة التخزين المطلوبة، وكلما انخفض كان حجم الملف أصغر والجودة أقل.", "topic": "ملفات الصوت"}, {"answer": 1, "explain": "تسجيل الكلام يتطلب جودة أقل لعدم تعقيده، فيعمل معدل عينة 22.05 كيلو هرتز ومعدل بت 64-128 بشكل جيد، بينما 44.1 كيلو هرتز كالأقراص المضغوطة للحفاظ على جودة الأصوات عمومًا.", "options": ["معدل عينة 44.1 كيلو هرتز ومعدل بت 320 كيلوبت/ثانية", "معدل عينة 22.05 كيلو هرتز ومعدل بت 64-128 كيلوبت/ثانية", "أعلى إعدادات ممكنة دائمًا", "لا حاجة لأي إعدادات"], "q": "أي إعدادات تناسب تسجيل الأصوات البشرية (الكلام) وفق الدرس؟", "topic": "ملفات الصوت"}, {"answer": 2, "explain": "الميجابكسل ليست كل شيء؛ جودة العدسة بالغة الأهمية خاصة في التصوير الليلي والرياضي والإضاءة المنخفضة.", "options": ["لأن الهاتف لا يلتقط صورًا ملونة", "لأن الميجابكسل لا علاقة له بالتفاصيل", "لأن الكاميرات تحتوي على عدسات أكبر وأفضل ومستشعرات أكبر فتكون الصور أكثر وضوحًا", "لأن صور الهاتف مضغوطة دائمًا بلا استثناء"], "q": "صورة هاتف بدقة 50 ميجابكسل قد لا تبدو أفضل من صورة كاميرا رقمية بدقة 20 ميجابكسل، لماذا؟", "topic": "ملفات الصور وعرضها واستيراد الوسائط"}, {"answer": 3, "explain": "<code>GIF</code> يستخدم أساسًا لرسومات الإنترنت لدعمه الشفافية، ألوانه أقل وحجمه أصغر.", "options": ["<code>JPEG</code> بامتداد <code>.jpg</code>", "<code>TIFF</code> بامتداد <code>.tif</code>", "<code>AVIF</code> بامتداد <code>.avif</code>", "<code>GIF</code> بامتداد <code>.gif</code>"], "q": "أي تنسيق صورة يدعم الشفافية وألوانه أقل وحجمه أصغر، وهو جيد لرسومات الإنترنت لكنه ليس جيدًا للصور؟", "topic": "ملفات الصور وعرضها واستيراد الوسائط"}, {"answer": 0, "explain": "<code>TIFF</code> أكبر حجمًا وأعلى جودة ويناسب المنشورات الاحترافية والمطبوعات كبيرة الحجم، و<code>JPEG</code> مضغوط أصغر ويفيد في البريد والعروض والطباعة غير الاحترافية.", "options": ["<code>TIFF</code> للمنشور الاحترافي و<code>JPEG</code> المضغوط للبريد الإلكتروني", "<code>GIF</code> للمنشور و<code>TIFF</code> للبريد", "<code>JPEG</code> للحالتين لأنه الأعلى جودة دائمًا", "<code>PNG</code> للمطبوعات الكبيرة و<code>TIFF</code> للبريد"], "q": "تريد صورة بجودة عالية لمنشور احترافي ومطبوعات كبيرة الحجم، وأخرى صغيرة لرسالة بريد إلكتروني. ما الاختيار الأنسب؟", "topic": "ملفات الصور وعرضها واستيراد الوسائط"}, {"answer": 1, "explain": "زر <code>Slideshow</code> لعرض الشرائح، والسهمان <code>Next</code> و<code>Previous</code> للتنقل، بينما <code>Share</code> للمشاركة و<code>Delete</code> للحذف، والتكبير بشريط التمرير أو <code>Ctrl</code> مع + أو - أو عجلة الفأرة.", "options": ["بزر الحذف <code>Delete</code> والأسهم", "بزر عرض الشرائح <code>Slideshow</code>، والتنقل بالسهمين التالي <code>Next</code> والسابق <code>Previous</code>", "بزر المشاركة <code>Share</code> فقط", "بعجلة الفأرة فقط"], "q": "في برنامج صور مايكروسوفت (<code>Microsoft Photos</code>)، كيف تعرض صورك كعرض شرائح وتنتقل بين صور المجلد؟", "topic": "ملفات الصور وعرضها واستيراد الوسائط"}, {"answer": 2, "explain": "بعد التعرف على الكاميرا تظهر نافذة التشغيل التلقائي، فتفتح المجلد لعرض الملفات ثم تنسخ أو تقص وتلصق؛ ويمكن أيضًا النقل لاسلكيًا عبر <code>Wi-Fi</code> أو البلوتوث أو التخزين السحابي.", "options": ["اللصق ثم التوصيل ثم القص", "فتح برنامج الصور ثم حذف الصور", "توصيل الكاميرا بكابل <code>USB</code> أو إدخال بطاقة الذاكرة، ثم فتح المجلد لعرض الملفات، ثم قص أو نسخ الملف ولصقه في المكان المطلوب", "إرسالها بالبريد الإلكتروني فقط"], "q": "ما ترتيب خطوات استيراد الصور من كاميرا رقمية إلى الحاسب كما في الدرس؟", "topic": "ملفات الصور وعرضها واستيراد الوسائط"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

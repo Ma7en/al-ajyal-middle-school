@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الشروط المتداخلة</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الشروط المتداخلة</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "التداخل هو وضع شيء داخل شيء آخر، والعبارة المتداخلة عبارة موجودة داخل عبارة أخرى.", "options": ["حذف العبارات الزائدة من البرنامج", "تكرار العبارة نفسها مرات كثيرة", "وضع كائن أو عبارة داخل كائن أو عبارة أخرى", "كتابة البرنامج في سطر واحد"], "q": "ماذا يعني مصطلح التداخل <code>Nesting</code> كما عرّفه الدرس؟", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 0, "explain": "قال الدرس إن الطريقة الوحيدة لفهم التداخل هي المسافة البادئة، فهي تحدد الشرط الذي تنتمي إليه العبارة.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: المسافة البادئة هي الطريقة التي نعرف بها إلى أي شرط تنتمي العبارة المتداخلة.", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 3, "explain": "جملة if المتداخلة هي جملة if بسيطة موجودة داخل جملة if أخرى أو داخل جملة if...else.", "options": ["بعد نهاية البرنامج", "داخل تعليق فقط", "في اسم المتغير", "داخل جملة if أخرى أو جملة if...else"], "q": "أين توجد جملة <code>if</code> المتداخلة؟", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 1, "explain": "ذكر الدرس أنه يمكن دمج أي عدد من العبارات في أي مجموعة داخل بعضها البعض.", "options": ["عبارة واحدة فقط", "أي عدد من العبارات في أي مجموعة", "عبارتان كحد أقصى", "لا يمكن دمج العبارات"], "q": "كم عبارة يمكن دمجها داخل بعضها البعض بالتداخل؟", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 1, "explain": "لا يصل التنفيذ إلى العبارة الداخلية أصلًا إلا إذا تحقق شرط الجملة الخارجية التي تحتويها.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: العبارة المتداخلة داخل جملة <code>if</code> تُنفَّذ دائمًا حتى لو لم يتحقق شرط الجملة الخارجية.", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 3, "explain": "عبارة 2 داخل الشرط الثاني، والشرط الثاني نفسه داخل الأول، فلا تُنفَّذ إلا بتحققهما معًا.", "options": ["إذا تحقق الشرط الثاني فقط", "إذا تحقق الشرط الأول فقط", "دائمًا", "إذا تحقق الشرطان الأول والثاني معًا"], "q": "في البنية العامة بالدرس: <code>if</code> الشرط الأول، وداخلها <code>if</code> الشرط الثاني وتحتها «عبارة 2». متى تُنفَّذ «عبارة 2»؟", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 0, "explain": "عبارة 3 هي بديل الشرط الثاني، لكنها داخل الشرط الأول، فتُنفَّذ عند تحقق الأول وعدم تحقق الثاني.", "options": ["إذا تحقق الشرط الأول ولم يتحقق الشرط الثاني", "إذا لم يتحقق الشرط الأول", "إذا تحقق الشرطان معًا", "إذا تحقق الشرط الثالث"], "q": "في البنية نفسها، «عبارة 3» مكتوبة تحت <code>else</code> التابعة للشرط الثاني الداخلي. متى تُنفَّذ؟", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 2, "explain": "لا يصل التنفيذ إلى elif الشرط الثالث إلا إذا لم يتحقق الشرط الأول، ثم تُنفَّذ عبارة 4 إذا تحقق الثالث.", "options": ["إذا تحقق الشرط الأول", "إذا تحقق الشرط الثاني", "إذا لم يتحقق الشرط الأول وتحقّق الشرط الثالث", "إذا لم يتحقق أي شرط"], "q": "في البنية نفسها، «عبارة 4» مكتوبة تحت <code>elif</code> الشرط الثالث. متى تُنفَّذ؟", "topic": "مفهوم التداخل والمسافة البادئة"}, {"answer": 2, "explain": "يفحص البرنامج الصفر أولًا، فإن لم يكن صفرًا انتقل في else إلى فحص ما إذا كان الرقم سالبًا أو موجبًا.", "options": ["لأنه الشرط الأقصر", "لأنه يطبع الرقم نفسه", "للفصل أولًا بين حالة الصفر وبقية الأرقام قبل فحص إشارتها", "لأنه شرط إجباري في بايثون"], "q": "في مثال 1 بالشروط المتداخلة، لماذا بدأ البرنامج بشرط <code>if x == 0:</code>؟", "topic": "مثال موجب أو سالب أو صفر"}, {"answer": 1, "explain": "عند تحقق x تساوي صفرًا يُطبع «x يساوي صفر» ولا يُنفَّذ فرع else الذي يحتوي الشرط الداخلي.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: في مثال 1، إذا أدخل المستخدم <code>0</code> فسيختبر البرنامج بعدها أيضًا الشرط <code>x &lt; 0</code> الداخلي.", "topic": "مثال موجب أو سالب أو صفر"}, {"answer": 3, "explain": "الرقم ليس صفرًا فيدخل else الخارجية، ثم يتحقق الشرط الداخلي x أصغر من صفر فيطبع «x رقم سالب».", "options": ["x يساوي صفر", "x رقم موجب", "لا يطبع شيئًا", "x رقم سالب"], "q": "في مثال 1: <code>if x == 0</code> وإلا <code>if x &lt; 0</code> يطبع «x رقم سالب» وإلا «x رقم موجب». إذا أدخل المستخدم <code>-9</code> فما الناتج؟", "topic": "مثال موجب أو سالب أو صفر"}, {"answer": 0, "explain": "الرقم ليس صفرًا ولا أصغر من صفر، فيصل التنفيذ إلى else الداخلية ويطبع «x رقم موجب» كما في ناتج الكتاب.", "options": ["x رقم موجب", "x رقم سالب", "x يساوي صفر", "رسالة خطأ"], "q": "في مثال 1 نفسه، إذا أدخل المستخدم <code>7</code> فما الناتج؟", "topic": "مثال موجب أو سالب أو صفر"}, {"answer": 0, "explain": "إذا كانت الدرجة أكبر من 10 طبع «نجحت في الاختبار» ثم حدّد التقدير بالحرف، وإلا طبع «لم تنجح».", "options": ["صح", "خطأ"], "q": "صح أم خطأ: في مثال «تقديرات الطلبة بالأحرف»، الشرط الخارجي <code>if g &gt; 10:</code> يقرر أولًا ما إذا كان الطالب قد نجح في الاختبار.", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 2, "explain": "الدرجة 9 ليست أكبر من 10، فيُنفَّذ فرع else الخارجي ويطبع «لم تنجح في الاختبار» دون حرف تقدير.", "options": ["نجحت في الاختبار. حصلت على C", "نجحت في الاختبار. حصلت على A", "لم تنجح في الاختبار", "حصلت على B فقط"], "q": "في مثال التقديرات، إذا كانت الدرجة <code>g = 9</code> فما الناتج؟", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 1, "explain": "الدرجة أكبر من 10 فنجح الطالب، وهي أصغر من أو تساوي 15 فيحصل على C.", "options": ["لم تنجح في الاختبار", "نجحت في الاختبار. حصلت على C", "نجحت في الاختبار. حصلت على B", "نجحت في الاختبار. حصلت على A"], "q": "في مثال التقديرات نفسه، إذا كانت الدرجة <code>g = 13</code> فما الناتج؟", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 3, "explain": "الدرجة 16 أكبر من 15 فلا تحقق شرط C، لكنها أصغر من أو تساوي 17 فتحقق شرط B، وهو ناتج الكتاب.", "options": ["نجحت في الاختبار. حصلت على C", "لم تنجح في الاختبار", "نجحت في الاختبار. حصلت على A", "نجحت في الاختبار. حصلت على B"], "q": "في مثال التقديرات نفسه، إذا كانت الدرجة <code>g = 16</code> فما الناتج؟", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 3, "explain": "الدرجة 19 أكبر من 17، فلا تحقق شرطي C وB ويصل التنفيذ إلى else الداخلية فيحصل على A.", "options": ["نجحت في الاختبار. حصلت على C", "نجحت في الاختبار. حصلت على B", "لم تنجح في الاختبار", "نجحت في الاختبار. حصلت على A"], "q": "في مثال التقديرات نفسه، إذا كانت الدرجة <code>g = 19</code> فما الناتج؟", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 1, "explain": "شرط النجاح هو g أكبر من 10، والدرجة 10 ليست أكبر من 10، فيُنفَّذ فرع «لم تنجح في الاختبار».", "options": ["نجحت في الاختبار. حصلت على C", "لم تنجح في الاختبار", "نجحت في الاختبار. حصلت على B", "درجة غير صالحة"], "q": "في مثال التقديرات نفسه، إذا كانت الدرجة <code>g = 10</code> تحديدًا فما الناتج؟", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 0, "explain": "الدرجة 15 تحقق شرط أصغر من أو تساوي 15، فيطبع «حصلت على C» بعد رسالة النجاح.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: في مثال التقديرات، الطالب الحاصل على <code>g = 15</code> يحصل على <code>C</code> لأن الشرط الداخلي الأول هو <code>g &lt;= 15</code>.", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 2, "explain": "تسلسل elif يجعل كل شرط لاحق يعمل في نطاق ما تبقّى بعد فشل الشروط السابقة، فلا حاجة لإعادة كتابة الحد الأدنى.", "options": ["لأن and لا تعمل مع الأرقام", "لأن B لا تحتاج شرطًا", "لأن التنفيذ لا يصل إلى elif إلا بعد فشل شرط g أصغر من أو تساوي 15، فكون الدرجة أكبر من 15 معلوم ضمنًا", "لأن الدرجة لا يمكن أن تتجاوز 15"], "q": "لماذا لم يكتب الدرس شرط التقدير B على صورة <code>g &gt; 15 and g &lt;= 17</code> واكتفى بـ<code>elif g &lt;= 17:</code>؟", "topic": "تقديرات الطلبة بالأحرف"}, {"answer": 1, "explain": "الشرط الخارجي يفحص صلاحية رقم الشهر أولًا، فعند إدخال 25 يطبع «رقم الشهر خاطئ» ولا يصل إلى فصول السنة.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: في تدريب 1 عن فصول السنة، إذا أدخل المستخدم الشهر <code>25</code> طبع البرنامج «فصل الصيف».", "topic": "تدريب فصول السنة وكرة السلة"}, {"answer": 3, "explain": "الشهر 4 ضمن المدى من 3 إلى 5، فيتحقق شرط الربيع ويطبع «فصل الربيع».", "options": ["فصل الخريف", "فصل الشتاء", "فصل الصيف", "فصل الربيع"], "q": "في تدريب 1 نفسه، إذا كان <code>month = 4</code> فماذا يعرض البرنامج؟", "topic": "تدريب فصول السنة وكرة السلة"}, {"answer": 2, "explain": "شرط الشتاء هو الشهر 12 أو من 1 إلى 2، والشهر 1 يحققه فيطبع «فصل الشتاء».", "options": ["فصل الربيع", "فصل الخريف", "فصل الشتاء", "رقم الشهر خاطئ"], "q": "في تدريب 1 نفسه، إذا كان <code>month = 1</code> فماذا يعرض البرنامج؟", "topic": "تدريب فصول السنة وكرة السلة"}, {"answer": 0, "explain": "الانضمام يشترط تحقق الشرطين معًا، والوزن 130 أكبر من الحد الأقصى 125 فلا ينضم اللاعب.", "options": ["لا ينضم لأن وزنه خارج المدى رغم تحقق شرط الطول", "ينضم لأن طوله يكفي وحده", "ينضم إذا كان وزنه أكبر من 125", "لا يمكن الحكم من هذه البيانات"], "q": "في تدريب 2، ينضم اللاعب لفريق كرة السلة إذا كان طوله أكبر من 1.80 م ووزنه بين 85 و125 كجم. لاعب طوله 1.85 م ووزنه 130 كجم، فما القرار؟", "topic": "تدريب فصول السنة وكرة السلة"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الحلقات المتداخلة</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثاني متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الحلقات المتداخلة</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 0, "explain": "التداخل Nesting هو وضع حلقة داخل حلقة أخرى، فتكون إحداهما خارجية والأخرى داخلية.", "options": ["وضع جملة حلقة داخل جملة حلقة أخرى", "تكرار الحلقة نفسها مرتين متتاليتين", "حلقتان تعملان في الوقت نفسه دون علاقة بينهما", "استخدام شرط داخل حلقة"], "q": "ما المقصود بالحلقات المتداخلة <code>Nested Loops</code>؟", "topic": "مفهوم التداخل وقواعده"}, {"answer": 2, "explain": "يمكن إدخال أي نوع في أي نوع آخر، وأشهر صورة هي حلقة for داخل حلقة for.", "options": ["حلقة <code>while</code> داخل <code>while</code> فقط", "لا يمكن تداخل نوعين مختلفين", "إدخال أي نوع من الحلقات في أي نوع آخر، مثل <code>for</code> داخل <code>while</code> أو العكس", "حلقة <code>for</code> داخل <code>for</code> فقط"], "q": "أي تركيب يصح في الحلقات المتداخلة وفق الدرس؟", "topic": "مفهوم التداخل وقواعده"}, {"answer": 1, "explain": "من قواعد التداخل أن تكون كل حلقة داخلية مدمجة بالكامل داخل الحلقة الخارجية، ولا يمكن أن تتشابك الحلقات.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يمكن أن تتشابك الحلقتان المتداخلتان بحيث تبدأ الداخلية داخل الخارجية وتنتهي خارجها.", "topic": "مفهوم التداخل وقواعده"}, {"answer": 2, "explain": "لا يمكن استخدام المتغير نفسه عدّادًا لحلقتين متداخلتين؛ لكل حلقة عدّادها الخاص مثل i وj.", "options": ["إكمال الحلقة الداخلية تكراراتها قبل تقدم الخارجية", "تنفيذ الداخلية جميع تكراراتها لكل تكرار من الخارجية", "استخدام المتغير نفسه عدّادًا لحلقتين متداخلتين أو أكثر", "استخدام متغيرين مختلفين عدّادين للحلقتين"], "q": "أي مما يأتي يخالف قواعد الحلقات المتداخلة؟", "topic": "مفهوم التداخل وقواعده"}, {"answer": 0, "explain": "الخارجية تتكرر 3 مرات، والداخلية مرتين في كل مرة، فيكون المجموع 3×2=6 مرات.", "options": ["6 مرات", "3 مرات", "مرتان", "5 مرات"], "q": "في مثال الكتاب: <code>for i in range(3):<br>&nbsp;&nbsp;for j in range(2):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"i=\", i, \"j=\", j)</code> كم مرة تتكرر الحلقة الداخلية في المجموع؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 2, "explain": "عند i=0 تكتمل الداخلية أولًا بقيمتي j=0 ثم j=1 قبل زيادة i.", "options": ["<code>i= 0 j= 0</code> ثم <code>i= 1 j= 0</code>", "<code>i= 0 j= 1</code> ثم <code>i= 1 j= 1</code>", "<code>i= 0 j= 0</code> ثم <code>i= 0 j= 1</code>", "<code>i= 1 j= 1</code> ثم <code>i= 2 j= 2</code>"], "q": "ما أول سطرين يطبعهما كود المثال السابق؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 3, "explain": "range(3) يعطي i حتى 2، وrange(2) يعطي j حتى 1، فالأخير i=2 وj=1.", "options": ["<code>i= 3 j= 1</code>", "<code>i= 3 j= 2</code>", "<code>i= 2 j= 2</code>", "<code>i= 2 j= 1</code>"], "q": "في الكود نفسه، ما السطر الأخير المطبوع؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 1, "explain": "تبدأ a بـ4 وتزيد 3 بعد كل دورة خارجية: 4 ثم 7 ثم 10، وعند 13 يصبح الشرط خطأ.", "options": ["4 و7 و10 و13", "4 و7 و10", "4 فقط", "4 و6 و8 و10 و12"], "q": "تتبع كود الكتاب: <code>a=4<br>while a&lt;=12:<br>&nbsp;&nbsp;for i in range(3):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"a=\",a,\"i=\",i)<br>&nbsp;&nbsp;a=a+3</code> ما قيم a التي تظهر في المخرجات؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 1, "explain": "ثلاث دورات خارجية، وفي كل دورة ثلاث طبعات داخلية، فيكون المجموع 9 أسطر.", "options": ["3 أسطر", "9 أسطر", "6 أسطر", "12 سطرًا"], "q": "كم سطرًا يطبع الكود السابق الذي فيه a تأخذ 4 و7 و10 وi تأخذ 0 و1 و2؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 1, "explain": "المسافة البادئة في بايثون تحدد الأوامر المضمّنة في كل حلقة، وتغييرها يغيّر نتيجة المقطع بأكمله.", "options": ["لأنها تزيد عدد التكرارات تلقائيًا", "لأنها تحدد الأوامر التي تنتمي إلى كل حلقة", "لأنها تجعل البرنامج أسرع دائمًا", "لأنها بديل عن النقطتين الرأسيتين"], "q": "لماذا تُعد المسافة البادئة مهمة جدًا في الحلقات المتداخلة؟", "topic": "المسافة البادئة"}, {"answer": 3, "explain": "لأن الزيادة صارت داخل الداخلية، تزيد a بعد كل طبعة: 4 ثم 7 ثم 10، ثم تصبح 13 فيتوقف الشرط.", "options": ["تسعة أسطر لقيم a: 4 و7 و10", "<code>a=4 i=0</code> ثم <code>a=4 i=1</code> ثم <code>a=4 i=2</code>", "لا يطبع شيئًا", "<code>a=4 i=0</code> ثم <code>a=7 i=1</code> ثم <code>a=10 i=2</code>"], "q": "في نسخة الكتاب المعدّلة وُضع <code>a=a+3</code> داخل الحلقة الداخلية نفسها مع الطباعة. ما المخرجات؟", "topic": "المسافة البادئة"}, {"answer": 0, "explain": "هذا ما أظهره مثال a؛ نقل a=a+3 إلى داخل الداخلية غيّر المخرجات من 9 أسطر إلى 3 أسطر.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: تغيير موضع المسافة البادئة لأمر واحد قد يغيّر مخرجات البرنامج كليًا دون تغيير أي أمر.", "topic": "المسافة البادئة"}, {"answer": 0, "explain": "الحلقة الأولى تتبع الساعات range(24)، والثانية الدقائق range(60)، والثالثة الثواني range(60).", "options": ["الساعات ثم الدقائق ثم الثواني", "الثواني ثم الدقائق ثم الساعات", "الساعات ثم الثواني ثم الدقائق", "الدقائق ثم الساعات ثم الثواني"], "q": "في مثال الساعة الرقمية في الكتاب، ما ترتيب الحلقات الثلاث من الخارجية إلى الداخلية؟", "topic": "تطبيقات واقعية"}, {"answer": 0, "explain": "حلقة الدقائق range(60) تنفذ جميع تكراراتها الستين لكل ساعة واحدة.", "options": ["60 مرة", "1440 مرة", "24 مرة", "12 مرة"], "q": "في كود الساعة الرقمية، كم مرة تتكرر حلقة الدقائق مقابل كل تكرار واحد لحلقة الساعات؟", "topic": "تطبيقات واقعية"}, {"answer": 1, "explain": "range(24) ينتهي عند 23، وrange(60) ينتهي عند 59 للدقائق والثواني.", "options": ["<code>24:60:60</code>", "<code>23:59:59</code>", "<code>23:60:59</code>", "<code>12:59:59</code>"], "q": "ما آخر وقت يطبعه كود الساعة الرقمية؟", "topic": "تطبيقات واقعية"}, {"answer": 0, "explain": "يبدأ مجموع كل طالب من الصفر، ثم تجمع الداخلية درجاته الثلاث، وتُحسب الدرجة النهائية بقسمة المجموع على 3.", "options": ["لتصفير مجموع كل طالب قبل جمع درجاته الثلاث", "لقراءة اسم الطالب", "لإنهاء الحلقة الخارجية", "لحساب الدرجة النهائية مباشرة"], "q": "في مثال حساب درجات الطلبة، لماذا وُضع <code>sumGrades=0</code> داخل الحلقة الخارجية قبل الحلقة الداخلية؟", "topic": "تطبيقات واقعية"}, {"answer": 1, "explain": "الفصل يضم 30 طالبًا، وكل طالب خضع لاختبارين وامتحان نهائي، وrange(1,4) يعطي 1 و2 و3.", "options": ["30 درجة لكل طالب من 3 طلبة", "30 طالبًا ولكل طالب 3 درجات (اختباران وامتحان نهائي)", "3 طلبة ولكل طالب 30 درجة", "30 طالبًا و4 درجات لكل طالب"], "q": "في مثال الدرجات: الحلقة الخارجية <code>for student in range(30)</code> والداخلية <code>for gr in range(1,4)</code>. ماذا يعني ذلك؟", "topic": "تطبيقات واقعية"}, {"answer": 0, "explain": "الهيكل العام للنمط: الخارجية لعدد الصفوف، والداخلية لعدد الأعمدة في كل صف.", "options": ["الخارجية بعدد الصفوف والداخلية بعدد الأعمدة", "الخارجية بلون النمط والداخلية بحجمه", "كلتاهما بعدد الصفوف", "الخارجية بالأعمدة والداخلية بالصفوف"], "q": "عند طباعة نمط بالحلقات المتداخلة، بماذا تخبرنا الحلقة الخارجية وبماذا تخبرنا الداخلية؟", "topic": "أنماط الطباعة"}, {"answer": 0, "explain": "end=\" \" يجعل الطباعة التالية في الصف نفسه مفصولة بمسافة، ثم يُستخدم print() للانتقال لصف جديد.", "options": ["ختم النص المطبوع بمسافة بدل الانتقال إلى صف جديد", "طباعة مسافة ثم الانتقال لصف جديد", "إنهاء البرنامج", "حذف المسافات من النمط"], "q": "ما وظيفة <code>end=\" \"</code> في أمر الطباعة داخل أنماط الكتاب؟", "topic": "أنماط الطباعة"}, {"answer": 3, "explain": "الداخلية تتكرر بقدر num وتطبع num نفسه، فيظهر الرقم الأول مرة والثاني مرتين وهكذا.", "options": ["خمسة صفوف في كل منها الرقم 5 خمس مرات", "صف واحد: 1 2 3 4 5", "<code>1</code> ثم <code>1 2</code> ثم <code>1 2 3</code> حتى <code>1 2 3 4 5</code>", "<code>1</code> ثم <code>2 2</code> ثم <code>3 3 3</code> ثم <code>4 4 4 4</code> ثم <code>5 5 5 5 5</code>"], "q": "ما مخرجات: <code>for num in range(1,6):<br>&nbsp;&nbsp;for j in range(num):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(num,end=\" \")<br>&nbsp;&nbsp;print()</code>؟", "topic": "أنماط الطباعة"}, {"answer": 3, "explain": "طباعة j تعطي تسلسلًا متزايدًا في كل صف: 1، ثم 1 2، ثم 1 2 3، وهكذا.", "options": ["لا فرق", "تختفي الصفوف الزوجية", "يُطبع النمط معكوسًا", "يصبح الصف الثالث <code>1 2 3</code> بدل <code>3 3 3</code>"], "q": "ما الفرق في المخرجات إذا أصبحت الداخلية <code>for j in range(1,num+1)</code> وطُبع <code>j</code> بدل <code>num</code>؟", "topic": "أنماط الطباعة"}, {"answer": 1, "explain": "عند i=4 تتكرر الداخلية range(0,5) أي خمس مرات، فتُطبع خمس نجوم، لأننا نحتاج i+1 في دالة النطاق.", "options": ["6 نجوم", "5 نجوم", "نجمة واحدة", "4 نجوم"], "q": "في نمط النجوم الهرمي: <code>for i in range(0,5):<br>&nbsp;&nbsp;for j in range(0,i+1):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(\"*\",end=\" \")<br>&nbsp;&nbsp;print()</code> كم نجمة في الصف الأخير؟", "topic": "أنماط الطباعة"}, {"answer": 2, "explain": "الخارجية 4 مرات والداخلية 8 مرات في كل مرة، فيُطبع 4×8=32 صفًا.", "options": ["12", "4", "32", "24"], "q": "تدريب الكتاب: <code>for i in range(4):<br>&nbsp;&nbsp;for j in range(8):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i,j)</code> كم صفًا يُطبع؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 2, "explain": "في الدورة الثانية تصل x إلى 20 ثم تصبح c=-1 فيُطبع 20 -1 ويتوقف الشرط c>0.", "options": ["<code>7 14</code>", "<code>11 11</code>", "<code>20 -1</code>", "<code>11 2</code>"], "q": "تدريب الكتاب: <code>x=2<br>c=5<br>while c&gt;0:<br>&nbsp;&nbsp;for i in range(7,12,2):<br>&nbsp;&nbsp;&nbsp;&nbsp;x=x+3<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i,x)<br>&nbsp;&nbsp;c=c-3<br>&nbsp;&nbsp;print(x,c)</code> ما آخر سطر مطبوع؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 1, "explain": "break يوقف الداخلية عند j==i قبل الطباعة، فتُطبع فقط الأزواج التي فيها j أصغر من i.", "options": ["لا شيء", "<code>1 0</code> و<code>2 0</code> و<code>2 1</code>", "<code>0 0</code> و<code>1 1</code> و<code>2 2</code>", "كل الأزواج التسعة"], "q": "ما مخرجات تدريب الكتاب: <code>for i in range(3):<br>&nbsp;&nbsp;for j in range(3):<br>&nbsp;&nbsp;&nbsp;&nbsp;if j==i:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i,j)</code>؟", "topic": "تتبع تنفيذ الحلقات المتداخلة"}, {"answer": 3, "explain": "الخارجية تنازلية من 5 إلى 2، والداخلية تطبع من i نزولًا إلى 1 في كل صف.", "options": ["<code>for i in range(1,6): for j in range(1,i+1): print(j,end=\" \"); print()</code>", "<code>for i in range(5,0,-1): print(i)</code>", "<code>for i in range(5): for j in range(5): print(i,end=\" \"); print()</code>", "<code>for i in range(5,1,-1): for j in range(i,0,-1): print(j,end=\" \"); print()</code>"], "q": "أي كود يطبع النمط: <code>5 4 3 2 1</code> ثم <code>4 3 2 1</code> حتى <code>2 1</code>؟", "topic": "أنماط الطباعة"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>
