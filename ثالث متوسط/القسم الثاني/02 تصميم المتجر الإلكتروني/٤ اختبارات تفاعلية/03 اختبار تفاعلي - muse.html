@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | تصميم المتجر الإلكتروني</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: تصميم المتجر الإلكتروني</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "يعمل الدرس على الصفحة الرئيسة <code>Homepage</code> وصفحة حول <code>About</code>.", "options": ["المتجر وسلة المشتريات", "سلة المشتريات وإتمام الطلب", "الصفحة الرئيسة وصفحة حول", "حول وإتمام الطلب"], "q": "ما الصفحتان اللتان يركز الدرس على تصميمهما وتحريرهما؟", "topic": "تحرير صفحات المتجر"}, {"answer": 3, "explain": "الصفحة الرئيسة هي الأساسية وتضم قائمة التنقل والشعار والاسم وزر عرض المنتجات.", "options": ["تفاصيل طلبات العملاء فقط", "أسعار الشحن فقط", "معلومات الاتصال فقط", "قائمة التنقل وشعار المتجر واسمه وزرًا تظهر عند الضغط عليه منتجات المتجر"], "q": "ماذا تتضمن الصفحة الرئيسة للمتجر؟", "topic": "تحرير صفحات المتجر"}, {"answer": 2, "explain": "تُعرض فيها معلومات الاتصال وبعض المعلومات عن تاريخ المتجر.", "options": ["سلة مشتريات العميل", "حالة طلب العميل", "معلومات الاتصال ومعلومات مفيدة عن تاريخ المتجر", "قائمة بجميع الأسعار فقط"], "q": "ماذا تعرض صفحة حول <code>About</code>؟", "topic": "تحرير صفحات المتجر"}, {"answer": 3, "explain": "من لوحة التحكم تنتقل إلى قسم صفحات <code>Pages</code> لتحرير الصفحات.", "options": ["من قسم المنتجات", "من قسم الطلبات", "من سلة المشتريات", "من قسم صفحات <code>Pages</code> في لوحة التحكم <code>Dashboard</code>"], "q": "من أين تبدأ تحرير صفحات موقع المتجر في لوحة التحكم؟", "topic": "تحرير صفحات المتجر"}, {"answer": 0, "explain": "يُستخدم خيار سلة المهملات <code>Trash</code> لحذف الصفحة.", "options": ["سلة المهملات <code>Trash</code>", "سلة المشتريات <code>Cart</code>", "صفحة حول", "الصفحة الرئيسة"], "q": "سيناريو: أراد طالب حذف صفحة نموذج <code>Sample page</code> غير اللازمة. إلى أين تُنقل الصفحة عند حذفها؟", "topic": "تحرير صفحات المتجر"}, {"answer": 1, "explain": "التحرير السريع <code>Quick Edit</code> أسرع للتغييرات الأساسية، بينما يمنح التحرير تحكمًا ومرونة أكبر.", "options": ["لا يوجد أي فرق", "التحرير السريع لإجراء تغييرات أساسية بسرعة، والتحرير لتحكم أوسع في المحتوى", "التحرير السريع ينشر المتجر", "التحرير يحذف الصفحة دائمًا"], "q": "ما الفرق في الاستخدام بين التحرير والتحرير السريع للصفحة؟", "topic": "تحرير صفحات المتجر"}, {"answer": 2, "explain": "تتكون من <code>Header</code> و<code>Main Content</code> و<code>Footer</code>.", "options": ["جزآن: الترويسة والتذييل", "أربعة أجزاء", "ثلاثة: الترويسة والمحتوى الرئيس والتذييل", "جزء واحد فقط"], "q": "من كم جزءًا تتكون الصفحة الرئيسة، وما هي؟", "topic": "الصفحة الرئيسة"}, {"answer": 3, "explain": "تبدأ من قسم صفحات ثم تحرير الصفحة الرئيسة.", "options": ["الضغط على نشر", "حذف الصفحة", "إضافة منتج جديد", "الانتقال إلى الصفحة الرئيسة من قسم صفحات والضغط على تحرير <code>Edit</code>"], "q": "ما الخطوة الأولى لتغيير صورة الصفحة الرئيسة؟", "topic": "الصفحة الرئيسة"}, {"answer": 0, "explain": "بعد تحديد مكوّن الصورة تضغط استبدال ثم رفع <code>Upload</code> واختيار الصورة وفتحها.", "options": ["استبدال <code>Replace</code>", "حذف <code>Trash</code>", "معاينة <code>Preview</code>", "إتمام الطلب <code>Checkout</code>"], "q": "أي زر يُستخدم لتغيير الصورة الحالية في الصفحة الرئيسة؟", "topic": "الصفحة الرئيسة"}, {"answer": 2, "explain": "يُضبط عرض الصورة ليكون واسعًا من خيارات المحاذاة.", "options": ["يحذف الصورة", "يربط الصورة بموقع آخر", "يجعل الصورة بعرض واسع في الصفحة", "يغير اسم المتجر"], "q": "ماذا يفعل خيار عرض واسع <code>Wide width</code> من زر محاذاة <code>Align</code>؟", "topic": "الصفحة الرئيسة"}, {"answer": 2, "explain": "يمكن تغيير عتامة الغشاء فوق الصورة، مع تبديل الارتفاع الكامل عند الحاجة.", "options": ["سعر المنتجات", "اسم المجال", "عتامة الغشاء <code>Overlay opacity</code>", "عدد الصفحات"], "q": "ما الذي يمكن تعديله من قسم اللون عند تصميم صورة الصفحة الرئيسة؟", "topic": "الصفحة الرئيسة"}, {"answer": 0, "explain": "زر تحديث يحفظ التغييرات التي أجريتها على الصفحة.", "options": ["صحيحة", "خاطئة"], "q": "عبارة: بعد تعديل الصفحة الرئيسة يجب الضغط على تحديث <code>Update</code> لحفظ التغييرات.", "topic": "الصفحة الرئيسة"}, {"answer": 3, "explain": "تُضاف رسالة ترحيبية إلى الصفحة الرئيسة بعد الصورة.", "options": ["قائمة طلبات", "سعر شحن", "تصنيف منتجات", "رسالة ترحيبية"], "q": "ماذا ستضيف إلى الصفحة الرئيسة بعد إضافة الصورة؟", "topic": "تحرير النصوص"}, {"answer": 0, "explain": "يُحدَّد النص ويُجعل عريضًا <code>Bold</code>.", "options": ["تحديد النص وجعله عريضًا <code>Bold</code>", "حذف النص", "تصغيره إلى أصغر حجم", "تحويله إلى صورة مرتبطة"], "q": "كيف تجعل نص الرسالة الترحيبية بارزًا كما في الدرس؟", "topic": "تحرير النصوص"}, {"answer": 1, "explain": "تحدد المكوّن ثم من الخيارات تختار إزالته، مثل إزالة مكوّن الوسائط والنص.", "options": ["بالضغط على معاينة", "بتحديده ثم الخيارات <code>Options</code> ثم إزالة المكوّن", "بتغيير اسم المجال", "بإضافة منتج"], "q": "كيف تزيل مكوّنًا لا تريد استخدامه من الصفحة؟", "topic": "تحرير النصوص"}, {"answer": 1, "explain": "يمكن تخصيص النصوص ومظهر الصفحات؛ فالمظهر ليس قياسيًا ثابتًا لا يقبل التخصيص.", "options": ["صحيحة", "خاطئة"], "q": "عبارة: حجم النص الذي تضيفه إلى صفحة متجر إلكتروني ثابت ولا يمكنك تغييره.", "topic": "تحرير النصوص"}, {"answer": 1, "explain": "تُخصص صفحة حول لعرض معلومات الشركة ومعلومات الاتصال.", "options": ["إخفاء معلومات الشركة", "عرض معلومات الشركة وتقديم معلومات الاتصال للعملاء", "استبدال صفحة المتجر", "حذف الصفحة الرئيسة"], "q": "ما الغرض من تصميم صفحة حول بشكل أكثر جاذبية؟", "topic": "صفحة حول والصور"}, {"answer": 2, "explain": "الترتيب: <code>Add block</code> ثم <code>Image</code> ثم <code>Upload</code> واختيار الصورة ثم <code>Open</code>.", "options": ["رفع ثم إضافة مكوّن ثم صورة ثم فتح", "صورة ثم حذف الصفحة ثم رفع", "إضافة مكوّن ثم صورة ثم رفع واختيار الصورة ثم فتح", "فتح ثم إضافة مكوّن ثم حذف"], "q": "ما ترتيب خطوات إضافة صورة في صفحة حول؟", "topic": "صفحة حول والصور"}, {"answer": 3, "explain": "تختار نسبة مثل مربع ثم تضغط تطبيق <code>Apply</code>.", "options": ["تربط الصورة برابط", "تحذف خلفية الصفحة", "تنشر الصفحة", "تقص الصورة بنسبة مختارة مثل مربع <code>Square</code> ثم تُطبَّق"], "q": "ماذا تفعل أداة قص <code>Crop</code> مع نسبة العرض إلى الارتفاع <code>Aspect Ratio</code>؟", "topic": "صفحة حول والصور"}, {"answer": 0, "explain": "تُضاف الصورة لتكون صفحة حول أكثر جاذبية.", "options": ["جعل الصفحة أكثر جاذبية", "إلغاء معلومات الاتصال", "تغيير أسعار المنتجات", "منع العملاء من التواصل"], "q": "سيناريو: أضافت نورة معلومات اتصل بنا <code>Contact us</code> في صفحة حول ثم صورة. ما فائدة الصورة هنا؟", "topic": "صفحة حول والصور"}, {"answer": 1, "explain": "عند الضغط على الصورة المرتبطة يُوجَّه المستخدم إلى الوجهة المرتبطة.", "options": ["صورة بلا أي رابط", "صورة تُدرج في الصفحة وتُربط تشعبيًا بوجهة أخرى ينتقل إليها المستخدم عند الضغط عليها", "صورة داخل سلة المشتريات فقط", "صورة لا تظهر للعملاء"], "q": "ما الصورة المرتبطة <code>Linked Image</code>؟", "topic": "الروابط والمعاينة"}, {"answer": 1, "explain": "تُربط الصورة بوجهة أخرى، كعناوين وسائل التواصل الاجتماعي والبريد الإلكتروني.", "options": ["صحيحة", "خاطئة"], "q": "عبارة: الصورة المرتبطة هي صورة تُربط تشعبيًا بموقع داخل المستند نفسه فقط.", "topic": "الروابط والمعاينة"}, {"answer": 2, "explain": "تُدرج الأيقونات كصور مرتبطة داخل أعمدة وتُحاذى إلى الوسط <code>Center</code>.", "options": ["لحذف الصفحة", "لتغيير اسم المجال", "لترتيب أيقونات وسائل التواصل الاجتماعي والبريد في أعمدة ومحاذاتها للوسط", "لإضافة أسعار المنتجات"], "q": "لماذا تُستخدم الأعمدة <code>Columns</code> أسفل معلومات اتصل بنا؟", "topic": "الروابط والمعاينة"}, {"answer": 3, "explain": "بهذه الخطوات تصبح الأيقونة صورة مرتبطة تنقل العميل إلى العنوان المطلوب.", "options": ["حذف الأيقونة ثم نشر الصفحة", "تغيير لون الخلفية فقط", "قص الأيقونة فقط", "الضغط على إضافة رابط <code>Add link</code> ولصق عنوان <code>URL</code> ثم تطبيق <code>Apply</code>"], "q": "ما خطوات ربط أيقونة تواصل اجتماعي بعنوانها؟", "topic": "الروابط والمعاينة"}, {"answer": 0, "explain": "تتيح المعاينة فحص المظهر على الجوال والأجهزة اللوحية والحاسب قبل النشر، بما يسهم في المبيعات ورضا العملاء.", "options": ["مشاهدة الموقع والتأكد من عمل مكوناته ومظهره الاحترافي الجذاب على أحجام شاشات مختلفة", "حذف جميع الصفحات", "إرسال طلبات العملاء", "تغيير كلمة المرور"], "q": "ما فائدة زر معاينة <code>Preview</code> قبل نشر المتجر؟", "topic": "الروابط والمعاينة"}, {"answer": 1, "explain": "يتحقق من استجابة موقع المتجر لأحجام الشاشات المختلفة.", "options": ["سعر المنتج", "استجابة الموقع لأحجام الشاشات المختلفة", "عدد الطلبات", "اسم المجال"], "q": "سيناريو: بدّل طالب العرض بين شاشة الجوال والجهاز اللوحي والحاسب في المعاينة. ما الذي يتحقق منه؟", "topic": "الروابط والمعاينة"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | مهارات متقدمة في مايكروسوفت وورد</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: مهارات متقدمة في مايكروسوفت وورد</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"topic": "استخدام القوالب", "q": "ما القالب <code>Template</code> في مايكروسوفت وورد؟", "options": ["قائمة مرقمة متعددة المستويات", "ملف محفوظ في التخزين السحابي فقط", "مستند مصمم مسبقًا لغرض محدد مثل السيرة الذاتية <code>CV</code> أو ورقة الفاكس أو بطاقات الترحيب", "جدول محتويات تلقائي"], "answer": 2, "explain": "القالب مستند مصمم سابقًا لغرض محدد، وكل شيء فيه جاهز من أحجام الخطوط وأنماطها وأنماط الفقرات والهوامش."}, {"topic": "استخدام القوالب", "q": "طالب يريد سيرة ذاتية سريعة دون القلق بشأن أحجام الخطوط والهوامش. ما الحل الذي يقدمه الدرس؟", "options": ["تخصيص قائمة نقطية برمز جديد", "إعادة استخدام محتوى من ملف آخر", "إنشاء جدول محتويات", "استخدام قالب سيرة ذاتية جاهز مثل سيرة ذاتية رمادية باللون الأزرق <code>Bold modern resume</code>"], "answer": 3, "explain": "استخدام القوالب يتيح إنشاء مستندات مختلفة دون القلق بشأن الخطوط والفقرات والهوامش لأنها مصممة بصورة جاهزة."}, {"topic": "استخدام القوالب", "q": "ما خطوات إنشاء مستند باستخدام قالب؟", "options": ["من علامة تبويب الشريط الرئيسي <code>Home</code> ثم تعداد نقطي", "من علامة تبويب ملف <code>File</code> الضغط على جديد <code>New</code>، ثم اختيار أحد القوالب المعروضة، ثم الضغط على إنشاء <code>Create</code>", "من علامة تبويب تخطيط <code>Layout</code> ثم الفواصل", "من علامة تبويب مراجع <code>References</code> ثم جدول محتويات"], "answer": 1, "explain": "من ملف ثم جديد يُختار القالب ويُضغط إنشاء فيُنشأ المستند الجديد، ويمكن العثور على قوالب منظمة في تصنيفات بعلامة تبويب عمليات البحث المقترحة <code>Suggested searches</code>."}, {"topic": "استخدام القوالب", "q": "يُستخدم القالب <code>Normal.dotm</code> بصورة افتراضية عند إنشاء مستند جديد في وورد.", "options": ["صح", "خطأ"], "answer": 0, "explain": "يذكر الدرس أن القالب <code>Normal.dotm</code> هو المستخدم افتراضيًا عند إنشاء مستند جديد."}, {"topic": "استخدام القوالب", "q": "لتحرير قالب أنشأت منه مستندك وتعديل صورته، ماذا تفعل؟", "options": ["تحدّث جدول المحتويات بأكمله", "تحذف المستند كله وتبدأ من الصفر", "تضغط على موضع النص الذي تريد استبداله وتكتب نصك وتتابع إضافة المعلومات، ولتعديل الصورة تحذفها ثم تدرج الصورة التي تريدها", "تغيّر رقم بدء الترقيم"], "answer": 2, "explain": "تحرير القالب يكون بالضغط على موضع النص واستبداله، والصورة تُحذف ثم تُدرج الصورة المطلوبة مكانها."}, {"topic": "جدول المحتويات", "q": "لماذا تحتاج مستندًا من صفحات عديدة أو كتابًا إلى جدول محتويات؟", "options": ["لتلوين أرقام القوائم", "لتحميل الملف إلى السحابة", "لإنشاء سيرة ذاتية", "لتحديد مكان موضوع معين بسرعة"], "answer": 3, "explain": "جدول المحتويات يساعد على تحديد مكان موضوع معين بسرعة في المستندات الطويلة، وستحتاجه مستقبلًا في مشروعات الكلية أو الجامعة."}, {"topic": "جدول المحتويات", "q": "ما الشرط الأساسي لإنشاء جدول محتويات تلقائي؟", "options": ["تطبيق نمط عنونة <code>Heading</code> على العناوين لتحديد مكان بدء جزء جديد من المستند", "حفظ المستند في مايكروسوفت 365", "تغيير رقم بدء الترقيم إلى 20", "تطبيق تعداد نقطي على كل فقرة"], "answer": 0, "explain": "يُنشأ قسم لكل عنوان عند إدراج جدول المحتويات، ولا يمكن إضافة جدول تلقائي إذا لم يُطبق نمط عنونة على العناوين أولًا."}, {"topic": "جدول المحتويات", "q": "لتطبيق نمط العنوان على كلمة «الطبيعة» في مثال مستند نيوم <code>NEOM</code>، ما الخطوات؟", "options": ["من علامة تبويب مراجع اختيار تحديث الجدول", "تحديد الكلمة، ثم من علامة تبويب الشريط الرئيسي <code>Home</code> ومن مجموعة الأنماط <code>Styles</code> الضغط على العنوان 1 <code>Heading 1</code>", "تحديد الكلمة ثم الضغط على تعداد نقطي", "من علامة تبويب ملف اختيار جديد"], "answer": 1, "explain": "بعد تحديد العنوان يُطبق عليه <code>Heading 1</code> من مجموعة الأنماط، وتُكرر الخطوات مع كافة عناوين الفقرات المتبقية، ويمكن أيضًا تطبيق نمط العنونة من عرض المخطط التفصيلي <code>Outline view</code>."}, {"topic": "جدول المحتويات", "q": "لإضافة جدول محتويات في بداية مستندك، ما التسلسل الصحيح؟", "options": ["من ملف اختيار جديد ثم إنشاء", "من مراجع اختيار إزالة جدول المحتويات", "من تخطيط <code>Layout</code> ومجموعة إعداد الصفحة <code>Page Setup</code> اختيار الفواصل <code>Breaks</code> ثم صفحة <code>Page</code>، ثم من مراجع <code>References</code> ومجموعة جدول المحتويات اختيار جدول محتويات ثم الجدول التلقائي 2 <code>Automatic Table 2</code>", "من الشريط الرئيسي اختيار الأرقام ثم تعيين القيمة الرقمية"], "answer": 2, "explain": "فاصل الصفحة يقسم المستند لقسمين: الأول لجدول المحتويات والثاني للمستند الرئيس، ثم يُدرج الجدول التلقائي من علامة تبويب مراجع."}, {"topic": "جدول المحتويات", "q": "ما الفرق بين الجدول التلقائي والجدول اليدوي في جدول المحتويات؟", "options": ["اليدوي أسرع دائمًا ولا يحتاج عناوين", "التلقائي يحذف جدول المحتويات بأكمله", "لا فرق بينهما", "التلقائي يُدرج جدول محتويات تلقائيًا من العناوين، واليدوي يُدرج قالبًا يتعين عليك كتابة محتوياته يدويًا"], "answer": 3, "explain": "الجدولان التلقائيان 1 و2 يدرجان جدولًا تلقائيًا، أما اليدوي فيدرج قالبًا تُكتب محتوياته يدويًا، وخيار إزالة جدول المحتويات يحذفه بأكمله."}, {"topic": "جدول المحتويات", "q": "غيّرت عناوين أقسام بحثك وأماكنها بعد إنشاء جدول المحتويات. ما خيار التحديث المناسب؟", "options": ["تحديث الجدول بأكمله <code>Update entire table</code> من نافذة تحديث جدول المحتويات ثم موافق <code>OK</code>", "إزالة جدول المحتويات", "تحديد تعداد نقطي جديد", "تحديث أرقام الصفحات فقط <code>Update page numbers only</code>"], "answer": 0, "explain": "عند تغيّر العناوين نفسها يُستخدم تحديث الجدول بأكمله، أما تحديث أرقام الصفحات فقط فيناسب تغيّر الصفحات دون العناوين."}, {"topic": "جدول المحتويات", "q": "يمكن إضافة جدول محتويات تلقائي حتى لو لم تطبق نمط عنونة على عناوين المستند أولًا.", "options": ["صح", "خطأ"], "answer": 1, "explain": "العبارة خطأ؛ لا يمكنك إضافة جدول محتويات تلقائي إذا لم تطبق نمط عنونة لعناوينه أولًا."}, {"topic": "القوائم النقطية والمرقمة", "q": "متى تستخدم التعداد النقطي ومتى تستخدم الترقيم وفق الدرس؟", "options": ["النقطي لترتيب الموضوعات حسب أولويتها، والترقيم لإبرازها فقط", "الرموز النقطية لإبراز بعض الموضوعات، والترقيم إذا أردنا ترتيبها حسب أولويتها", "كلاهما للعناوين الرئيسية فقط", "النقطي للصور والترقيم للجداول"], "answer": 1, "explain": "يؤدي الترقيم والتعداد النقطي نفس الوظيفة تقريبًا، لكن النقطي للإبراز والترقيم للترتيب حسب الأولوية، والقوائم تضفي جاذبية وسهولة قراءة."}, {"topic": "القوائم النقطية والمرقمة", "q": "لتطبيق قائمة نقطية على نص محدد، تضغط من علامة تبويب الشريط الرئيسي <code>Home</code> ومن مجموعة فقرة <code>Paragraph</code> على:", "options": ["زيادة المسافة البادئة <code>Increase Indent</code>", "الأرقام <code>Numbers</code>", "تعداد نقطي <code>Bullets</code>", "قائمة متعددة المستويات <code>Multilevel List</code>"], "answer": 2, "explain": "زر تعداد نقطي <code>Bullets</code> في مجموعة فقرة يطبق التعداد النقطي على النص المحدد."}, {"topic": "القوائم النقطية والمرقمة", "q": "تريد قائمة نقطية برمز خاص ملوّن بدل النقطة العادية. ما الطريق الصحيح؟", "options": ["مراجع ثم جدول محتويات مخصص", "ملف ثم جديد ثم قالب سيرة ذاتية", "تخطيط ثم الفواصل ثم صفحة", "السهم بجانب زر التعداد النقطي ثم تحديد تعداد نقطي جديد <code>Define New Bullet</code>، ثم رمز <code>Symbol</code> واختيار الرمز، ثم الخط <code>Font</code> لاختيار اللون"], "answer": 3, "explain": "يتيح وورد تخصيص القائمة النقطية برموز وصور، فمن نافذة تعريف رمز نقطي جديد يُختار الرمز ثم لونه من نافذة الخط."}, {"topic": "القوائم النقطية والمرقمة", "q": "ما الفرق الأساسي بين القوائم المرقمة والقوائم ذات التعداد النقطي؟", "options": ["المرقمة تضع أرقامًا متسلسلة في مقدمة السطر الأول بدلًا من التعداد النقطي", "المرقمة لا يمكن تخصيصها", "النقطية ترتب العناصر حسب الأولوية دائمًا", "المرقمة تُستخدم للعناوين فقط"], "answer": 0, "explain": "القوائم المرقمة تشبه النقطية باستثناء وضع أرقام متسلسلة في مقدمة السطر الأول، وتُطبق بزر الأرقام <code>Numbers</code> في مجموعة فقرة."}, {"topic": "القوائم النقطية والمرقمة", "q": "أي مما يأتي يمكن تخصيصه في قائمة مرقمة موجودة؟", "options": ["أذونات المشاركة", "نمط الخط ولون الأرقام وحجمها ورقم بداية القائمة", "عدد صفحات المستند", "مساحة التخزين السحابية"], "answer": 1, "explain": "يمكن تخصيص القائمة المرقمة باختيار نمط الخط أو اللون أو حجم الأرقام أو تغيير رقم البداية، عبر تحديد تنسيق رقمي جديد <code>Define New Number Format</code>."}, {"topic": "القوائم النقطية والمرقمة", "q": "قائمتك المرقمة يجب أن تبدأ من الرقم 20 كما في مثال الدرس. ما الخيار المستخدم؟", "options": ["إزالة جدول المحتويات", "تحديث الجدول بأكمله", "تعيين القيمة الرقمية <code>Set Numbering Value</code> من قائمة السهم بجانب زر الترقيم، ثم تحديد القيمة 20 في مربع تعيين القيمة الرقمية والضغط على موافق", "تحديد تعداد نقطي جديد"], "answer": 2, "explain": "من السهم بجانب زر الترقيم يُختار تعيين القيمة الرقمية، وفي نافذته تُحدد القيمة المطلوبة فيتغير ترقيم القائمة."}, {"topic": "القائمة متعددة المستويات", "q": "ما القائمة متعددة المستويات <code>Multilevel List</code> ومتى تفيد؟", "options": ["جدول محتويات يدوي", "قالب سيرة ذاتية", "أداة لمشاركة الملفات سحابيًا", "قائمة داخل القائمة الحالية تتيح إنشاء قوائم أو نقاط فرعية بسهولة، وهي أداة جيدة لإنشاء قائمة منظمة كبيرة لكتاب أو مشروع"], "answer": 3, "explain": "القائمة متعددة المستويات تنشئ قائمة أخرى داخل الحالية بنقاط فرعية، وتفيد في القوائم المنظمة الكبيرة رغم أنها لا تُستخدم على نطاق واسع."}, {"topic": "القائمة متعددة المستويات", "q": "بعد تطبيق نمط قائمة متعددة المستويات على نصك، كيف تجعل سطرًا فرعيًا تحت السطر الذي قبله؟", "options": ["تحدد النص الذي تريد خفض ترتيبه ثم تضغط زيادة المسافة البادئة <code>Increase Indent</code> من مجموعة فقرة", "تضغط تحديث الجدول بأكمله", "تختار قالبًا جديدًا من ملف", "تغيّر رقم بدء الترقيم"], "answer": 0, "explain": "زيادة المسافة البادئة تخفض ترتيب النص المحدد إلى مستوى فرعي، وتُكرر الطريقة على باقي النص."}, {"topic": "القائمة متعددة المستويات", "q": "لتخصيص قائمة متعددة المستويات، تختار من زر قائمة متعددة المستويات:", "options": ["الحصول على الرابط", "تعريف قائمة جديدة متعددة المستويات <code>Define new Multilevel list</code> ثم إجراء التغييرات والضغط على موافق", "الجدول التلقائي 2", "تحديد تعداد نقطي جديد"], "answer": 1, "explain": "في نافذة تعريف قائمة متعددة المستويات يمكن تحديد مستوى المسافة البادئة ونمط الترقيم ومحاذاة الأرقام ونمط الخط ولونه."}, {"topic": "إعادة استخدام المحتوى", "q": "ما ميزة إعادة استخدام الملف <code>Reuse Files</code> في مايكروسوفت وورد؟", "options": ["مشاركة الملف برابط قابل للمشاركة", "إنشاء جدول محتويات تلقائي", "استيراد محتوى من ملف مختلف وإعادة استخدامه دون الخروج من المستند الحالي، بعرض قائمة بالمستندات التي يمكن إعادة استخدام محتوياتها", "إلغاء تجزئة القرص الصلب"], "answer": 2, "explain": "يوفر وورد ميزة تسمح لمستخدمي مايكروسوفت 365 باستيراد محتوى من ملف مختلف دون الخروج من المستند الحالي عبر لوحة إعادة استخدام الملف."}, {"topic": "إعادة استخدام المحتوى", "q": "مستند حفظته محليًا على حاسبك لم يظهر في قائمة المستندات التي يمكنك إعادة استخدام محتوياتها. ما السبب؟", "options": ["يجب تطبيق نمط عنونة عليه أولًا", "يجب تحويله إلى قالب سيرة ذاتية", "المستند طويل جدًا", "قائمة إعادة الاستخدام لا تتضمن سوى المستندات المخزنة سحابيًا في مايكروسوفت 365، والمحفوظة محليًا لا تُضمّن فيها"], "answer": 3, "explain": "قائمة المستندات في إعادة الاستخدام تقتصر على المخزنة سحابيًا في مايكروسوفت 365، ويمكن استخدام مربع البحث <code>Search</code> للعثور على المستند المطلوب."}, {"topic": "إعادة استخدام المحتوى", "q": "خيار استعراض <code>Browse</code> الملفات من جهازك في لوحة إعادة الاستخدام يفتح المستند المحفوظ محليًا في نافذة جديدة بشكل منفصل.", "options": ["صح", "خطأ"], "answer": 0, "explain": "يتيح خيار استعراض فتح مستند محفوظ محليًا على الحاسب بشكل منفصل في نافذة جديدة، رغم عدم تضمينه في قائمة إعادة الاستخدام."}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

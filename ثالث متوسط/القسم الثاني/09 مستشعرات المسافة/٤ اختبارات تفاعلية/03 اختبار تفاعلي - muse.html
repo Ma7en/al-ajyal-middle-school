@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | مستشعرات المسافة</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: مستشعرات المسافة</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "المستشعرات تساعد الروبوت على الإحساس بالبيئة، ويعالج البرنامج بياناتها لإكمال المهمة.", "options": ["قياس لون الأرضية فقط", "إصدار صوت عند اللمس", "حمل الأجسام بالمغناطيس", "مساعدة الروبوت على التنقل باكتشاف موقعه وما قد يكون في مساره وقياس المسافة بينه وبين كائن في بيئته"], "q": "ما وظيفة مستشعر المسافة في الروبوت؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 1, "explain": "جدول الدرس يقارن حواس الإنسان بالمستشعرات المطابقة لها.", "options": ["اللمس: مستشعر المسافة، الرؤية: الاصطدام", "اللمس: مستشعر الاصطدام (Bumper)، الرؤية: مستشعرا المسافة (Distance) والعين (Eye)", "اللمس: المغناطيس الكهربائي، الرؤية: الاصطدام", "كلها تقابل السمع"], "q": "أي مستشعر يقابل حاسة اللمس عند الإنسان في روبوت الواقع الافتراضي، وأيها يقابل الرؤية؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 0, "explain": "وهو أحد نوعي مستشعرات المسافة مع مستشعر الليزر.", "options": ["بإرسال موجات فوق صوتية", "بشعاع ليزر فقط", "باللمس المباشر", "بقياس اللون"], "q": "كيف يقيس مستشعر المسافة بالموجات فوق الصوتية المسافة إلى الجسم المستهدف؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 2, "explain": "هذه تطبيقات الموجات فوق الصوتية، أما مراقبة الجودة والتصنيع فمن تطبيقات الليزر.", "options": ["مراقبة الجودة في التصنيع", "وضع المكونات بدقة في تجميع السيارات", "قياس منسوب المياه أو السوائل في خزان، وتقنية الوقوف الذاتي وأنظمة السلامة المضادة للتصادم في السيارات", "القطع بالليزر"], "q": "أي تطبيق ذكره الدرس لمستشعر المسافة بالموجات فوق الصوتية؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 1, "explain": "يستخدم شعاع الليزر لتحديد المسافة إلى الجسم.", "options": ["من متر إلى مترين فقط", "من بضع مليمترات إلى مئات أو حتى آلاف الأمتار بفضل سرعة الضوء الفائقة", "لا يقيس إلا بالبوصة", "يقيس الألوان لا المسافات"], "q": "ما مدى دقة مستشعر المسافة بالليزر بحسب الدرس؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 3, "explain": "يوضح المسافة بين الروبوت وأقرب كائن أمامه.", "options": ["في أسفله، بقياس اللون", "في جانبه الأيمن، باللمس", "داخل المغناطيس، بالموجات الصوتية", "على الجزء الأمامي، بحساب الوقت الذي يستغرقه ضوء الليزر للارتداد من الجسم إلى المستشعر"], "q": "أين بُني مستشعر المسافة بالليزر في روبوت الواقع الافتراضي وكيف يحسب المسافة؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 2, "explain": "يستطيع اكتشاف الكائنات القريبة والبعيدة والجدار في ملاعب فيكس كود في آر.", "options": ["المسافة صفر", "المسافة 50 مليمترًا", "المسافة أكبر من 3000 مليمتر", "خطأ دائمًا"], "q": "إذا لم يكن هناك شيء أمام الروبوت، ماذا يبلغ مستشعر المسافة؟", "topic": "أنواع مستشعرات المسافة"}, {"answer": 0, "explain": "فئة الاستشعار (Sensing) تضم لبنات التفاعل مع الشروط واتخاذ القرارات بناء على بيانات المستشعرات.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: لبنات المُراسل (Reporter Blocks) ذات الشكل الدائري أو السداسي لا تُستخدم بمفردها، بل داخل لبنة أخرى مثل فئة التحكم أو العمليات لتكوين الشروط.", "topic": "لبنات الاستشعار"}, {"answer": 3, "explain": "هي لبنات سداسية الشكل تُستخدم لتكوين الشروط.", "options": ["أرقام بالمليمتر فقط", "ألوان", "درجات زوايا", "صواب (True) أو خطأ (False)"], "q": "ما نتيجتا لبنات المُراسل المنطقية (Boolean Reporter)؟", "topic": "لبنات الاستشعار"}, {"answer": 2, "explain": "الأولى منطقية والثانية ترجع قيمة رقمية للمسافة.", "options": ["لبنة التعليق ولبنة إلى الأبد", "لبنة انعطف ولبنة تحرك", "لبنة المسافة الأمامية وجدت كائنًا؟ <code>FrontDistance found an object?</code> ولبنة المسافة الأمامية في <code>FrontDistance in ( )</code>", "لبنة عندما بدأت ولبنة إذا ثم آخر"], "q": "ما اللبنتان الأساسيتان لمستشعر المسافة في فئة الاستشعار؟", "topic": "لبنات الاستشعار"}, {"answer": 1, "explain": "هي لبنة مُراسل منطقية.", "options": ["المسافة بالمليمتر", "صواب إذا اكتشف المستشعر كائنًا وخطأ إذا لم يكتشفه", "سرعة الروبوت", "اسم الكائن"], "q": "ماذا ترجع لبنة <code>FrontDistance found an object?</code>؟", "topic": "لبنات الاستشعار"}, {"answer": 0, "explain": "لبنة الانتظار حتى <code>wait until</code> توقف المقطع مؤقتًا حتى يصبح شرط وجدت كائنًا صوابًا ثم تُنفذ أوقف القيادة.", "options": ["اكتشف مستشعر المسافة جدار الملعب كعائق فأصبح الشرط صوابًا وتوقف الروبوت بعد 10 مليمترات", "نفدت البطارية", "اصطدم بمستشعر العين السفلية", "وصل إلى القلعة"], "q": "في مثال ملعب شبكة خريطة (Grid Map)، تحرك الروبوت خطوة واحدة ثم توقف. لماذا؟", "topic": "لبنات الاستشعار"}, {"answer": 2, "explain": "اللبنات البيضاوية ترجع قيمًا رقمية، وتختار وحدة القياس من اللبنة.", "options": ["لون الكائن بالدرجات", "سرعة الروبوت بالنسبة المئوية فقط", "المسافة بين الروبوت وأقرب كائن بقيم رقمية بالمليمتر (mm) أو البوصة (Inches)", "عدد مرات التكرار"], "q": "ماذا تبين لبنة <code>FrontDistance in ( )</code> وبأي وحدات؟", "topic": "لبنات الاستشعار"}, {"answer": 0, "explain": "تُستخدم عند تكرار اللبنات البرمجية بلا توقف.", "options": ["لبنة تكرار في فئة تحكم تكرر اللبنات بداخلها إلى الأبد لعدد غير محدد من المرات وبدون توقف", "لبنة استشعار ترجع صوابًا أو خطأ", "لبنة تعليق لا تؤثر في البرنامج", "لبنة نظام دفع للانعطاف"], "q": "ما لبنة إلى الأبد (Forever) وأين توجد؟", "topic": "التوقف قبل الاصطدام والتباطؤ"}, {"answer": 3, "explain": "توضع لبنة إذا ثم آخر داخل إلى الأبد للتحقق المتكرر أثناء الحركة، وعندها تُنفذ أوقف القيادة.", "options": ["عندما تزيد المسافة عن 3000 مليمتر", "بعد 200 مليمتر دائمًا", "عند لمس القلعة", "عندما تصبح المسافة إلى القلعة 50 مليمترًا، إذ يُتحقق من شرط المسافة بالمليمتر أصغر من 50 داخل لبنة إلى الأبد"], "q": "في مثال التوقف قبل الاصطدام بالقلعة في ملعب <code>Castle Crasher</code>، متى يتوقف الروبوت؟", "topic": "التوقف قبل الاصطدام والتباطؤ"}, {"answer": 1, "explain": "معلومة نبه إليها الدرس في مثال التوقف قبل العائق.", "options": ["خطأ", "صح"], "q": "صح أم خطأ: كلما زادت سرعة الروبوت، تأخر في التوقف.", "topic": "التوقف قبل الاصطدام والتباطؤ"}, {"answer": 0, "explain": "قيمة السرعة نسبة مئوية من السرعة القصوى، وتساعد المكابح على تفادي الاصطدام بالقلعة.", "options": ["<code>FrontDistance in mm / 6</code> لخفض سرعته بشكل مناسب كلما اقترب من العائق", "سرعة ثابتة 100% دائمًا", "بمستشعر الاصطدام الأيمن", "بتعليق نصي"], "q": "في مثال التباطؤ المتناسب مع المسافة، كيف ضُبطت سرعة الروبوت؟", "topic": "التوقف قبل الاصطدام والتباطؤ"}, {"answer": 2, "explain": "يخزن متغيرا <code>Distance_to_left</code> و<code>Distance_to_right</code> قيمتي المسافة للمقارنة.", "options": ["يتحرك للأمام 200 مليمتر ثم يتوقف نهائيًا", "ينعطف يمينًا 180 درجة فقط", "ينعطف يسارًا 90 درجة ليقيس المسافة، ثم يعود لينعطف 180 درجة إلى اليمين ليقيس، ثم يقارن وينعطف باتجاه المسافة الأكبر ويتحرك فيه", "يدور حول نفسه بلا قياس"], "q": "في مثال تجنب عائق متبوع بقرار الانعطاف، ما تسلسل حركة الروبوت؟", "topic": "الانعطاف واتخاذ القرار"}, {"answer": 3, "explain": "يقارن قيمتي المسافة وينعطف باتجاه المسافة الأطول.", "options": ["ينعطف إلى اليسار", "يتوقف فورًا", "يتحرك للخلف", "ينعطف إلى اليمين باتجاه المسافة الأطول الخالية"], "q": "إذا كانت المسافة من الجدار الأيسر أقل من المسافة من الجدار الأيمن، ماذا يفعل الروبوت في المثال؟", "topic": "الانعطاف واتخاذ القرار"}, {"answer": 1, "explain": "تُضاف بلبنة تعليق (comment) من فئة التعليقات (Comments) قبل أمر اللبنة.", "options": ["تزيد سرعة الروبوت", "تجعل المقطع البرمجي مفهومًا بوصف اللبنات وتساعد على صيانته أو تطويره مستقبلًا دون أن تؤثر في تنفيذه", "تغير قراءة المستشعر", "توقف الروبوت عند العائق"], "q": "ما فائدة التعليقات النصية في البرنامج؟", "topic": "التعليقات واتباع الحائط"}, {"answer": 2, "explain": "تقسم المشروع إلى وحدات أصغر بعنصر برمجة جديد لاتباع الحائط.", "options": ["الاستشعار (Sensing)", "التحكم (Control)", "عناصر البرمجة الجديدة (My Blocks) باختيار إنشاء عنصر (Make a Block) وكتابة اسمه", "نظام الدفع (Drivetrain)"], "q": "لإنشاء عنصر البرمجة الجديد <code>Follow the wall</code>، من أي فئة تبدأ؟", "topic": "التعليقات واتباع الحائط"}, {"answer": 3, "explain": "200 مليمتر طول وحدة مربعة في الملعب.", "options": ["هل وجد كائنًا باللمس؟", "هل اللون أحمر؟", "هل السرعة 100%؟", "هل المسافة الأمامية أكبر من 200 مليمتر باستخدام لبنة أكبر من من فئة العمليات ولبنة المسافة الأمامية من الاستشعار؟"], "q": "في عنصر <code>Follow the wall</code>، ما الشرط الذي يفحصه الروبوت؟", "topic": "التعليقات واتباع الحائط"}, {"answer": 0, "explain": "وإذا كانت أقل من 200 مليمتر تُنفذ حالة آخر فينعطف الروبوت 90 درجة إلى اليمين.", "options": ["حالة إذا (if): يتحرك إلى الأمام بمقدار 200 مليمتر ثم ينعطف إلى اليسار 90 درجة للبحث عن الحائط", "حالة آخر (else): ينعطف يمينًا 90 درجة", "يتوقف نهائيًا", "يضيف تعليقًا فقط"], "q": "إذا كانت المسافة الخالية أمام الروبوت أكبر من 200 مليمتر في برنامج اتباع الحائط، ماذا ينفذ؟", "topic": "التعليقات واتباع الحائط"}, {"answer": 1, "explain": "بهذا يستمر الروبوت في التحرك إلى الأمام وينعطف عندما يجد عوائق أمامه.", "options": ["لبنة تعليق فقط بعد عندما بدأت", "بعد لبنة عندما بدأت (when started) تضاف لبنة إلى الأبد (forever) وبداخلها عنصر <code>Follow the wall</code> مع لبنات تعليق تسهّل قراءته", "لبنة انتظار حتى واحدة بلا تكرار", "لبنة انعطف يمينًا مرة واحدة"], "q": "كيف يُبنى البرنامج الرئيس لاتباع الحائط؟", "topic": "التعليقات واتباع الحائط"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

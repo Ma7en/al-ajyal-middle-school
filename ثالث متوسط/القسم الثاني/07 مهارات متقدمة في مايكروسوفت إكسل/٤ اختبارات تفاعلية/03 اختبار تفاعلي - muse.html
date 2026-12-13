@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | مهارات متقدمة في مايكروسوفت إكسل</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | ثالث متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: مهارات متقدمة في مايكروسوفت إكسل</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "التحقق من صحة البيانات عملية تضمن أن البيانات المُدخلة تأتي في نطاق قيم مطابقة للقواعد المحددة.", "options": ["تنسيق الخلايا بألوان مختلفة", "التأكد من أن البيانات المُدخلة تقع ضمن مجموعة قيم مطابقة لقواعد محددة", "حذف البيانات المكررة تلقائيًا", "طباعة ورقة العمل"], "q": "ما المقصود بالتحقق من صحة البيانات في إكسل؟", "topic": "التحقق من صحة البيانات"}, {"answer": 0, "explain": "من استخداماته حصر البيانات في قائمة وتقييد الأرقام والتواريخ والوقت وعدد الأحرف، لا تغيير الخلفية.", "options": ["تغيير لون خلفية ورقة العمل", "حصر البيانات على عناصر محددة من قائمة", "تقييد الأرقام في نطاق محدد", "تحديد عدد أحرف النص"], "q": "أي مما يأتي ليس من استخدامات التحقق من صحة البيانات المذكورة في الدرس؟", "topic": "التحقق من صحة البيانات"}, {"answer": 2, "explain": "تحدد الخلية ثم من علامة تبويب بيانات (Data) تضغط التحقق من صحة البيانات (Data Validation).", "options": ["الشريط الرئيسي (Home)", "إدراج (Insert)", "بيانات (Data) من مجموعة أدوات البيانات", "مراجعة (Review)"], "q": "لإنشاء قائمة منسدلة، من أي علامة تبويب تفتح نافذة التحقق من صحة البيانات؟", "topic": "التحقق من صحة البيانات"}, {"answer": 3, "explain": "في علامة تبويب إعدادات تختار قائمة (List) وتكتب القيم في المصدر مفصولة بفاصلة منقوطة.", "options": ["رقم كامل، وتفصل بمسافة", "نص، وتفصل بنقطة", "تاريخ، وتفصل بشرطة", "قائمة (List)، وتفصل بين القيم بفاصلة منقوطة"], "q": "عند إنشاء قائمة منسدلة، ماذا تختار من قائمة السماح (Allow) وكيف تفصل بين القيم في مربع المصدر (Source)؟", "topic": "التحقق من صحة البيانات"}, {"answer": 1, "explain": "تقييد الأرقام في نطاق محدد يمنع إدخال درجة خارج المدى المطلوب.", "options": ["تقييد التواريخ ضمن إطار زمني", "تقييد الأرقام في نطاق محدد", "تحديد عدد أحرف النص", "إضافة صورة خلفية"], "q": "يريد معلم ألا تُدخل درجات الطلاب إلا بين 0 و100. ما أنسب استخدام للتحقق من صحة البيانات؟", "topic": "التحقق من صحة البيانات"}, {"answer": 2, "explain": "من رسالة إدخال تحدد مربع إظهار الرسالة وتكتب عنوانًا ورسالة.", "options": ["إعدادات (Settings)", "حماية (Protection)", "رسالة إدخال (Input Message) مع تحديد إظهار رسالة الإدخال عند تحديد الخلية", "تخطيط الصفحة (Page Layout)"], "q": "لعرض رسالة إرشادية عند الضغط على خلية التحقق، أي علامة تبويب تستخدم؟", "topic": "التحقق من صحة البيانات"}, {"answer": 0, "explain": "به تتحكم بنوع البيانات أو القيم المدخلة في الخلية.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يحدّ التحقق من صحة البيانات من قدرة المستخدمين على إدخال بيانات غير صالحة في الخلية.", "topic": "التحقق من صحة البيانات"}, {"answer": 3, "explain": "تزيل تأمين الخلايا التي تريد تحريرها، ثم تفعّل حماية الورقة فتبقى الخلايا المطلوبة مؤمّنة.", "options": ["حذف بقية الخلايا", "تجميد الأجزاء", "إضافة رأس وتذييل", "إزالة تأمين بقية خلايا الورقة ثم تفعيل الحماية"], "q": "في مثال الدرس لحماية الخلايا من <code>B1</code> إلى <code>D33</code>، ما الخطوة الأولى؟", "topic": "تأمين الخلايا"}, {"answer": 2, "explain": "حماية ورقة (Protect Sheet) موجودة في علامة تبويب مراجعة ضمن مجموعة حماية.", "options": ["بيانات (Data)", "عرض (View)", "مراجعة (Review) من مجموعة حماية باختيار حماية ورقة (Protect Sheet)", "إدراج (Insert)"], "q": "من أي علامة تبويب تفعّل حماية ورقة العمل؟", "topic": "تأمين الخلايا"}, {"answer": 1, "explain": "تفتح تنسيق الخلايا من السهم الصغير لمجموعة المحاذاة، ثم تلغي تحديد Locked في حماية.", "options": ["في نافذة التحقق من صحة البيانات", "في نافذة تنسيق الخلايا (Format Cells) بعلامة تبويب حماية (Protection)", "في مجموعة طرق عرض المصنفات", "في نافذة إنشاء جدول"], "q": "لإلغاء تأمين خلايا محددة، أين تجد خيار تم تأمينها (Locked)؟", "topic": "تأمين الخلايا"}, {"answer": 3, "explain": "التأمين يمنع تحرير المحتوى وإعادة التنسيق والحذف حتى يُلغى التأمين.", "options": ["رؤيتها فقط", "طباعتها فقط", "تحديدها فقط", "تحرير محتواها أو إعادة تنسيقها أو حذفها"], "q": "بعد تأمين خلايا ورقة العمل وحمايتها، ما الذي لا يمكن فعله بتلك الخلايا؟", "topic": "تأمين الخلايا"}, {"answer": 0, "explain": "أنواع البيانات المرتبطة تدرج بيانات موثوقة كإحصاءات السكان وأكبر مدينة.", "options": ["الحصول على بيانات موثوقة مثل عدد السكان وأكبر مدينة من مصادر عبر الإنترنت", "تحويل النص إلى صورة", "حماية الخلايا من التحرير", "تجميد الصفوف الأولى"], "q": "حوّلت أسماء دول إلى نوع بيانات جغرافية (Geography). ما الفائدة؟", "topic": "أنواع البيانات المرتبطة والقوالب"}, {"answer": 1, "explain": "أيقونة إضافة عمود تعرض الحقول، فتختار السكان فيُضاف عمود جديد، ويمكن تكرار ذلك لأكبر مدينة.", "options": ["من علامة تبويب مراجعة تختار حماية ورقة", "تضغط أيقونة إضافة عمود (Add Column) ثم تختار حقل السكان", "تكتب الأرقام يدويًا حتمًا", "من مجموعة إعداد الصفحة تختار الخلفية"], "q": "بعد تحويل أسماء الدول إلى بيانات مرتبطة، كيف تضيف عمود السكان (Population)؟", "topic": "أنواع البيانات المرتبطة والقوالب"}, {"answer": 3, "explain": "عرض البطاقة يتيح معاينة المعلومات المتاحة قبل إضافتها.", "options": ["حذف العمود", "تأمين الخلايا", "طباعة البطاقة فقط", "فتح بطاقات تعاين المعلومات التي يمكنك إضافتها إلى مصنفك"], "q": "ما وظيفة أيقونة عرض البطاقة (Show Card) مع أنواع البيانات المرتبطة؟", "topic": "أنواع البيانات المرتبطة والقوالب"}, {"answer": 0, "explain": "هذا ما نبه إليه الدرس بشأن توفر أنواع البيانات.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: تتوفر أنواع البيانات المرتبطة في حسابات مايكروسوفت 365 وتحتاج إلى إضافة اللغة الإنجليزية إلى تفضيلات لغة أوفيس.", "topic": "أنواع البيانات المرتبطة والقوالب"}, {"answer": 2, "explain": "القالب مصنف مصمم سابقًا لغرض معين، ويُنشأ من ملف > جديد ثم اختيار القالب وإنشاء.", "options": ["بيانات ثم التحقق من صحة البيانات", "عرض ثم تجميد الأجزاء", "ملف (File) ثم جديد (New) ثم اختيار القالب من مجموعة شخصي ثم إنشاء (Create)", "مراجعة ثم حماية ورقة"], "q": "لإنشاء مصنف من قالب قائمة جهات الاتصال الشخصية (Personal contact list)، ما التسلسل الصحيح؟", "topic": "أنواع البيانات المرتبطة والقوالب"}, {"answer": 3, "explain": "تحرير القالب يكون بإدخال معلوماتك بدل النصوص الجاهزة ثم الحفظ باسم مناسب.", "options": ["تحذف كل خلاياه", "تجمّد أجزاءه", "تضيف له منطقة طباعة", "تضغط الخلية ذات النص المراد استبداله وتكتب نصك ثم تحفظ المصنف باسم مناسب"], "q": "كيف تحرر قالبًا أنشأته؟", "topic": "أنواع البيانات المرتبطة والقوالب"}, {"answer": 1, "explain": "الصورة الداكنة تجعل قراءة بيانات الخلايا صعبة.", "options": ["لأنها تُطبع دائمًا", "حتى لا يصعب قراءة البيانات فوقها", "لأن الداكنة ممنوعة في إكسل", "لتصغير حجم الملف"], "q": "لماذا يجب أن تكون صورة خلفية ورقة العمل فاتحة اللون؟", "topic": "الخلفية وتجميد الأجزاء وطرق العرض"}, {"answer": 0, "explain": "ثم تختار من ملف (From a file) الصورة وتدرجها، ويمكن حذفها بخيار حذف الخلفية.", "options": ["علامة تبويب تخطيط الصفحة (Page Layout) من مجموعة إعداد الصفحة باختيار الخلفية (Background)", "علامة تبويب بيانات من أنواع البيانات", "علامة تبويب مراجعة من حماية", "علامة تبويب عرض من نافذة"], "q": "من أين تضيف صورة خلفية لورقة العمل؟", "topic": "الخلفية وتجميد الأجزاء وطرق العرض"}, {"answer": 2, "explain": "تحديد خلية أسفل الصفوف المراد تجميدها ثم تجميد الأجزاء يبقي الصفوف العليا ظاهرة.", "options": ["حدد الخلية <code>A1</code> وطبع المنطقة", "أضاف رأسًا للصفحة", "ضغط الخلية <code>E4</code> ثم من عرض (View) اختار تجميد الأجزاء (Freeze Panes)", "حوّل الصفوف إلى بيانات جغرافية"], "q": "لإظهار الصفوف 1 و2 و3 دائمًا أثناء التنقل في ورقة كبيرة، ماذا فعل الدرس؟", "topic": "الخلفية وتجميد الأجزاء وطرق العرض"}, {"answer": 1, "explain": "يفيد خاصة عند وجود كم كبير من البيانات في الورقة.", "options": ["حماية الخلايا من الحذف", "إبقاء صف أو عمود مرئيًا أثناء الانتقال إلى منطقة أخرى من ورقة العمل", "إنشاء قائمة منسدلة", "إضافة تذييل برقم الصفحة"], "q": "ما فائدة تجميد الأجزاء أساسًا؟", "topic": "الخلفية وتجميد الأجزاء وطرق العرض"}, {"answer": 0, "explain": "في معاينة فواصل الصفحات يظهر المحتوى صفحات متعددة ويمكن سحب فواصلها.", "options": ["معاينة فواصل الصفحات (Page Break Preview)", "عادي (Normal)", "تخطيط الصفحة (Page Layout)", "عرض البطاقة (Show Card)"], "q": "أي طريقة عرض تتيح سحب الخطوط الزرقاء لتقليل الحجم المطبوع وإلزام المحتوى بعدد معين من الصفحات؟", "topic": "الخلفية وتجميد الأجزاء وطرق العرض"}, {"answer": 3, "explain": "تتيح أيضًا تخصيص موضع بدء كل صفحة ونهايتها وموضع الرؤوس والتذييلات.", "options": ["هي الافتراضية ولا يمكن تحرير المحتوى فيها", "تُستخدم لإنشاء قوائم منسدلة", "تؤمّن الخلايا تلقائيًا", "تعرض المحتوى كما سيظهر مطبوعًا وتشبه معاينة الطباعة لكن يمكن تحرير المحتوى فيها وإضافة الرؤوس والتذييلات"], "q": "أي وصف ينطبق على طريقة عرض تخطيط الصفحة (Page Layout)؟", "topic": "الرؤوس والتذييلات والطباعة"}, {"answer": 2, "explain": "منطقة الطباعة لطباعة جزء من بيانات الورقة، ويمكن توسيعها أو مسحها.", "options": ["تُحدد من علامة تبويب بيانات", "لا يمكن إضافة خلايا إليها بعد تعيينها", "تُعيَّن من تخطيط الصفحة > منطقة الطباعة > تعيين ناحية الطباعة، وتُلغى بمسح ناحية الطباعة، ويمكن إضافة مزيد من الخلايا إليها", "تُستخدم لتجميد الصفوف"], "q": "أي مما يأتي صحيح عن منطقة الطباعة (Print Area)؟", "topic": "الرؤوس والتذييلات والطباعة"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>
