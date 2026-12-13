@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | إعدادات نظام التشغيل الأساسية</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: إعدادات نظام التشغيل الأساسية</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 0, "explain": "لتغيير إعدادات الفأرة: اضغط قائمة بدء ثم زر الإعدادات، ثم أجهزة، ثم الفأرة.", "options": ["قائمة بدء <code>Start</code> ثم الإعدادات <code>Settings</code> ثم أجهزة <code>Devices</code> ثم الفأرة <code>Mouse</code>", "مستكشف الملفات ثم المستندات ثم الفأرة", "زر الفأرة الأيمن على سطح المكتب ثم عرض <code>View</code>", "قائمة بدء ثم التطبيقات <code>Apps</code> ثم الفأرة"], "q": "ما تسلسل الخطوات الصحيح للوصول إلى إعدادات الفأرة في ويندوز؟", "topic": "إعدادات الفأرة"}, {"answer": 0, "explain": "يُستخدم خيار تحديد الزر الأساسي لتحديد عمل أزرار الفأرة الرئيسة؛ فالأيسر عادة لفتح الملفات والمجلدات والأيمن لعرض القوائم المنبثقة، والضغط على هذا الخيار يبدّل عملهما، وهذا هو موقف تدريب 2 في الدرس.", "options": ["خيار تحديد الزر الأساسي <code>Select your primary button</code>", "خيار العناصر المخفية <code>Hidden items</code>", "خيار تأمين شريط المهام", "شريط تمرير سرعة عجلة الفأرة"], "q": "لاحظتَ عند تشغيل الحاسب أن وظائف زرّي الفأرة الأيمن والأيسر قد تبدّلت. ما الخيار المسؤول عن ذلك؟", "topic": "إعدادات الفأرة"}, {"answer": 0, "explain": "يمكنك الاختيار بين تجاوز عدة أسطر أو تجاوز صفحة بأكملها عند تمرير عجلة الفأرة، بينما يُستخدم شريط التمرير لضبط سرعة تمرير العجلة.", "options": ["تجاوز عدة أسطر أو تجاوز صفحة بأكملها", "إظهار الأيقونات أو إخفاؤها", "فتح الملفات أو عرض القوائم", "تتالي النوافذ أو تكديسها"], "q": "في إعدادات الفأرة، ما الخياران المتاحان عند تمرير عجلة الفأرة؟", "topic": "إعدادات الفأرة"}, {"answer": 1, "explain": "العكس هو الصحيح في الدرس: يُستخدم زر الفأرة الأيسر لفتح الملفات والمجلدات، والزر الأيمن لعرض القوائم المنبثقة، ما لم يُبدَّل عملهما من خيار تحديد الزر الأساسي.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يُستخدم زر الفأرة الأيمن عادةً لفتح الملفات والمجلدات، والأيسر لعرض القوائم المنبثقة.", "topic": "إعدادات الفأرة"}, {"answer": 0, "explain": "لإزالة برنامج: بدء ثم إعدادات ثم التطبيقات، وفي جزء تطبيقات وميزات ابحث عن البرنامج واضغطه ثم إلغاء التثبيت واتبع الإرشادات حتى يكتمل الإلغاء.", "options": ["قائمة بدء ثم الإعدادات ثم التطبيقات <code>Apps</code>، وفي «تطبيقات وميزات» <code>Apps &amp; features</code> ابحث عن البرنامج واضغط إلغاء التثبيت <code>Uninstall</code> واتبع الإرشادات", "سحب أيقونة البرنامج إلى سلة المحذوفات", "إغلاق البرنامج من مدير المهام", "البحث عن المجلد الذي يوجد به البرنامج ثم حذف ملفاته فقط"], "q": "ما الطريقة الصحيحة لإزالة برنامج لم تعد بحاجة إليه؟", "topic": "إزالة البرامج"}, {"answer": 3, "explain": "تنبيه الدرس: لا يمكن حذف برنامج بحذف ملفاته فقط، فعند تثبيت أحد البرامج تُنسخ ملفاته في أماكن مختلفة، ولإزالة تثبيته يجب أن يتم ذلك من خلال قسم تطبيقات وميزات.", "options": ["لأن الملفات مخفية دائمًا", "لأن الحذف ممنوع في ويندوز", "لأن البرنامج يعمل دون ملفات", "لأن ملفاته تُنسخ في أماكن مختلفة عند تثبيته، فيجب إزالة تثبيته من قسم تطبيقات وميزات"], "q": "لماذا لا يكفي حذف ملفات البرنامج فقط لإزالته؟", "topic": "إزالة البرامج"}, {"answer": 0, "explain": "بمجرد حذف برنامج بهذه الطريقة يتم حذفه نهائيًا من جهاز الحاسب، وإذا أردت استخدامه مرة أخرى فيجب إعادة تثبيته؛ لذا لا تجرّب إزالة برنامج على سبيل التسلية واسأل معلمك قبل الضغط على أي زر.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: إذا أزلتَ برنامجًا بطريقة إلغاء التثبيت وأردت استخدامه مرة أخرى، فستحتاج إلى إعادة تثبيته لأنه حُذف نهائيًا من الحاسب.", "topic": "إزالة البرامج"}, {"answer": 2, "explain": "لإلغاء قفل شريط المهام ونقله: اضغط بزر الفأرة الأيمن على شريط المهام واضغط تأمين شريط المهام، ثم اسحب شريط المهام وأفلته على أحد الجوانب الأربعة للشاشة.", "options": ["الضغط على زر البدء ثم الطاقة", "فتح مدير المهام وإنهاء المهمة", "الضغط بزر الفأرة الأيمن على شريط المهام والضغط على تأمين شريط المهام <code>Lock all taskbars</code> لإلغاء تأمينه، ثم سحبه وإفلاته على أحد الجوانب الأربعة", "حذف أيقونات سطح المكتب"], "q": "كيف تُلغي قفل شريط المهام لتنقله إلى جانب آخر من الشاشة؟", "topic": "تخصيص سطح المكتب وشريط المهام"}, {"answer": 1, "explain": "خيار إظهار أيقونات سطح المكتب يجعل أيقونات سطح المكتب تظهر أو تختفي، وهو حل موقف تدريب 4 حيث اختفت الأيقونات وتغيّر موضع شريط المهام.", "options": ["ترتيب تلقائي للأيقونات", "إظهار أيقونات سطح المكتب <code>Show desktop icons</code>", "إنهاء المهمة", "محاذاة الأيقونات مع الشبكة"], "q": "شغّلتَ جهازك فوجدت أيقونات سطح المكتب مفقودة. ما الخيار الذي يعيد إظهارها؟", "topic": "تخصيص سطح المكتب وشريط المهام"}, {"answer": 2, "explain": "لتغيير حجم الأيقونة: اضغط بزر الفأرة الأيمن على مساحة فارغة على سطح المكتب، ثم عرض، ثم اختر كبيرة <code>Large</code> أو متوسطة <code>Medium</code> أو صغيرة <code>Small</code>.", "options": ["الضغط بزر الفأرة الأيمن على شريط المهام ثم مدير المهام", "فتح المستندات ثم عرض ثم العناصر المخفية", "الضغط بزر الفأرة الأيمن على مساحة فارغة على سطح المكتب، ثم عرض <code>View</code>، ثم أيقونات متوسطة <code>Medium</code>", "قائمة بدء ثم الإعدادات ثم أجهزة"], "q": "ما خطوات تغيير حجم أيقونات سطح المكتب إلى الحجم المتوسط؟", "topic": "تخصيص سطح المكتب وشريط المهام"}, {"answer": 0, "explain": "ترتيب تلقائي للأيقونات <code>Auto arrange icons</code> يضع جميع الأيقونات بجانب بعضها أو أسفل بعضها البعض، ومحاذاة الأيقونات مع الشبكة <code>Align icons to grid</code> يجعل محاذاة الرموز دائمًا مع شبكة غير مرئية.", "options": ["الترتيب التلقائي يضع الأيقونات بجانب بعضها أو أسفل بعضها، والمحاذاة تجعل الرموز دائمًا مع شبكة غير مرئية على الشاشة", "لا فرق بينهما", "الترتيب التلقائي ينقل شريط المهام، والمحاذاة تغلقه", "الترتيب التلقائي يخفي الأيقونات، والمحاذاة تكبّرها"], "q": "ما الفرق بين «ترتيب تلقائي للأيقونات» و«محاذاة الأيقونات مع الشبكة»؟", "topic": "تخصيص سطح المكتب وشريط المهام"}, {"answer": 3, "explain": "لإعادة ترتيب أيقونات سطح المكتب، حدّد الأيقونة التي تريد تحريكها واسحبها ثم أفلتها في المكان الذي تريده.", "options": ["بحذفها ثم إعادة إنشائها", "بفتح خصائصها وتفعيل مخفي", "بالضغط على زر <code>Enter</code>", "بتحديد الأيقونة وسحبها ثم إفلاتها في المكان الذي تريده"], "q": "كيف تعيد ترتيب أيقونة على سطح المكتب يدويًا؟", "topic": "تخصيص سطح المكتب وشريط المهام"}, {"answer": 1, "explain": "يسمح ويندوز بالعمل على العديد من البرامج في وقت واحد وفتح العديد من الملفات والمجلدات التي يمكن ترتيبها بطريقة تجعل العمل سهلًا.", "options": ["تشغيل برنامج واحد فقط في كل مرة", "العمل على العديد من البرامج في وقت واحد وفتح العديد من الملفات والمجلدات وترتيبها بطريقة تجعل العمل سهلًا", "تبديل أزرار الفأرة", "حذف عدة برامج دفعة واحدة"], "q": "ماذا يعني تعدد المهام في مايكروسوفت ويندوز؟", "topic": "تعدد المهام ومدير المهام"}, {"answer": 2, "explain": "في تتالي النوافذ يتم ترتيب النوافذ كل واحدة خلف الأخرى، أما المكدس فيرتبها واحدة فوق الأخرى، وجنبًا إلى جنب يرتبها على شكل أعمدة.", "options": ["إظهار سطح المكتب", "إظهار النوافذ جنبًا إلى جنب <code>Show windows side by side</code>", "تتالي النوافذ <code>Cascade windows</code>", "إظهار النوافذ بشكل مكدس <code>Show windows stacked</code>"], "q": "أي خيار يرتب النوافذ كل واحدة خلف الأخرى؟", "topic": "تعدد المهام ومدير المهام"}, {"answer": 0, "explain": "إظهار النوافذ جنبًا إلى جنب يرتب النوافذ على شكل أعمدة، ما يسهّل العمل المتزامن كسحب الملف بين مجلد الصور وجهاز التخزين.", "options": ["إظهار النوافذ جنبًا إلى جنب لترتيبها على شكل أعمدة والعمل بشكل متزامن", "إغلاق جميع النوافذ", "تصغير جميع النوافذ وإظهار سطح المكتب", "تتالي النوافذ خلف بعضها بحيث لا ترى إلا نافذة واحدة"], "q": "تريد نقل ملف «خريطة العالم» إلى مجلد الصور ونسخه إلى جهاز تخزين في وقت واحد كما في تدريب 8. أي ترتيب نوافذ يناسبك أكثر؟", "topic": "تعدد المهام ومدير المهام"}, {"answer": 1, "explain": "لترتيب النوافذ اضغط بزر الفأرة الأيمن على مساحة فارغة على شريط المهام واختر تتالي النوافذ أو المكدس أو جنبًا إلى جنب، ومن المكان نفسه تفتح مدير المهام.", "options": ["قائمة بدء ثم التطبيقات", "الضغط بزر الفأرة الأيمن على مساحة فارغة في شريط المهام", "مستكشف الملفات ثم المستندات", "الضغط بزر الفأرة الأيمن على مساحة فارغة على سطح المكتب ثم عرض"], "q": "من أين تبدأ لترتيب النوافذ المفتوحة أو فتح مدير المهام؟", "topic": "تعدد المهام ومدير المهام"}, {"answer": 2, "explain": "مدير المهام يساعد على إدارة البرامج قيد التشغيل وإيقاف أحدها عند توقفه عن الاستجابة: من شريط المهام افتح مدير المهام، حدّد البرنامج، ثم إنهاء المهمة.", "options": ["تبديل الزر الأساسي للفأرة", "حذف ملفات البرنامج من مجلده", "الضغط بزر الفأرة الأيمن على مساحة فارغة في شريط المهام، ثم مدير المهام <code>Task Manager</code>، ثم الضغط على البرنامج الذي لا يستجيب، ثم إنهاء المهمة <code>End task</code>", "إيقاف تشغيل الحاسب فورًا"], "q": "توقف برنامج عن الاستجابة أثناء عملك. ما الخطوات الصحيحة لإغلاقه فقط؟", "topic": "تعدد المهام ومدير المهام"}, {"answer": 1, "explain": "كن حذرًا عند إغلاق البرامج، وأغلق البرنامج الذي لا يستجيب فقط، ولا تغلق أي برنامج آخر كي لا تفقد أي عمل لم تحفظه.", "options": ["لأن مدير المهام سيتوقف", "حتى لا تفقد أي عمل لم تحفظه", "لأن شريط المهام سيُقفل", "لأن الأيقونات ستختفي"], "q": "لماذا يحذّر الدرس من إغلاق برامج أخرى غير البرنامج الذي لا يستجيب؟", "topic": "تعدد المهام ومدير المهام"}, {"answer": 1, "explain": "للعثور على معلومات: اضغط أيقونة البحث، ثم خيار الويب، واكتب الموضوع في مربع البحث واختر النتيجة الأقرب، ثم افتح في متصفح واختر صفحة إلكترونية لتصفح المعلومات.", "options": ["إلغاء تثبيت برنامج ثم إعادة تثبيته", "الضغط على أيقونة البحث <code>Search</code> ثم خيار الويب <code>Web</code> وكتابة الموضوع في مربع البحث واختيار النتيجة الأقرب ثم فتح في متصفح <code>Open Results in browser</code>", "الضغط بزر الفأرة الأيمن على شريط المهام", "فتح مدير المهام والبحث فيه"], "q": "لا تعرف كيفية إنشاء مجلد جديد. كيف تبحث عن تعليمات عبر الشبكة العنكبوتية كما في الدرس؟", "topic": "المساعدة والملفات المخفية"}, {"answer": 2, "explain": "حاول كتابة الكلمات الأساسية بدلًا من الجمل الكاملة؛ اكتب «إنشاء مجلد جديد» وليس «أريد أن أعرف كيفية إنشاء مجلد جديد»، وطبّق النصيحة أيضًا عند استخدام محركات البحث.", "options": ["كتابة اسم البرنامج فقط دائمًا", "كتابة جمل كاملة طويلة مثل «أريد أن أعرف كيفية إنشاء مجلد جديد»", "كتابة الكلمات الأساسية بدلًا من الجمل الكاملة، مثل «إنشاء مجلد جديد» أو «إنشاء مجلد»", "عدم كتابة أي كلمة والاعتماد على الصور"], "q": "ما النصيحة الذكية عند استخدام التعليمات في البرامج ومحركات البحث؟", "topic": "المساعدة والملفات المخفية"}, {"answer": 3, "explain": "لعرض جميع المجلدات والملفات المخفية: افتح المستندات واضغط عرض، وفي مجموعة إظهار/إخفاء حدّد العناصر المخفية، فتُعرض جميع الملفات والمجلدات المخفية.", "options": ["تغيير حجم الأيقونات إلى كبيرة", "الضغط على إنهاء المهمة في مدير المهام", "إلغاء قفل شريط المهام وسحبه", "فتح نافذة المستندات والضغط على عرض <code>View</code>، وفي مجموعة إظهار/إخفاء <code>Show/Hide</code> تحديد العناصر المخفية <code>Hidden items</code>"], "q": "فتحتَ مجلدًا فرعيًا في المستندات فبدا فارغًا، لكنه في الحقيقة يحتوي ملفات مخفية. كيف تُظهرها؟", "topic": "المساعدة والملفات المخفية"}, {"answer": 3, "explain": "يظهر الملف أو المجلد المخفي بصورة شفافة لتمييزه عن الملفات العادية.", "options": ["بحجم أكبر من بقية الملفات", "باللون الأحمر الغامق", "داخل سلة المحذوفات", "بصورة شفافة"], "q": "كيف يظهر الملف أو المجلد المخفي بعد إظهار العناصر المخفية؟", "topic": "المساعدة والملفات المخفية"}, {"answer": 3, "explain": "العناصر الثلاثة الأولى من إعدادات الفأرة، أما إظهار العناصر المخفية فهو من إعدادات عرض الملفات في المستندات.", "options": ["تحديد الزر الأساسي للفأرة", "ضبط سرعة تمرير عجلة الفأرة", "الاختيار بين تجاوز أسطر أو صفحة عند التمرير", "إظهار العناصر المخفية في المستندات"], "q": "أي عنصر هو المختلف عن المجموعة؟", "topic": "المساعدة والملفات المخفية"}, {"answer": 0, "explain": "يُعد نظام التشغيل بمثابة بيئة العمل الرئيسة للحاسب، لذا من المهم أن يتسم بسهولة الاستخدام ليكون ممتعًا للمستخدم، وتوفر جميع أنظمة التشغيل أدوات لتغيير بيئتها وإعداداتها.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يوفر نظام التشغيل مجموعة من الأدوات اللازمة لتغيير بيئته وإعداداته الخاصة، لأنه بيئة العمل الرئيسة للحاسب ويُهمّ أن يتسم بسهولة الاستخدام.", "topic": "المساعدة والملفات المخفية"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

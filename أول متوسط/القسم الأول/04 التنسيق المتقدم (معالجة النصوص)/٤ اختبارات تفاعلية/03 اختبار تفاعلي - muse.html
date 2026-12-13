@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | التنسيق المتقدم (معالجة النصوص)</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: التنسيق المتقدم (معالجة النصوص)</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "يبدأ الدرس بإنشاء فقرة تحتوي على مسافة بادئة في جميع السطور عدا السطر الأول، ويطلق على هذه المسافة اسم مسافة بادئة معلقة.", "options": ["مسافة قبل الفقرة وبعدها", "مسافة بادئة في جميع سطور الفقرة عدا السطر الأول", "مسافة بين أحرف الكلمة", "مسافة بادئة في السطر الأول فقط"], "q": "ما المسافة البادئة المعلقة <code>Hanging Indent</code>؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 3, "explain": "لإنشاء مسافة بادئة معلقة: حدّد فقرة، ومن الشريط الرئيسي مجموعة فقرة اضغط زر إعدادات الفقرة، ومن مجموعة مسافة بادئة في قائمة خاصة اضغط المعلقة، وغيّر المقدار بالسهم ثم موافق.", "options": ["الشريط الرئيسي ثم مجموعة خط ثم نمط التسطير", "ملف <code>File</code> ثم حساب <code>Account</code> ثم رمادي داكن", "تحديد الفقرة ثم إدراج <code>Insert</code> ثم صور عبر الإنترنت", "تحديد الفقرة، ثم من الشريط الرئيسي <code>Home</code> مجموعة فقرة <code>Paragraph</code> زر إعدادات الفقرة، ثم من مجموعة مسافة بادئة <code>Indentation</code> قائمة خاصة <code>Special</code> اختيار المعلقة <code>Hanging</code>، وتغيير المقدار بالسهم، ثم موافق <code>OK</code>"], "q": "ما تسلسل خطوات إنشاء مسافة بادئة معلقة لفقرة محددة؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 2, "explain": "في القائمة خاصة يمكنك اختيار كون السطر الأول من الفقرة ذا مسافة بادئة أو معلقًا، وتستخدم الأسهم في قائمة بمقدار <code>By</code> لتغيير مقدار المسافة البادئة الخاصة.", "options": ["لون الخط أو حجم الخط", "حدود الفقرة أو حدود الصفحة", "كون السطر الأول من الفقرة ذا مسافة بادئة أو معلقًا", "تسطير مزدوج أو يتوسطه خط"], "q": "في قائمة «خاصة» <code>Special</code> بإعدادات الفقرة، ما الخياران اللذان يمكنك الاختيار بينهما؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 1, "explain": "قبل النص وبعد النص يحددان المسافة البادئة اليسرى واليمنى للفقرة، أما قبل <code>Before</code> وبعد <code>After</code> فيحددان المسافة قبل الفقرة المحددة وبعدها.", "options": ["المسافة بين سطور الفقرة", "المسافة البادئة اليسرى واليمنى للفقرة", "المسافة قبل الفقرة وبعدها عموديًا", "لون حدود الفقرة"], "q": "ماذا يحدد خيارا «قبل النص» <code>Before text</code> و«بعد النص» <code>After text</code> في إعدادات الفقرة؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 3, "explain": "قبل وبعد تحددان المسافة قبل الفقرة المحددة وبعدها، فتتحكم في الفراغ بين الفقرات من إعدادات الفقرة مباشرة.", "options": ["رسم/صورة <code>Art</code> في حدود الصفحة", "لون التسطير <code>Underline Color</code>", "قائمة خاصة <code>Special</code>", "قبل <code>Before</code> وبعد <code>After</code> لتحديد المسافة قبل الفقرة وبعدها"], "q": "أردتَ زيادة الفراغ الفاصل بين فقرتين متتاليتين دون إضافة أسطر فارغة. أي خيار تستخدم؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 1, "explain": "حدّد مقدار المسافة التي تريدها بين السطور باستخدام قائمة بمقدار <code>At</code> في إعدادات الفقرة.", "options": ["قائمة رسم/صورة <code>Art</code>", "قائمة بمقدار <code>At</code>", "قائمة نسق <code>Office Theme</code>", "قائمة نمط التسطير"], "q": "بأي قائمة تحدد مقدار المسافة التي تريدها بين سطور الفقرة؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 0, "explain": "السطر الناقص هو السطر الأخير من فقرة مكتوبة بمفردها في أعلى الصفحة، والسطر الوحيد هو السطر الأول من فقرة مكتوبة بمفردها في أسفل الصفحة، وعند تحديد هذا الخيار في علامة تبويب فواصل صفحات وأسطر يلغي وورد وجود سطر بمفرده أعلى الصفحة أو أسفلها.", "options": ["الناقص: السطر الأخير من فقرة بمفرده في أعلى الصفحة، والوحيد: السطر الأول من فقرة بمفرده في أسفل الصفحة", "الناقص والوحيد اسمان لشيء واحد هو عنوان الفقرة", "الناقص: سطر بلا كلمات، والوحيد: سطر بكلمة واحدة", "الناقص: أول سطر في المستند، والوحيد: آخر سطر فيه"], "q": "ما السطر الناقص والسطر الوحيد في التحكم بالأسطر الناقصة/الوحيدة <code>Widow/Orphan control</code>؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 2, "explain": "لتطبيق حدود فقرة مخصصة: حدّد الفقرة، وفي علامة التبويب الشريط الرئيسي من المجموعة فقرة اضغط السهم الصغير بجانب زر حدود، ثم اضغط حدود وتظليل لتظهر نافذتها.", "options": ["ملف ثم حساب ثم اختيار نسق داكن", "إدراج ثم صور ثم صور عبر الإنترنت", "تحديد الفقرة، وفي الشريط الرئيسي مجموعة فقرة الضغط على السهم الصغير بجانب زر حدود <code>Borders</code> ثم حدود وتظليل <code>Borders and Shading</code>", "تحديد كلمة ثم نمط التسطير ثم لون التسطير"], "q": "ما أول خطوتين لتطبيق حدود فقرة مخصصة؟", "topic": "الحدود والتظليل"}, {"answer": 2, "explain": "هذا مثال الدرس نفسه: ضمن علامة تبويب حدود من مجموعة الإعداد اضغط مخصص، ومن النمط اختر الخط المزدوج واللون والعرض، ومن معاينة اضغط الحدود العليا <code>Top Border</code> والسفلى <code>Bottom Border</code> ثم موافق.", "options": ["من مجموعة خط اختيار تسطير مزدوج ولون أحمر غامق", "من علامة تبويب حد الصفحة اختيار إحاطة <code>Box</code> ونقش من رسم/صورة", "من علامة تبويب حدود مجموعة الإعداد <code>Setting</code> اختيار مخصص <code>Custom</code>، ومن قائمة النمط <code>Style</code> الخط المزدوج واختيار اللون <code>Color</code> والعرض <code>Width</code>، ومن مجموعة معاينة <code>Preview</code> الضغط على الحدود العليا والسفلى ثم موافق", "من قائمة خاصة اختيار المعلقة وتغيير المقدار"], "q": "في نافذة حدود وتظليل، أردتَ حدًّا علويًا وسفليًا فقط بخط مزدوج ولون وعرض من اختيارك. ما الإعدادات الصحيحة؟", "topic": "الحدود والتظليل"}, {"answer": 0, "explain": "لتطبيق حدود الصفحة: افتح نافذة حدود وتظليل واضغط علامة تبويب حد الصفحة، ومن مجموعة الإعداد اضغط إحاطة، ومن قائمة رسم/صورة حدّد النقش واضغط موافق فتظهر حدود الصفحة بالنقش المحدد.", "options": ["فتح نافذة حدود وتظليل والضغط على علامة تبويب حد الصفحة <code>Page Border</code>، ومن مجموعة الإعداد الضغط على إحاطة <code>Box</code>، ومن قائمة رسم/صورة <code>Art</code> تحديد النقش ثم موافق", "إدراج صورة من الإنترنت حول الصفحة", "تحديد فقرة والضغط على مخصص ثم الخط المزدوج", "تفعيل التحكم بالأسطر الناقصة/الوحيدة"], "q": "كيف تطبّق حدود صفحة بنقش مزخرف على مستندك؟", "topic": "الحدود والتظليل"}, {"answer": 0, "explain": "يؤكد الدرس أنك تستطيع إنشاء حدود وتظليل مخصص وتطبيق أنماط مختلفة وإضافة ألوان وحتى حدود للصفحات، وخطوات إضافة حدود مخصصة إلى فقرة أو صفحة سهلة للغاية.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يمكنك إنشاء حدود وتظليل مخصص وتطبيق أنماط مختلفة من الحدود وإضافة المزيد من الألوان أو حتى إضافة حدود للصفحات.", "topic": "الحدود والتظليل"}, {"answer": 2, "explain": "توجد جميع أدوات تنسيق الخطوط داخل مجموعة خط، وهناك المزيد من الخيارات بالإضافة لهذه المجموعة في نافذة خط، مثل نمط التسطير ولون التسطير ونمط الخط وحجمه ولونه.", "options": ["في مجموعة فقرة فقط", "في علامة تبويب إدراج مجموعة رسومات توضيحية", "في مجموعة خط <code>Font</code> بالشريط الرئيسي، والخيارات الإضافية في نافذة خط <code>Font</code> التي تظهر من زر إعدادات المجموعة", "في ملف ثم حساب"], "q": "أين توجد جميع أدوات تنسيق الخطوط، وأين تجد خيارات إضافية مثل نمط التسطير ولونه؟", "topic": "تنسيق الخط"}, {"answer": 1, "explain": "لإضافة التسطير كما في المثال: حدّد كلمة أو عبارة، ومن مجموعة خط افتح نافذة خط، ومن نمط التسطير اضغط الخط الغامق، ومن لون التسطير اضغط الأحمر الغامق، ثم موافق.", "options": ["تحديد الكلمة ثم إدراج صورة عبر الإنترنت", "تحديد الكلمة، ومن الشريط الرئيسي مجموعة خط فتح نافذة خط، ومن قائمة نمط التسطير <code>Underline Style</code> اختيار الخط الغامق، ومن قائمة لون التسطير <code>Underline Color</code> اختيار الأحمر الغامق، ثم موافق", "تحديد الكلمة ثم حدود وتظليل ثم مخصص", "تحديد الكلمة ثم قائمة خاصة ثم المعلقة"], "q": "أردتَ تسطير كلمة بخط غامق بلون أحمر داكن كما في مثال الدرس. ما الخطوات؟", "topic": "تنسيق الخط"}, {"answer": 3, "explain": "من التأثيرات الإضافية في نافذة خط: يتوسطه خط مزدوج، وأحرف استهلالية صغيرة، وأحرف استهلالية كبيرة <code>All Caps</code>، ومخفي الذي يجعل النص غير مرئي.", "options": ["مرتفع <code>Superscript</code>", "أحرف استهلالية صغيرة <code>Small Caps</code>", "يتوسطه خط مزدوج <code>Double Strikethrough</code>", "مخفي <code>Hidden</code>"], "q": "أي تأثير من تأثيرات الأحرف يجعل النص غير مرئي في المستند؟", "topic": "تنسيق الخط"}, {"answer": 3, "explain": "العناصر الثلاثة الأولى تأثيرات على الأحرف تعلمتها سابقًا في تنسيق الخط، أما المسافة البادئة المعلقة فهي من تنسيق الفقرة المتقدم.", "options": ["يتوسطه خط <code>Strikethrough</code>", "منخفض <code>Subscript</code>", "مرتفع <code>Superscript</code>", "مسافة بادئة معلقة <code>Hanging Indent</code>"], "q": "أي عنصر هو المختلف عن المجموعة؟", "topic": "تنسيق الخط"}, {"answer": 0, "explain": "طلب التدريب إجراء تغييرات على النص بأكمله فيما يتعلق بالخط: تغيير واجهة الخط وحجمه وتطبيق عريض ومائل وتسطير، وتغيير المسافة ومقدار العرض بين أحرف الكلمات التي تريد تمييزها، ثم تنسيق كل فقرة وإنشاء حدود فقرة وحدود صفحة.", "options": ["تغيير واجهة خط الكلمات أو الفقرات وحجم الخط وتطبيق عريض أو مائل أو تسطير وتغيير المسافة ومقدار العرض بين أحرف الكلمات المراد تمييزها", "حذف النص وإعادة كتابته", "حفظ المستند كصفحة ويب فقط", "إضافة حدود صفحة فقط دون تغيير الخط"], "q": "في تدريب 2، بعد لصق النص بخيار الاحتفاظ بالنص فقط <code>Keep Text Only</code>، أي تغييرات على الخط طلبها الدرس؟", "topic": "تنسيق الخط"}, {"answer": 0, "explain": "المقال الذي يقتصر على النصوص قد يصيب القارئ بالملل، ولذلك يُنصح بإضافة بعض الصور من الكاميرا الرقمية أو الهاتف الذكي أو باستيرادها من الإنترنت.", "options": ["لأن المقال الذي يقتصر على النصوص قد يصيب القارئ بالملل", "لتقليل حجم المستند دائمًا", "لإخفاء النص عن القارئ", "لأن وورد لا يحفظ النصوص دون صور"], "q": "لماذا ينصح الدرس بإضافة صور إلى المقال؟", "topic": "إضافة الصور وحفظ المستند"}, {"answer": 2, "explain": "لإضافة صورة من الإنترنت: اضغط نقطة الإدراج، ومن إدراج مجموعة رسومات توضيحية اضغط صور ثم صور عبر الإنترنت، واكتب كلمة البحث واضغط <code>Enter</code>، وحدّد صورة واضغط إدراج فتُدرج تلقائيًا في مستندك.", "options": ["ملف ثم حساب ثم نسق داكن", "الشريط الرئيسي ثم مجموعة فقرة ثم حدود وتظليل", "الضغط على نقطة الإدراج، ثم ضمن إدراج <code>Insert</code> مجموعة رسومات توضيحية <code>Illustrations</code> الضغط على صور <code>Pictures</code> ثم صور عبر الإنترنت <code>Online Pictures</code>، وكتابة كلمة في مربع البحث والضغط على <code>Enter</code>، وتحديد صورة ثم إدراج <code>Insert</code>", "تحديد فقرة ثم إعدادات الفقرة ثم خاصة ثم المعلقة"], "q": "ما تسلسل خطوات إضافة صورة من الإنترنت إلى مستند وورد؟", "topic": "إضافة الصور وحفظ المستند"}, {"answer": 0, "explain": "يوفر مايكروسوفت وورد القدرة على حفظ المستند بتنسيقات أخرى أيضًا كملف <code>PDF</code> أو كصفحة موقع إلكتروني بتنسيق <code>HTML</code> أو نص <code>ASCII</code> عادي.", "options": ["ملف <code>PDF</code> أو صفحة موقع إلكتروني بتنسيق <code>HTML</code> أو نص <code>ASCII</code> عادي", "صورة <code>JPEG</code> فقط", "ملف صوتي فقط", "لا يمكن حفظه إلا بتنسيق وورد"], "q": "بأي تنسيقات أخرى غير تنسيق وورد يمكنك حفظ مستندك كما ذكر الدرس؟", "topic": "إضافة الصور وحفظ المستند"}, {"answer": 0, "explain": "معلومة الدرس: لتقليل الضوء الأزرق اختر نسقًا داكنًا من ملف ثم حساب ثم رمادي داكن من قائمة نسق أوفيس، حيث سيكون أكثر راحة لعينيك.", "options": ["اختيار نسق داكن: ملف <code>File</code> ثم حساب <code>Account</code> ثم اختيار رمادي داكن <code>Dark Gray</code> من قائمة نسق <code>Office Theme</code>", "تفعيل خيار مخفي للنص", "إضافة حدود صفحة بنقش داكن", "تقليل تباعد الأسطر"], "q": "أردتَ تقليل مقدار الضوء الأزرق المنبعث من شاشة حاسبك ليكون أكثر راحة لعينيك. ماذا تفعل؟", "topic": "إضافة الصور وحفظ المستند"}, {"answer": 1, "explain": "في تدريب 2 نُسخ النص بأكمله ولُصق في المستند الجديد مع تحديد خيار الاحتفاظ بالنص فقط، ولذلك احتاج الطالب بعدها إلى إعادة تنسيق الخط والفقرات بنفسه ليبدو النص بشكل أفضل.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عند نسخ نص منسق ولصقه بخيار الاحتفاظ بالنص فقط <code>Keep Text Only</code> يبقى تنسيق الفقرات والخط كما كان في الملف الأصلي.", "topic": "إضافة الصور وحفظ المستند"}, {"answer": 1, "explain": "طلب التدريب إكمال جدول وفقًا لتنسيق كل فقرة: تباعد الأسطر، والمسافة البادئة إلى اليمين واليسار، والخاصة، والمسافة قبل وبعد، وهل استُخدم حد فقرة مخصص، ونمط الحدود المستخدمة على حدود الصفحة.", "options": ["حجم الصور المدرجة فقط", "مقدار تباعد الأسطر والمسافة البادئة يمينًا ويسارًا والمسافة البادئة الخاصة والمسافة قبل الفقرة وبعدها وهل استُخدم حد فقرة مخصص ونمط حدود الصفحة", "تنسيق حفظ الملف فقط", "لون التسطير فقط"], "q": "في تدريب 1، أي عناصر تنسيق الفقرة طُلب استكشافها في فقرات نص الذكاء الاصطناعي؟", "topic": "تنسيق الفقرة المتقدم"}, {"answer": 1, "explain": "حدود الفقرة المخصصة تُضبط من علامة تبويب حدود باختيار الجهات من المعاينة كالحد السفلي، أما حدود الصفحة فمن علامة تبويب حد الصفحة مع إحاطة ونقش من رسم/صورة يظهر حول الصفحة.", "options": ["لا فرق، فالنقش يُطبق على الفقرة فقط", "الأول حدود فقرة مخصصة من علامة تبويب حدود، والثاني حدود صفحة من علامة تبويب حد الصفحة وقائمة رسم/صورة", "الأول تنسيق خط والثاني تنسيق فقرة", "كلاهما حدود صفحة"], "q": "طالب طبّق حدًّا سفليًا فقط على فقرة، وآخر طبّق نقشًا مزخرفًا حول الصفحة كلها. ما الفرق بين عملهما؟", "topic": "الحدود والتظليل"}, {"answer": 3, "explain": "باستخدام نمط التسطير يمكنك اختيار نوع السطر الذي ستُسطَّر به الكلمة، وباستخدام لون التسطير يمكنك اختيار لون التسطير الذي تريده، بينما لون الخط <code>Font color</code> لاختيار لون الخط نفسه.", "options": ["كلتاهما لتغيير تباعد الأسطر", "الأولى لاختيار لون الخط، والثانية لحجمه", "الأولى لحدود الفقرة، والثانية لحدود الصفحة", "الأولى لاختيار نوع السطر الذي ستُسطَّر به الكلمة، والثانية لاختيار لون التسطير الذي تريده"], "q": "ما وظيفة قائمة نمط التسطير <code>Underline Style</code> وقائمة لون التسطير <code>Underline Color</code>؟", "topic": "تنسيق الخط"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

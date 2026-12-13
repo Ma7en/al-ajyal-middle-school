@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الدوال المتقدمة</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الدوال المتقدمة</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 1, "explain": "تُستخدم دالة COUNT لحساب عدد الخلايا التي تحتوي على أرقام، كما في مثال حساب عدد أعضاء المجموعة.", "options": ["جمع الأرقام الموجودة في الخلايا", "حساب عدد الخلايا التي تحتوي على أرقام", "حساب متوسط الأرقام", "دمج الخلايا النصية في خلية واحدة"], "q": "ما وظيفة دالة COUNT في برنامج إكسل كما وردت في الدرس؟", "topic": "دالة COUNT"}, {"answer": 2, "explain": "النطاق من A4 إلى A9 يضم 6 خلايا رقمية، فأعادت الدالة العدد 6.", "options": ["5 أعضاء", "9 أعضاء", "6 أعضاء", "15 عضوًا"], "q": "في مثال الكتاب حُدّدت الخلايا من A4 إلى A9 وكلها تحتوي على أرقام، ثم ضُغط Enter. ما النتيجة التي ظهرت لعدد أعضاء المجموعة؟", "topic": "دالة COUNT"}, {"answer": 0, "explain": "يصل الكتاب إلى COUNT من علامة تبويب الصيغ ومجموعة مكتبة الدالات، عبر السهم الصغير بجوار جمع تلقائي ثم اختيار عدد الأرقام.", "options": ["علامة تبويب الصيغ، مجموعة مكتبة الدالات، السهم بجوار جمع تلقائي، ثم عدد الأرقام", "علامة تبويب الشريط الرئيسي، مجموعة رقم، ثم تنسيق الأرقام", "علامة تبويب الصيغ، التاريخ والوقت، ثم TODAY", "علامة تبويب الصيغ، نص، ثم CONCAT"], "q": "أي مسار صحيح لاستخدام دالة COUNT من شريط إكسل؟", "topic": "دالة COUNT"}, {"answer": 3, "explain": "دالة COUNT تحسب الخلايا التي تحتوي على أرقام فقط، فلا تحسب الخلية النصية التي فيها اسم طالب.", "options": ["خلية تحتوي على الرقم 12", "خلية تحتوي على الرقم 7", "خلية تحتوي على الرقم 20", "خلية تحتوي على اسم طالب نصي"], "q": "أي خلية مما يلي مختلفة عن المجموعة؛ أي لا تحسبها دالة COUNT ضمن نتيجتها؟", "topic": "دالة COUNT"}, {"answer": 1, "explain": "في جدول تدريب 1 صُنّفت COUNT دالة عددية تأخذ وسيطات، إذ نحدد لها الخلايا المراد عدّها.", "options": ["صحيحة، لأنها تعرض التاريخ الحالي", "خاطئة، لأنها تأخذ وسيطات مثل نطاق الخلايا المراد عدّها", "صحيحة، لأنها دالة نصية", "خاطئة، لأنها تدمج النصوص"], "q": "صح أم خطأ؟ «دالة COUNT لا تأخذ أي وسيطات». ما الحكم الصحيح؟", "topic": "دالة COUNT"}, {"answer": 0, "explain": "الخلايا الرقمية ثلاث فقط هي 10 و20 و30، فلا تُحسب الخلية النصية ولا الفارغة، والنتيجة 3 وليست مجموع الأرقام.", "options": ["3", "4", "5", "60"], "q": "إذا احتوى نطاق على القيم: 10، و«أحمد»، و20، وخلية فارغة، و30، فما نتيجة الصيغة <code>=COUNT(A1:A5)</code>؟", "topic": "دالة COUNT"}, {"answer": 2, "explain": "تعرض دالة TODAY التاريخ الحالي في ورقة العمل، وهو تاريخ جهاز الحاسب.", "options": ["الوقت الحالي فقط", "عدد الخلايا الرقمية", "التاريخ الحالي", "عدد أحرف النص"], "q": "ماذا تعرض دالة TODAY في ورقة العمل؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 3, "explain": "دالة TODAY لا تأخذ أي وسيطات، فلا يمكن إضافة أو تغيير أي معلومات فيها، وتُكتب بقوسين فارغين.", "options": ["<code>=TODAY(A1)</code>", "<code>=TODAY(\"التاريخ\")</code>", "<code>=TODAY(2026)</code>", "<code>=TODAY()</code>"], "q": "أي صيغة صحيحة لاستخدام دالة TODAY؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 0, "explain": "تتطابق NOW تقريبًا مع TODAY، إلا أنها تُرجع الوقت بالإضافة إلى تاريخ النظام.", "options": ["الوقت إلى جانب التاريخ", "عدد أعضاء المجموعة", "الاسم الكامل للطالب", "عدد أحرف التاريخ"], "q": "ما المعلومات الإضافية التي توفرها دالة NOW مقارنة بدالة TODAY؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 1, "explain": "نبّه الكتاب إلى أن دالة NOW أيضًا لا تأخذ أي وسيطات، وتُكتب <code>=NOW()</code> لعرض تاريخ النظام مع الوقت.", "options": ["صحيحة، ويُكتب الوقت بين القوسين", "خاطئة، فدالة NOW أيضًا لا تأخذ أي وسيطات", "صحيحة، لأنها دالة نصية", "خاطئة، لأنها تحسب عدد الخلايا الرقمية"], "q": "صح أم خطأ؟ «دالة NOW تأخذ وسيطًا يحدد الوقت المطلوب». ما الحكم الصحيح؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 2, "explain": "يُغيَّر تنسيق التاريخ بالضغط على زر تنسيق الأرقام في مجموعة رقم ضمن علامة تبويب الشريط الرئيسي.", "options": ["من مجموعة مكتبة الدالات في علامة تبويب الصيغ", "من أداة الملء التلقائي", "من زر تنسيق الأرقام في مجموعة رقم بعلامة تبويب الشريط الرئيسي", "من نافذة وسيطات الدالة CONCAT"], "q": "من أين يمكنك تغيير تنسيق التاريخ الذي تعرضه دالة TODAY؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 0, "explain": "ذكر الكتاب إضافة البادئة <code>[$-ar-SA]</code> إلى نوع التنسيق مثل <code>dd/mmmm/yyyy h:mm</code> في نافذة تنسيق الخلايا.", "options": ["البادئة <code>[$-ar-SA]</code> إلى نوع التنسيق", "الوسيط <code>\" \"</code> بين القوسين", "دالة LEN قبل دالة NOW", "السهم بجوار جمع تلقائي"], "q": "لتطبيق تنسيق التقويم الهجري على دالة NOW، ماذا تضيف في نافذة تنسيق الخلايا؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 2, "explain": "دالتا TODAY وNOW لا تأخذان وسيطات، بينما تأخذ COUNT وسيطات هي نطاق الخلايا المراد عدّها.", "options": ["TODAY", "NOW", "COUNT", "لا واحدة منها، فكلها بلا وسيطات"], "q": "أي دالة مختلفة عن المجموعة من حيث الوسيطات؛ أي تأخذ وسيطات بخلاف TODAY وNOW؟", "topic": "دالتا التاريخ والوقت"}, {"answer": 1, "explain": "تُستخدم CONCAT لدمج خليتين نصيتين أو أكثر، مثل دمج عمود الأسماء مع اسم الأب لتكوين الاسم الكامل.", "options": ["حساب عدد أحرف الخلية النصية", "دمج خليتين نصيتين أو أكثر", "عرض التاريخ والوقت الحاليين", "عدّ الخلايا التي تحتوي على أرقام"], "q": "ما وظيفة دالة CONCAT في الدرس؟", "topic": "دوال النص"}, {"answer": 2, "explain": "تدمج الدالة الاسم في B4 ثم مسافة ثم اسم الأب في C4، فتكون النتيجة «سارة محمد».", "options": ["سارةمحمد", "محمد سارة", "سارة محمد", "9"], "q": "إذا كانت الخلية B4 تحتوي على «سارة» والخلية C4 تحتوي على «محمد»، فما نتيجة الصيغة <code>=CONCAT(B4,\" \",C4)</code>؟", "topic": "دوال النص"}, {"answer": 0, "explain": "الوسيط <code>\" \"</code> يضيف مسافة فاصلة بين الاسم المأخوذ من B4 واسم الأب المأخوذ من C4.", "options": ["لإضافة مسافة بين الاسم واسم الأب", "لعدّ أحرف الاسم", "لتحويل الاسم إلى رقم", "لعرض التاريخ الحالي"], "q": "في مثال الكتاب لدمج الاسم الكامل، لماذا كُتبت <code>\" \"</code> في مربع النص2؟", "topic": "دوال النص"}, {"answer": 3, "explain": "ترجع دالة LEN عدد الأحرف في خلية نصية، واستخدمها الكتاب لحساب عدد أحرف الاسم الكامل.", "options": ["التاريخ الحالي", "دمج خليتين نصيتين", "عدد الخلايا الرقمية", "عدد الأحرف في خلية نصية"], "q": "ماذا تُرجع دالة LEN؟", "topic": "دوال النص"}, {"answer": 1, "explain": "«ليان» 4 أحرف، ثم مسافة واحدة، ثم «خالد» 4 أحرف، فيكون المجموع 9 لأن المسافة تُحسب ضمن الأحرف.", "options": ["8", "9", "10", "2"], "q": "إذا احتوت الخلية D4 على الاسم الكامل «ليان خالد»، فما نتيجة الصيغة <code>=LEN(D4)</code>؟", "topic": "دوال النص"}, {"answer": 2, "explain": "نبّه الكتاب في معلومة خاصة إلى أن المساحات الفارغة يتم حسابها ضمن عدد الأحرف التي تحسبها دالة LEN.", "options": ["صحيحة، فالمسافات تُهمل دائمًا", "صحيحة، لأن LEN دالة عددية", "خاطئة، فالمساحات الفارغة تُحسب ضمن عدد الأحرف", "خاطئة، لأن LEN تدمج النصوص"], "q": "صح أم خطأ؟ «المساحات الفارغة لا تُحسب ضمن عدد الأحرف الذي تحسبه دالة LEN». ما الحكم الصحيح؟", "topic": "دوال النص"}, {"answer": 0, "explain": "بعد دمج أول اسم في D4 استُخدمت أداة الملء التلقائي لإكمال الباقي، وكذلك بعد تطبيق LEN في E4.", "options": ["أداة الملء التلقائي Autofill", "زر تنسيق الأرقام", "جمع تلقائي AutoSum", "التاريخ والوقت Date &amp; Time"], "q": "بعد تطبيق CONCAT على أول طالب في الخلية D4، ما الأداة التي استخدمها الكتاب لإكمال بقية الطلبة؟", "topic": "دوال النص"}, {"answer": 1, "explain": "دالة LEN من دوال النص وتأخذ وسيطًا هو الخلية النصية المراد حساب عدد أحرفها، مثل D4 في مثال الكتاب.", "options": ["عددية ولا تأخذ وسيطات", "نصية وتأخذ وسيطات", "نصية ولا تأخذ وسيطات", "عددية وتأخذ وسيطات"], "q": "في جدول تدريب 1 لتصنيف الدوال، أي وصف صحيح لدالة LEN؟", "topic": "تطبيقات وتدريبات الكتاب"}, {"answer": 2, "explain": "طلب التدريب دمج مترادفات المجموعة الأولى في سطر واحد في E4 مع فصل كل مترادف عن الآخر بالفواصل، والأمر نفسه في E7 وE11 للمجموعتين الأخريين.", "options": ["عدّ المترادفات رقميًا", "عرض تاريخ الاختبار", "دمج كل المترادفات في سطر واحد يفصل بينها بفواصل", "حساب طول السلسلة النصية"], "q": "في تدريب 3 طُبّقت دالة CONCAT في الخلية E4 لمجموعة المترادفات الأولى. ما الهدف من ذلك؟", "topic": "تطبيقات وتدريبات الكتاب"}, {"answer": 0, "explain": "تُطبق LEN لتعرض F4 وF7 وF11 العدد الإجمالي لطول السلسلة النصية لحقل «المترادفات» التي وجدتها كل مجموعة.", "options": ["العدد الإجمالي لطول السلسلة النصية لحقل المترادفات لكل مجموعة", "عدد المترادفات في كل المجموعات", "التاريخ والوقت الحاليين", "أسماء أعضاء كل مجموعة مدمجة"], "q": "في تدريب 3، ماذا تعرض الخلايا F4 وF7 وF11 بعد تطبيق دالة LEN عليها؟", "topic": "تطبيقات وتدريبات الكتاب"}, {"answer": 1, "explain": "طلب التدريب تطبيق COUNT بحيث تعرض الخلية C13 العدد الإجمالي للمترادفات التي عثرت عليها كل المجموعات.", "options": ["طول مترادفات المجموعة الأولى", "العدد الإجمالي للمترادفات التي وجدتها كل المجموعات", "مترادفات المجموعات مدمجة في سطر واحد", "تاريخ يوم اختبار اللغة"], "q": "في تدريب 3 طُبّقت دالة COUNT في الخلية C13. ماذا تعرض هذه الخلية؟", "topic": "تطبيقات وتدريبات الكتاب"}, {"answer": 2, "explain": "تدمج CONCAT الاسم ومسافة واسم الأب في D4، ثم تحسب LEN عدد أحرف الاسم الكامل في D4 وتظهر النتيجة في E4 كما في مثال الكتاب.", "options": ["<code>=LEN(B4,C4)</code> ثم <code>=CONCAT(D4)</code>", "<code>=COUNT(B4:C4)</code> ثم <code>=TODAY()</code>", "<code>=CONCAT(B4,\" \",C4)</code> ثم <code>=LEN(D4)</code>", "<code>=NOW()</code> ثم <code>=LEN(E4)</code>"], "q": "يريد معلم إنشاء عمود للاسم الكامل في D4 ثم عمود لعدد أحرفه في E4، والاسم في B4 واسم الأب في C4. أي زوج من الصيغ صحيح؟", "topic": "تطبيقات وتدريبات الكتاب"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

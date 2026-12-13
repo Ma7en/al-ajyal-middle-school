@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | المتغيرات والثوابت</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: المتغيرات والثوابت</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "ستستخدم بيئة التطوير المتكاملة للغة بايثون Python IDLE لكتابة المقاطع البرمجية وتشغيلها.", "options": ["Scratch", "Visual Basic", "Python IDLE", "JavaScript"], "q": "ما بيئة التطوير المتكاملة للغة بايثون التي ستستخدمها في الدرس؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 0, "explain": "هذه هي خطوات فتح بيئة التطوير الثلاث المذكورة في الدرس.", "options": ["اضغط Start، ثم مرر للأسفل واضغط مجلد Python 3.9، ثم اضغط IDLE (Python 3.9 64-bit)", "افتح المتصفح واكتب Python", "اضغط Run ثم File ثم Start", "افتح سكراتش ثم اختر بايثون"], "q": "ما الخطوات الصحيحة لفتح IDLE كما في الدرس؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 3, "explain": "قائمة Debug لتصحيح الأخطاء وتتبعها وتشخيصها، بينما File للفتح والحفظ والطباعة.", "options": ["File (ملف)", "Shell (شيل)", "Run (تشغيل)", "Debug (تصحيح)"], "q": "أي قائمة في IDLE تُستخدم لتتبع وتشخيص الأخطاء داخل مقطعك البرمجي؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 1, "explain": "قائمة Shell تُستخدم لإعادة تعيين بيئة التعليمات البرمجية.", "options": ["حفظ الملف وطباعته", "إعادة تعيين بيئة التعليمات البرمجية", "تشخيص الأخطاء", "إنشاء ملف جديد"], "q": "ما وظيفة قائمة Shell في IDLE؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 2, "explain": "في الملف يمكنك التعديل والحفظ ثم التشغيل، وتبقى Shell للتشغيل فقط.", "options": ["لأن الملف يلون الشاشة", "لأن الكتابة المباشرة ممنوعة", "لأنك تستطيع إجراء تغييرات كثيرة في الملف وحفظه وتشغيله، بينما لا يمكنك تغيير الأوامر المنفذة بالفعل مباشرة", "لأن الملف لا يحتاج إلى تشغيل"], "q": "لماذا يُفضَّل إنشاء المقطع البرمجي في ملف بمحرر النصوص بدل كتابته مباشرة في IDLE فقط؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 3, "explain": "من قائمة File اختر New File، فيفتح محرر النصوص وتكتب مقطعك البرمجي.", "options": ["Run ثم New File ثم اكتب", "Debug ثم File ثم احفظ", "Shell ثم New File ثم شغّل", "File ثم New File فيفتح محرر النصوص ثم اكتب مقطعك البرمجي"], "q": "ما ترتيب خطوات إنشاء ملف برمجة جديد؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 0, "explain": "الحفظ من File > Save مع كتابة الاسم، والتشغيل من Run > Run Module.", "options": ["File ثم Save واكتب اسم الملف ثم Save، ثم Run ثم Run Module", "Debug ثم Save ثم Shell", "Run ثم Save دون اسم", "File ثم Print ثم Run"], "q": "بعد كتابة مقطعك، كيف تحفظه وتشغّله؟", "topic": "بيئة IDLE وإنشاء الملفات"}, {"answer": 1, "explain": "أبسط أمر هو طباعة نص على الشاشة باستخدام دالة الطباعة print.", "options": ["حساب مساحة دائرة", "أمر طباعة نص على الشاشة", "استيراد ثابت", "إنشاء مخطط انسيابي"], "q": "ما أبسط أمر يمكن كتابته في بايثون كما ذكر الدرس؟", "topic": "دالة الطباعة والدوال المدمجة"}, {"answer": 3, "explain": "دالة print تعرض النص الموضوع داخل علامتي التنصيص على الشاشة.", "options": ["يظهر: print", "لا يظهر شيء", "يطلب إدخال اسمك", "يظهر في بيئة التشغيل: مرحبًا بك في بايثون"], "q": "ما ناتج تنفيذ <code>print(\"مرحبًا بك في بايثون\")</code> ؟", "topic": "دالة الطباعة والدوال المدمجة"}, {"answer": 0, "explain": "النص المراد عرضه يوضع داخل علامتي تنصيص داخل print.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: إذا أردت طباعة نص معين في بايثون فيجب وضعه داخل علامتي تنصيص.", "topic": "دالة الطباعة والدوال المدمجة"}, {"answer": 1, "explain": "الدوال المدمجة محددة مسبقًا وتُستخدم مباشرة، مثل print وinput في هذا الدرس.", "options": ["دالة يخترعها الطالب كل مرة", "دالة محددة مسبقًا في المقطع البرمجي ويمكن للمستخدمين استخدامها مباشرة في برامجهم", "دالة للرسم فقط", "اسم متغير نصي"], "q": "ما الدالة المدمجة في بايثون؟", "topic": "دالة الطباعة والدوال المدمجة"}, {"answer": 0, "explain": "لعرض رسالة على الشاشة تُستخدم print، أما print(Num1, Num2) فتعرض قيم المتغيرين.", "options": ["<code>print(\"اكتب رقمين\")</code>", "<code>input(\"اكتب رقمين\")</code> بوصفه أمر عرض فقط", "<code>print(Num1, Num2)</code>", "اكتب رقمين دون أي أمر"], "q": "أي أمر يعرض رسالة على الشاشة تطلب من المستخدم كتابة رقمين (تدريب 1)؟", "topic": "دالة الطباعة والدوال المدمجة"}, {"answer": 2, "explain": "المتغير مكان محجوز في الذاكرة لتخزين قيمة قد تتغير أثناء التنفيذ.", "options": ["قيمة ثابتة لا تتغير أبدًا", "أداة لتحويل لغة الآلة", "مكان محجوز في ذاكرة الحاسب يُستخدم لتخزين قيمة يمكن أن تتغير أثناء تنفيذ المقطع البرمجي", "تعليق لا ينفذه الحاسب"], "q": "ما تعريف المتغير في الدرس؟", "topic": "المتغيرات وأسماؤها"}, {"answer": 1, "explain": "تنقسم المتغيرات إلى الأرقام والنصوص، والأرقام صحيحة أو بفاصلة عشرية.", "options": ["صور وأصوات", "الأرقام والنصوص", "ثوابت وتعليقات", "مدخلات ومخرجات"], "q": "إلى أي فئتين رئيستين تنقسم المتغيرات؟", "topic": "المتغيرات وأسماؤها"}, {"answer": 0, "explain": "120.50 عدد بفاصلة عشرية، بينما 3 و1200 عددان صحيحان، و«محمد» نص.", "options": ["<code>TotalAmount=120.50</code>", "<code>level=3</code>", "<code>score=1200</code>", "<code>MyName=\"محمد\"</code>"], "q": "أي مثال يمثل متغيرًا عدديًا عشريًا من أمثلة الدرس؟", "topic": "المتغيرات وأسماؤها"}, {"answer": 3, "explain": "لا يبدأ اسم المتغير برقم؛ يجب أن يبدأ بحرف أو شرطة سفلية.", "options": ["<code>CourseName</code>", "<code>total_volume</code>", "<code>GrAdE</code>", "<code>2AB</code>"], "q": "أي اسم متغير غير صحيح وفق شروط الدرس؟", "topic": "المتغيرات وأسماؤها"}, {"answer": 1, "explain": "حالة الحروف الإنجليزية مهمة في بايثون، فهذه ثلاثة متغيرات مختلفة.", "options": ["خطأ", "صح"], "q": "صح أم خطأ: الأسماء <code>age</code> و<code>Age</code> و<code>AGE</code> تعتبر ثلاثة متغيرات مختلفة لأن حالة الحروف مهمة.", "topic": "المتغيرات وأسماؤها"}, {"answer": 2, "explain": "True من الكلمات المحجوزة مثل print وelse وwhile، فلا تُستخدم اسمًا لمتغير.", "options": ["<code>carname</code>", "<code>age</code>", "<code>True</code>", "<code>total_volume</code>"], "q": "أي مما يلي كلمة محجوزة لا يمكن استخدامها اسمًا لمتغير؟", "topic": "المتغيرات وأسماؤها"}, {"answer": 0, "explain": "علامة = في البرمجة للإسناد: تخصيص القيمة 15 للمتغير x.", "options": ["أنك تأخذ القيمة 15 وتخصصها للمتغير المسمى x", "أن x يساوي 15 رياضيًا فقط ولا يمكن تغييره", "أنك تطبع 15", "أنك تقارن x بـ15"], "q": "ماذا تعني <code>x=15</code> في البرمجة؟", "topic": "المتغيرات وأسماؤها"}, {"answer": 3, "explain": "يُحسب ما على يمين = أولًا: 15+20=35، ثم تُسند النتيجة إلى Total وتُطبع.", "options": ["15", "20", "1520", "35"], "q": "ما ناتج المقطع التالي من الدرس؟ <code>x=15</code> ثم <code>y=20</code> ثم <code>Total=x+y</code> ثم <code>print(Total)</code>", "topic": "المتغيرات وأسماؤها"}, {"answer": 2, "explain": "المتغيرات النصية من نوع String ويوضع النص داخل علامتي تنصيص.", "options": ["بكتابة النص دون أي علامات دائمًا", "باستخدام علامة # قبل النص", "بوضع النص داخل علامتي تنصيص، مثل <code>name=\"محمد\"</code>", "باستخدام علامة + فقط"], "q": "كيف تخزن نصًا في متغير؟", "topic": "المتغيرات النصية والتعليقات"}, {"answer": 0, "explain": "تُستخدم الفاصلة لإضافة عبارات، فيظهر النص ثم قيمة المتغير: اسمي: محمد.", "options": ["اسمي: محمد", "name", "محمد: اسمي", "اسمي: name"], "q": "إذا كان <code>name=\"محمد\"</code> فما ناتج <code>print(\"اسمي: \", name)</code> ؟", "topic": "المتغيرات النصية والتعليقات"}, {"answer": 1, "explain": "التعليقات تلميحات للمبرمج لا تُعد من خطوات المقطع ويتجاهلها الحاسب، وتبدأ بـ#.", "options": ["تنفيذ أوامر أسرع، وتُكتب بعلامة =", "إضافة تلميحات حول التعليمات لا ينفذها الحاسب، وتُكتب بعلامة # في بداية العبارة", "طباعة النصوص، وتُكتب بعلامتي تنصيص", "حفظ الملف، وتُكتب من قائمة File"], "q": "ما فائدة التعليقات وكيف تُكتب؟", "topic": "المتغيرات النصية والتعليقات"}, {"answer": 3, "explain": "مجموع النقاط 70+40+60=170، وهو مجموع نقاط لعبة السباق الثلاثي في الدرس.", "options": ["160", "180", "70", "170"], "q": "في مثال لعبة السباق الثلاثي، إذا كانت <code>SwimmingScore=70</code> و<code>CyclingScore=40</code> و<code>RunningScore=60</code> فما قيمة <code>TriathlonScore</code> ؟", "topic": "الثوابت والتطبيق"}, {"answer": 0, "explain": "قد تحتاج متغيرًا ذا قيمة ثابتة؛ وباي لا تتغير، فتُخزن بصورة ثابتة باسم pi.", "options": ["لأن قيمتها 3.14 تقريبًا ولا تتغير أبدًا أثناء البرمجة", "لأنها تتغير كل مرة", "لأنها نص", "لأنها اسم متغير غير صحيح"], "q": "لماذا تُخزن قيمة باي (pi) بوصفها ثابتًا عند حساب مساحة الدائرة؟", "topic": "الثوابت والتطبيق"}, {"answer": 2, "explain": "الثوابت تُخزن غالبًا في ملف مختلف ويجب استيرادها؛ <code>from math import pi</code> للوصول إلى الدوال الرياضية.", "options": ["<code>print(pi)</code> دون استيراد، والقيمة 3", "<code>pi=\"3.14\"</code> فتظهر نصًا", "<code>from math import pi</code> ثم طباعتها فتظهر 3.141592653589793", "من قائمة Debug فتظهر 3.14 فقط"], "q": "كيف تصل إلى قيمة pi في بايثون كما في الدرس، وما قيمتها المعروضة؟", "topic": "الثوابت والتطبيق"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

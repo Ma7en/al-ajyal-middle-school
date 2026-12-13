@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | نظام التشغيل</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: نظام التشغيل</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "نظام التشغيل يتحكم بجهاز الحاسب ويدير موارده، فيدير الذاكرة ويعمل مع وحدة المعالجة المركزية ويدير الأجهزة الملحقة وأجهزة التخزين والطباعة.", "options": ["تصفح الشبكة العنكبوتية فقط", "رسم الصور وتحريرها", "كتابة المستندات وتنسيقها", "التحكم بجهاز الحاسب وإدارة موارده بشكل صحيح"], "q": "ما المهمة الأساسية لنظام التشغيل كما وردت في الدرس؟", "topic": "مفهوم نظام التشغيل والتطبيقات"}, {"answer": 0, "explain": "وورد وإكسل والرسام ونوتباد أمثلة على التطبيقات التي تؤدي مهام محددة، أما ويندوز وماك أو إس وإم إس-دوس فهي أنظمة تشغيل.", "options": ["مايكروسوفت وورد <code>Microsoft Word</code>", "إم إس-دوس <code>MS-DOS</code>", "مايكروسوفت ويندوز <code>Microsoft Windows</code>", "ماك أو إس <code>macOS</code>"], "q": "أي مما يأتي يُعد مثالًا على التطبيقات لا على أنظمة التشغيل؟", "topic": "مفهوم نظام التشغيل والتطبيقات"}, {"answer": 0, "explain": "التطبيقات نوع من البرامج التي يديرها المستخدم وتؤدي مهام محددة، ويجب تثبيتها في نظام تشغيل للوصول إليها.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يجب تثبيت التطبيقات في نظام تشغيل ليتمكن المستخدم من الوصول إليها.", "topic": "مفهوم نظام التشغيل والتطبيقات"}, {"answer": 3, "explain": "واجهة سطر الأوامر كانت مجرد شاشة يكتب المستخدم فيها الأوامر الصحيحة للحصول على النتائج.", "options": ["بالضغط على الأيقونات بالفأرة", "بالأوامر الصوتية فقط", "باللمس على الشاشة", "بكتابة الأوامر الصحيحة في شاشة للحصول على النتائج"], "q": "كيف كان المستخدم يتعامل مع نظام التشغيل بواجهة سطر الأوامر <code>CLI</code> في الماضي؟", "topic": "مفهوم نظام التشغيل والتطبيقات"}, {"answer": 2, "explain": "ظهرت واجهة المستخدم الرسومية لاحقًا فسمحت برؤية الملفات والمجلدات والتحكم بها بالفأرة من خلال الإشارة إليها بأيقونات ورموز.", "options": ["إيقاف تشغيل الجهاز تلقائيًا", "إلغاء الحاجة إلى نظام التشغيل", "رؤية جميع الملفات والمجلدات والتحكم بها بالفأرة عبر أيقونات ورموز", "كتابة الأوامر فقط دون رؤية الملفات"], "q": "ما الذي أتاحته واجهة المستخدم الرسومية <code>GUI</code> للمستخدم؟", "topic": "مفهوم نظام التشغيل والتطبيقات"}, {"answer": 3, "explain": "العناصر الثلاثة الأولى من مهام نظام التشغيل، أما كتابة مقال فهي مهمة تطبيق مثل وورد.", "options": ["العمل مع وحدة المعالجة المركزية", "إدارة ذاكرة الحاسب", "إدارة الأجهزة الملحقة وأجهزة التخزين", "كتابة مقال في مايكروسوفت وورد"], "q": "أي عنصر هو المختلف عن المجموعة؟", "topic": "مفهوم نظام التشغيل والتطبيقات"}, {"answer": 1, "explain": "عند الضغط على زر الطاقة يحدد نظام الإدخال والإخراج الأساسي مكونات الحاسب، ثم يبدأ نظام التشغيل بالعمل وتظهر عادة واجهة تسجيل الدخول.", "options": ["تظهر سلة المحذوفات أولًا", "يقوم نظام الإدخال والإخراج الأساسي بتحديد مكونات الحاسب ثم يبدأ نظام التشغيل بالعمل", "يبدأ نظام التشغيل مباشرة دون فحص أي مكوّن", "يُغلق الجهاز بعد ثوانٍ"], "q": "ماذا يحدث عند الضغط على زر الطاقة أو التشغيل لبدء تشغيل الحاسب؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 2, "explain": "عندما يعمل أكثر من شخص على حاسب واحد قد يرغبون بتخصيص بيئتهم وبرامجهم وملفاتهم، لذا تُنشأ حسابات باسم مستخدم وكلمة مرور.", "options": ["لزيادة سرعة المعالج", "لمنع تسجيل الدخول برقم تعريف شخصي", "ليخصّص كل شخص بيئة التشغيل والبرامج والملفات والمجلدات الخاصة به", "لحذف ملفات الآخرين"], "q": "لماذا تسمح معظم أنظمة التشغيل بإنشاء عدة حسابات لعدة مستخدمين؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 2, "explain": "لتسجيل الدخول في ويندوز: اكتب رقم التعريف الشخصي <code>PIN</code>، ثم اضغط على زر <code>Enter</code>.", "options": ["الضغط بزر الفأرة الأيمن ثم خصائص", "فتح مستكشف الملفات ثم المستندات", "كتابة رقم التعريف الشخصي <code>PIN</code> ثم الضغط على زر <code>Enter</code>", "الضغط على زر الطاقة ثم زر الإخراج"], "q": "ما خطوتا تسجيل الدخول في ويندوز كما في الدرس؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 0, "explain": "سطح المكتب هو الشاشة الرئيسة بعد تسجيل الدخول، ويتألف من مساحة العمل وشريط المهام وبعض الأيقونات وزر البدء.", "options": ["وحدة المعالجة المركزية", "مساحة العمل", "شريط المهام", "زر البدء <code>Start</code>"], "q": "يتألف سطح المكتب <code>Desktop</code> من جميع ما يأتي عدا:", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 3, "explain": "عند تثبيت ويندوز لأول مرة تظهر أيقونة سلة المحذوفات فقط على سطح المكتب.", "options": ["أيقونة مايكروسوفت وورد", "أيقونة الرسام", "أيقونة هذا الكمبيوتر الشخصي", "أيقونة سلة المحذوفات"], "q": "ما الأيقونة الوحيدة التي تظهر على سطح المكتب عند تثبيت ويندوز لأول مرة؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 1, "explain": "يجب أن يكون نظام التشغيل سهلًا قدر الإمكان ليتمكن الجميع من استخدامه حتى عند معرفتهم بأساسيات الحاسب فقط، وهذا هو مفهوم سهولة الاستخدام.", "options": ["أن يعمل النظام دون فأرة", "أن يكون نظام التشغيل سهلًا ليتمكن الجميع من استخدامه حتى بمعرفة أساسيات الحاسب فقط", "أن تُحذف الأيقونات من سطح المكتب", "أن يكون النظام معقدًا للمحترفين فقط"], "q": "ماذا يعني مفهوم سهولة الاستخدام <code>User friendly</code>؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 0, "explain": "يمكن الوصول من خلال زر البدء إلى جميع البرامج والمجلدات والملفات وجميع أدوات نظام التشغيل، وبالضغط عليه تُفتح النافذة الرئيسة.", "options": ["زر البدء <code>Start</code>", "زر الإغلاق <code>Close</code>", "زر التصغير", "زر الرجوع <code>Back</code>"], "q": "طالب يريد الوصول إلى جميع البرامج والمجلدات والملفات وأدوات نظام التشغيل. أي زر يستخدم؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 2, "explain": "أيقونات بدء التشغيل تمثل البرامج التي تبدأ عند تشغيل الحاسب ودخول نظام التشغيل، مثل برامج مكافحة الفيروسات والتاريخ والوقت وإعدادات الصوت.", "options": ["تحذف الملفات نهائيًا", "تغيّر حجم النافذة إلى كامل الشاشة", "تمثل برامج تبدأ عند تشغيل الحاسب ودخول نظام التشغيل وتساعد على العمل مثل مكافحة الفيروسات والتاريخ والوقت وإعدادات الصوت", "تغلق جميع النوافذ المفتوحة"], "q": "ما فائدة أيقونات بدء التشغيل على شريط المهام؟", "topic": "بدء التشغيل وسطح المكتب"}, {"answer": 1, "explain": "إدارة الملفات من المزايا الأساسية لنظام التشغيل، وعند وجود الكثير من الملفات على سطح المكتب يُفضّل تنظيمها في مجلدات رئيسة وفرعية تشبه هيكلتها الشجرة ذات الفروع.", "options": ["إخفاؤها دون تنظيم", "تنظيمها في مجلدات", "حذفها جميعًا", "نقلها إلى سلة المحذوفات"], "q": "عندما تكثر الملفات على سطح المكتب، ما الحل الذي يقترحه الدرس؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 3, "explain": "في المخططات الشجرية بالدرس: عند الضغط على نسخ يبقى المجلد وتظهر نسخة منه، وعند الضغط على قص ينتقل المجلد من مكانه الأصلي. وتذكّر: حدّد العنصر، انسخه أو قصّه، ثم الصقه في المكان المطلوب.", "options": ["لا فرق بينهما", "النسخ ينقل المجلد ويحذفه من مكانه، والقص يكرّره", "النسخ يحذف المجلد نهائيًا", "النسخ يُبقي المجلد في مكانه ويُنشئ نسخة أخرى، والقص ينقله من مكانه الأصلي"], "q": "ما الفرق بين نتيجة أمر النسخ ونتيجة أمر القص لمجلد فرعي؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 2, "explain": "في الزاوية العلوية اليسرى من النافذة المفتوحة يوجد مربع نص خاص بالبحث السريع؛ اكتب اسم الملف وسيبحث ويندوز تلقائيًا عن الملفات بهذا الاسم ويعرضها.", "options": ["حذف المجلدات الفرعية", "الضغط على زر التكبير", "كتابة اسم الملف في مربع نص البحث السريع في الزاوية العلوية اليسرى من النافذة", "إيقاف تشغيل الجهاز ثم إعادة تشغيله"], "q": "نسيتَ مكان حفظ ملف على جهازك. ما الخطوة الصحيحة للبحث عنه داخل نافذة مفتوحة؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 0, "explain": "لتحديد مجلد اضغط عليه مرة واحدة، ولتحديد مجموعة ملفات اضغط زر <code>Ctrl</code> واخترها جميعًا.", "options": ["بالضغط على زر <code>Ctrl</code> واختيارها جميعًا", "بسحبها إلى سلة المحذوفات", "بالضغط على زر <code>Enter</code>", "بالضغط على كل ملف مرة واحدة فقط"], "q": "كيف تحدد مجموعة ملفات متفرقة في مجلد واحد؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 3, "explain": "من مستكشف الملفات ثم المستندات، ومن علامة تبويب عرض في مجموعة اللوحات اضغط زر جزء المعاينة، ثم اضغط الملف لترى محتوياته دون فتحه.", "options": ["زر الإخراج <code>Eject</code>", "خيار إرسال إلى <code>Send to</code>", "وضعية السكون <code>Sleep</code>", "جزء المعاينة <code>Preview Pane</code> من علامة تبويب عرض <code>View</code>"], "q": "أردتَ رؤية محتوى ملف في مجلد المستندات دون فتحه. ما الأداة المناسبة؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 1, "explain": "السحب والإفلات ينقل العنصر، لكن إذا ضغطت باستمرار على زر الفأرة بالإضافة لزر <code>Ctrl</code> سيتم نسخ الملف بدلًا من نقله.", "options": ["يتغير اسم الملف", "يُنسخ الملف بدلًا من نقله", "يُغلق المجلد", "يُحذف الملف"], "q": "أثناء السحب والإفلات، ماذا يحدث إذا ضغطت باستمرار على زر الفأرة بالإضافة لزر <code>Ctrl</code>؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 0, "explain": "لإرسال عنصر إلى جهاز تخزين: حدّد موقعه، اضغط بزر الفأرة الأيمن عليه واضغط إرسال إلى، ثم اضغط جهاز التخزين المطلوب.", "options": ["الضغط بزر الفأرة الأيمن عليه ثم إرسال إلى <code>Send to</code> ثم اختيار جهاز التخزين المطلوب", "تغيير خصائص الملف إلى مخفي", "تفعيل جزء المعاينة", "الضغط على زر البدء ثم الطاقة"], "q": "ما الطريقة المباشرة لنسخ عنصر إلى جهاز تخزين ببضع خطوات؟", "topic": "إدارة الملفات والمجلدات"}, {"answer": 0, "explain": "يحتوي كل ملف أو مجلد على معلومات مثل نوع الملف وتاريخ الإنشاء والتعديل وآخر تشغيل والموقع والحجم والحجم على القرص، وتُعرض من خصائص بالضغط بزر الفأرة الأيمن.", "options": ["نوع الملف وتاريخ إنشائه وتعديله وحجمه وموقعه", "أسماء جميع المستخدمين", "كلمة مرور المستخدم", "سرعة الإنترنت"], "q": "أي معلومة تعرضها نافذة خصائص الملف <code>Properties</code>؟", "topic": "خصائص الملفات والتخزين وإيقاف التشغيل"}, {"answer": 0, "explain": "خيار للقراءة فقط يؤمّن الملف ولا يسمح بأي تغييرات، أما خيار مخفي <code>Hidden</code> فيجعل الملف غير مرئي.", "options": ["يؤمّن الملف ولا يسمح بأي تغييرات عليه", "يجعل الملف غير مرئي", "يضغط الملف لتقليل حجمه", "يحذف الملف عند إغلاقه"], "q": "فعّلتَ خيار «للقراءة فقط» <code>Read-only</code> لملف مهم. ما أثره؟", "topic": "خصائص الملفات والتخزين وإيقاف التشغيل"}, {"answer": 1, "explain": "يعرض الشريط مساحة وحدة التخزين؛ يبين الجزء الأزرق المساحة المشغولة بينما يُظهر الجزء الأبيض المساحة الحرة.", "options": ["لا يمثلان شيئًا", "الأزرق: المساحة المشغولة، الأبيض: المساحة الحرة", "الأزرق: المساحة الحرة، الأبيض: المشغولة", "الأزرق: الملفات المخفية، الأبيض: المحذوفة"], "q": "في شريط مساحة وحدة التخزين بجانب أيقونة محرك الأقراص، ماذا يمثل الجزء الأزرق والجزء الأبيض؟", "topic": "خصائص الملفات والتخزين وإيقاف التشغيل"}, {"answer": 2, "explain": "يجب إزالة جهاز التخزين من نظام التشغيل قبل سحبه فعليًا، لأن الحاسب ربما ما زال ينقل البيانات إليه؛ اضغط إخراج وانتظر رسالة التأكيد.", "options": ["إيقاف تشغيل الشاشة فقط", "سحبه مباشرة فورًا", "من مستكشف الملفات افتح «هذا الكمبيوتر الشخصي» <code>This PC</code>، واضغط بزر الفأرة الأيمن على الجهاز ثم إخراج <code>Eject</code>، وانتظر رسالة التأكيد ثم اسحبه", "حذف الملفات من الجهاز"], "q": "انتهيتَ من العمل على ملفات في محرك <code>USB</code>. ما التصرف الصحيح قبل سحبه؟", "topic": "خصائص الملفات والتخزين وإيقاف التشغيل"}, {"answer": 1, "explain": "وضعية السكون تجعل الحاسب في حالة توفير الطاقة ويعود للعمل خلال ثوانٍ عند الضغط على أي مفتاح، أما إعادة التشغيل فتوقف تشغيل الحاسب ثم تعيد تشغيله فورًا.", "options": ["لا فرق بينهما", "السكون يجعل الحاسب في حالة توفير الطاقة ويمكن أن يعود للعمل خلال ثوانٍ، وإعادة التشغيل توقف تشغيله ثم تعيد تشغيله فورًا مرة أخرى", "السكون يحذف البرامج المفتوحة", "السكون يغلق الجهاز نهائيًا، وإعادة التشغيل توفر الطاقة"], "q": "ما الفرق بين وضعية السكون <code>Sleep</code> وإعادة التشغيل <code>Restart</code>؟", "topic": "خصائص الملفات والتخزين وإيقاف التشغيل"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

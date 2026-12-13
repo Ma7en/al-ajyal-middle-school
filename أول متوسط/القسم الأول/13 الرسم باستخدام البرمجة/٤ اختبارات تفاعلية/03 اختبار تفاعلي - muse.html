@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الرسم باستخدام البرمجة</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الأول</span>
+    <h1>اختبار تفاعلي: الرسم باستخدام البرمجة</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 0, "explain": "يقدم بايثون أوامر جاهزة للرسومات باستخدام النماذج البرمجية، مثل نموذج السلحفاة turtle الذي يرسم الأشكال.", "options": ["نموذج السلحفاة turtle", "نموذج الطباعة print", "نموذج الإدخال input", "نموذج الألوان فقط"], "q": "ما النموذج (Module) الذي يقدمه بايثون لرسم الأشكال كما في الدرس؟", "topic": "نموذج السلحفاة والإحداثيات"}, {"answer": 1, "explain": "يبدأ مقطع الكتاب باستيراد نموذج السلحفاة بالسطر <code>from turtle import *</code>.", "options": ["<code>import print</code>", "<code>from turtle import *</code>", "<code>miniTurtle=import()</code>", "<code>shape(\"turtle\")</code>"], "q": "أي سطر يستورد نموذج السلحفاة في بداية المقطع البرمجي؟", "topic": "نموذج السلحفاة والإحداثيات"}, {"answer": 2, "explain": "بعد الاستيراد يُنشئ هذا السطر السلحفاة miniTurtle، وعند تشغيل المقطع تظهر نافذة الرسم وفي منتصفها سهم.", "options": ["يرسم مربعًا كاملًا", "يغيّر لون السلحفاة", "ينشئ السلحفاة التي ستتحرك وترسم في النافذة", "يكتب نصًا على الشاشة"], "q": "ماذا يفعل السطر <code>miniTurtle=Turtle()</code>؟", "topic": "نموذج السلحفاة والإحداثيات"}, {"answer": 3, "explain": "تُحدد وضعية السلحفاة بنظام إحداثيات ثنائي الأبعاد (x, y)، وموضعها الافتراضي (0, 0) في منتصف النافذة.", "options": ["الزاوية العليا اليمنى", "أسفل النافذة", "(100, 100)", "(0, 0) وهو منتصف النافذة"], "q": "ما الموضع الافتراضي للسلحفاة عند بدء التشغيل؟", "topic": "نموذج السلحفاة والإحداثيات"}, {"answer": 0, "explain": "صح؛ تُبرمج السلاحف الافتراضية لتتحرك حول الشاشة وترسم خطوطًا أثناء حركتها فتصمم أشكالًا جميلة.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: ترسم السلحفاة الافتراضية خطوطًا أثناء حركتها حول الشاشة لتصمم أشكالًا.", "topic": "نموذج السلحفاة والإحداثيات"}, {"answer": 1, "explain": "يمنحك البرنامج تغيير شكل السلحفاة بدالة الشكل shape، ولونها بدالة color، وحجمها بدالة shapesize.", "options": ["<code>color()</code>", "<code>shape()</code>", "<code>forward()</code>", "<code>goto()</code>"], "q": "أي دالة تُستخدم لتغيير شكل السلحفاة؟", "topic": "شكل السلحفاة ولونها وحجمها"}, {"answer": 2, "explain": "من أشكال الكتاب: arrow سهم، وcircle دائرة، وsquare مربع، وtriangle مثلث، وturtle سلحفاة، وclassic تقليدي، وتُختار بدالة shape.", "options": ["<code>miniTurtle.shape(\"arrow\")</code>", "<code>miniTurtle.color(\"turtle\")</code>", "<code>miniTurtle.shape(\"turtle\")</code>", "<code>miniTurtle.shapesize(\"turtle\")</code>"], "q": "أي سطر يجعل شكل السلحفاة على هيئة سلحفاة كما في أمثلة الكتاب؟", "topic": "شكل السلحفاة ولونها وحجمها"}, {"answer": 3, "explain": "دالة color تغيّر لون السلحفاة إلى الأخضر، ودالة shapesize تغيّر حجمها، كما في مثال الكتاب.", "options": ["تتحرك السلحفاة 2 بكسل وترسم خطًا أخضر", "يختفي شكل السلحفاة", "تُكتب كلمة green على الشاشة", "يصبح لون السلحفاة أخضر ويتغير حجمها"], "q": "في مقطع الكتاب: <code>miniTurtle.color(\"green\")</code> ثم <code>miniTurtle.shapesize(2)</code>. ماذا يحدث؟", "topic": "شكل السلحفاة ولونها وحجمها"}, {"answer": 0, "explain": "shape وcolor وshapesize تغيّر مظهر السلحفاة (شكلها ولونها وحجمها)، أما forward فتحركها للأمام للرسم.", "options": ["<code>miniTurtle.forward(70)</code>", "<code>miniTurtle.shape(\"circle\")</code>", "<code>miniTurtle.color(\"green\")</code>", "<code>miniTurtle.shapesize(2)</code>"], "q": "أي أمر مختلف عن بقية الأوامر من حيث وظيفته؟", "topic": "شكل السلحفاة ولونها وحجمها"}, {"answer": 1, "explain": "دالة forward تحرك السلحفاة للأمام بالمقدار المحدد، وفي مثال رسم الخط تحركت 70 بكسل في الاتجاه الذي تقابله.", "options": ["يدير السلحفاة 70 درجة", "يحرك السلحفاة للأمام مسافة 70 بكسل في الاتجاه الذي تقابله", "ينقل السلحفاة إلى الإحداثيات (70, 70)", "يرفع القلم عن الشاشة"], "q": "ماذا يفعل الأمر <code>miniTurtle.forward(70)</code>؟", "topic": "دوال الحركة والرسم"}, {"answer": 2, "explain": "عرّف الكتاب البكسل بأنه أصغر عنصر في الصورة على شاشة جهاز الحاسب، وبه تُقاس مسافة حركة السلحفاة.", "options": ["لون من ألوان السلحفاة", "زاوية دوران السلحفاة", "أصغر عنصر في الصورة على شاشة جهاز الحاسب", "اسم نافذة الرسم"], "q": "ما البكسل كما عرّفه الكتاب؟", "topic": "دوال الحركة والرسم"}, {"answer": 3, "explain": "من جدول الدوال المفيدة: backward تحرك السلحفاة إلى الخلف بالمقدار المحدد، وgoto تحركها إلى إحداثيات x وy المحددة.", "options": ["<code>forward()</code> و<code>left()</code>", "<code>penup()</code> و<code>pendown()</code>", "<code>right()</code> و<code>hideturtle()</code>", "<code>backward()</code> و<code>goto()</code>"], "q": "أي زوج من الدوال يحرّك السلحفاة إلى الخلف وإلى إحداثيات محددة على الترتيب؟", "topic": "دوال الحركة والرسم"}, {"answer": 0, "explain": "دالة penup ترفع القلم فتتحرك السلحفاة دون رسم، وpendown تخفض القلم فترسم خطًا، وهو ما استُخدم بين أجزاء رسم الشخص.", "options": ["<code>penup()</code> قبل الحركة ثم <code>pendown()</code> عند استئناف الرسم", "<code>hideturtle()</code> فقط", "<code>shapesize(2)</code>", "<code>color(\"green\")</code>"], "q": "أراد طالب نقل السلحفاة إلى موضع جديد دون أن ترسم خطًا في الطريق. ماذا يستخدم؟", "topic": "دوال الحركة والرسم"}, {"answer": 1, "explain": "دالة hideturtle تخفي السلحفاة، وقد استُخدمت في نهاية رسم الخط مع النص وفي نهاية رسم الشخص البسيط.", "options": ["تحذف كل ما رُسم", "تخفي السلحفاة من الشاشة", "ترفع القلم", "تغيّر لون القلم"], "q": "ماذا تفعل الدالة <code>hideturtle()</code>؟", "topic": "دوال الحركة والرسم"}, {"answer": 2, "explain": "المربع له أربعة أضلاع متساوية، فيتكرر التقدم 70 بكسل والدوران 90 درجة أربع مرات حتى يكتمل الشكل.", "options": ["مرتين", "ثلاث مرات", "أربع مرات", "خمس مرات"], "q": "لرسم مربع كما في الكتاب، تكرر السلحفاة: <code>forward(70)</code> ثم <code>left(90)</code>. كم مرة يتكرر هذا النمط لإكمال المربع؟", "topic": "رسم الأشكال"}, {"answer": 3, "explain": "المستطيل زواياه قائمة كالمربع فيبقى الدوران 90 درجة، لكن أطوال الأضلاع المتجاورة تختلف، مثل forward(100) ثم forward(50) بالتناوب.", "options": ["الدوران 120 درجة بدل 90", "استخدام circle بدل forward", "إخفاء السلحفاة قبل الرسم", "جعل طولي ضلعين متقابلين مختلفين عن الضلعين الآخرين مع بقاء الدوران 90 درجة"], "q": "طلب «جرّب بنفسك» جعل السلحفاة ترسم مستطيلًا بدل المربع. ما التغيير الأساسي؟", "topic": "رسم الأشكال"}, {"answer": 0, "explain": "ذكر الكتاب أن رسم مثلث متطابق الأضلاع يحتاج دوران السلحفاة 120 درجة، مع forward(100) لكل ضلع.", "options": ["120 درجة", "90 درجة", "60 درجة", "180 درجة"], "q": "لرسم مثلث متطابق الأضلاع كما في الكتاب، كم درجة تدور السلحفاة عند كل رأس؟", "topic": "رسم الأشكال"}, {"answer": 1, "explain": "لرسم دائرة تحدد نصف قطرها، فالأمر circle(50) يرسم دائرة نصف قطرها 50 كما في مثال الكتاب.", "options": ["مربعًا طول ضلعه 50", "دائرة نصف قطرها 50", "خطًا طوله 50 بكسل", "مثلثًا أضلاعه 50"], "q": "ماذا يرسم الأمر <code>miniTurtle.circle(50)</code>؟", "topic": "رسم الأشكال"}, {"answer": 0, "explain": "صح؛ ذكر الكتاب أنه يمكن استخدام وظيفة reset لحذف ما رسمته السلحفاة حتى الآن.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يمكن استخدام <code>turtle.reset()</code> لحذف ما رسمته السلحفاة حتى الآن والبدء من جديد.", "topic": "رسم الأشكال"}, {"answer": 2, "explain": "تُكتب النصوص على الشاشة بدالة الكتابة write، مع إمكانية تغيير المحاذاة (يسار، يمين، توسيط) ونوع خط النص.", "options": ["<code>pencolor()</code>", "<code>goto()</code>", "<code>write()</code>", "<code>fillcolor()</code>"], "q": "أي دالة تمنح السلحفاة القدرة على الكتابة على الشاشة؟", "topic": "كتابة النص والأشكال المعقدة"}, {"answer": 3, "explain": "يمكن تغيير لون النص باستخدام دالة لون القلم pencolor، فجُعل اللون أزرق قبل كتابة «هذا خط» بمحاذاة التوسيط.", "options": ["تغيير شكل السلحفاة إلى دائرة", "تحريك السلحفاة 120 بكسل", "إخفاء السلحفاة", "تغيير لون القلم، وبالتالي لون النص المكتوب، إلى الأزرق"], "q": "في مثال كتابة النص، استُخدم <code>miniTurtle.pencolor(\"blue\")</code> قبل الكتابة. ما وظيفته؟", "topic": "كتابة النص والأشكال المعقدة"}, {"answer": 0, "explain": "رسم الأشكال المعقدة يكون بدمج الأشكال المختلفة، فالرأس دائرة كبيرة والعينان دائرتان صغيرتان في موضعين مختلفين بالإحداثيات.", "options": ["دمج أشكال مختلفة بأحجام ومواضع مختلفة لرسم شكل أكثر تعقيدًا", "أن الدائرة لا تُرسم إلا مرة واحدة", "أن goto تلغي الرسم نهائيًا", "أن الإحداثيات لا تؤثر في موضع الشكل"], "q": "في رسم الشخص البسيط، رُسم الرأس بـ <code>t.circle(70)</code> والعينان بـ <code>t.circle(10)</code> بعد الانتقال إلى (-30, 80) و(30, 80). ما الفكرة التي يوضحها ذلك؟", "topic": "كتابة النص والأشكال المعقدة"}, {"answer": 1, "explain": "الرقم الثاني يحدد زاوية القوس المرسوم، فـ 180 درجة تعني نصف دائرة، وهو ما يناسب شكل الفم في رسم الشخص.", "options": ["لجعل نصف القطر 180", "لرسم نصف دائرة فقط بدل دائرة كاملة", "لتحريك السلحفاة 180 بكسل", "لتكبير حجم السلحفاة"], "q": "رُسم فم الشخص بالأمر <code>t.circle(30, 180)</code> بعد الدوران 90 درجة. لماذا أُضيف الرقم 180؟", "topic": "كتابة النص والأشكال المعقدة"}, {"answer": 2, "explain": "من تدريب 1: pensize يحدد حجم القلم للرسم، وcolor يحدد لون السلحفاة، وshapesize يحدد حجم السلحفاة، وhideturtle يخفيها.", "options": ["<code>miniTurtle.pensize()</code> يخفي السلحفاة", "<code>miniTurtle.color(\"green\")</code> يحدد حجم القلم", "<code>miniTurtle.shapesize(2)</code> يحدد حجم السلحفاة", "<code>miniTurtle.hideturtle()</code> يحدد لون السلحفاة"], "q": "في تدريب 1، أي مطابقة صحيحة بين الأمر وشرحه؟", "topic": "كتابة النص والأشكال المعقدة"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>
