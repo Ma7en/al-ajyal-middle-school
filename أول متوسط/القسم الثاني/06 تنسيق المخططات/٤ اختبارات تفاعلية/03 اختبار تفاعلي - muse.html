@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | تنسيق المخططات</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: تنسيق المخططات</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "يُستخدم المخطط الخطي لإظهار البيانات التي تتغير بمرور الوقت.", "options": ["عرض النسب المئوية لأجزاء كلٍّ واحد", "حساب معدل الدرجات", "إظهار البيانات التي تتغير بمرور الوقت", "فرز الأسماء أبجديًا"], "q": "ما الاستخدام الأنسب للمخطط الخطي (Line Chart) كما في الدرس؟", "topic": "المخطط الخطي"}, {"answer": 0, "explain": "حدد أولًا البيانات التي تريد عرضها في المخطط، وفي المثال الخلايا A1:C5.", "options": ["تحديد البيانات المراد عرضها، مثل الخلايا من A1 إلى C5", "اختيار لون الخط", "كتابة عنوان المحور", "حذف البيانات الأصلية"], "q": "ما أول خطوة لإدراج مخطط خطي في مثال الكتاب؟", "topic": "المخطط الخطي"}, {"answer": 3, "explain": "من Insert وفي مجموعة Charts اضغط Insert Line or Area Chart.", "options": ["تبويب الصيغ ثم مكتبة الدالات", "تبويب البيانات ثم الفرز", "تبويب عرض ثم إظهار الشبكة", "تبويب إدراج Insert ثم مجموعة مخططات Charts ثم Insert Line or Area Chart"], "q": "من أين تختار إدراج مخطط خطي أو مساحي؟", "topic": "المخطط الخطي"}, {"answer": 1, "explain": "من قسم 2-D Line اختر نوع المخطط، وفي المثال اختير Line فظهر مخطط يمثل البيانات.", "options": ["دائري ثنائي الأبعاد 2-D Pie", "خطي ثنائي الأبعاد 2-D Line", "عمودي ثلاثي الأبعاد", "مخططات موصى بها فقط"], "q": "بعد فتح قائمة المخطط الخطي، من أي قسم اختار الكتاب نوع Line؟", "topic": "المخطط الخطي"}, {"answer": 2, "explain": "المخطط الخطي يظهر البيانات المتغيرة بمرور الوقت، كالإنتاج السنوي عبر السنوات.", "options": ["جدول دون مخطط", "المخطط الدائري", "المخطط الخطي", "مخطط النسب فقط"], "q": "أراد مزارع توضيح تغير إنتاجه السنوي عبر السنوات كما في تدريب الكتاب. أي مخطط يناسب التغير عبر الزمن؟", "topic": "المخطط الخطي"}, {"answer": 0, "explain": "بمجرد تحديد المخطط تظهر علامتا تبويب جديدتان، ويمكن تغيير ألوانه وخطوطه وكافة خصائصه.", "options": ["تظهر علامتا تبويب جديدتان لتنسيق المخطط وتصميمه", "تختفي البيانات", "يُغلق الملف", "تتحول الأرقام إلى نصوص"], "q": "ماذا يحدث عند تحديد مخطط بياني في إكسل؟", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 3, "explain": "يفتح نافذة Change Chart Type لتغيير شكل المخطط دون البدء من جديد.", "options": ["طباعة المخطط", "حذف المخطط نهائيًا", "تغيير بيانات الجدول", "تغيير شكل المخطط واختيار نوع جديد دون البدء من جديد"], "q": "ما وظيفة خيار تغيير نوع المخطط (Change Chart Type)؟", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 1, "explain": "اضغط مجموعة الأنماط السريعة Quick Styles لتغيير نمط المخطط.", "options": ["دالة IF", "مجموعة أنماط المخططات Chart Styles / الأنماط السريعة Quick Styles", "التعبئة التلقائية", "إدراج صف جديد"], "q": "لتغيير نمط مخططك بسرعة تستخدم:", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 2, "explain": "تمنحك Format خيارات تنسيق المخطط وتغيير ألوانه وتخصيص الأحرف فيه.", "options": ["حساب المتوسطات", "إرسال البريد الإلكتروني", "خيارات لتنسيق المخطط وتغيير ألوانه وتخصيص أحرفه", "حماية الملف بكلمة مرور"], "q": "ما الذي تمنحك إياه علامة تبويب تنسيق (Format)؟", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 0, "explain": "استخدم مجموعة Shape Styles لتغيير شكل مخططك.", "options": ["تغيير شكل المخطط", "تغيير نوع البيانات", "إضافة ورقة عمل", "حذف المحاور"], "q": "ما وظيفة مجموعة أنماط الأشكال (Shape Styles)؟", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 3, "explain": "من Chart Design وفي Chart Layouts اضغط Quick Layout واختر المظهر، مثل المظهر الثاني، فيتغير شكل المخطط.", "options": ["من إدراج ثم مخطط دائري ثم دائري", "من البيانات ثم تصفية", "من الصيغ ثم منطقية ثم IF", "من تصميم المخطط Chart Design ثم تخطيطات المخططات Chart Layouts ثم تخطيط سريع Quick Layout ثم اختيار المظهر"], "q": "ما خطوات تغيير تخطيط المخطط كما في الدرس؟", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 1, "explain": "ينطبق التنسيق المتقدم على المخططات أيضًا: ألوانها وخطوطها وكافة خصائصها.", "options": ["خطأ", "صواب"], "q": "صواب أم خطأ: يمكن تغيير ألوان المخطط البياني وخطوطه وكافة خصائصه مثل التنسيق المتقدم للمستندات.", "topic": "تنسيق المخطط وتخطيطه"}, {"answer": 2, "explain": "يُستخدم المخطط الدائري لعرض النسب المئوية.", "options": ["حساب مجموع اختبارين", "إظهار التغير اليومي عبر سنة", "عرض النسب المئوية", "إخفاء البيانات"], "q": "ما الاستخدام الأنسب للمخطط الدائري (Pie Chart)؟", "topic": "المخطط الدائري"}, {"answer": 0, "explain": "يُمثل عدد الناجحين وغير المتفوقين لعرض نسبهم المئوية.", "options": ["عدد الطلبة الناجحين وعدد غير المتفوقين كنسب من الكل", "تغير الدرجات عبر الأشهر", "أسماء الطلبة مرتبة", "متوسط الحرارة"], "q": "في مثال الكتاب لدرجات الطلبة، ماذا يمثل المخطط الدائري؟", "topic": "المخطط الدائري"}, {"answer": 3, "explain": "حدد البيانات المراد عرضها، وفي مثال الدائري الخلايا من A6 إلى B7.", "options": ["من A1 إلى C5", "من A1 إلى Z1", "من D2 إلى E4", "من A6 إلى B7"], "q": "ما نطاق الخلايا المحدد في مثال إدراج المخطط الدائري؟", "topic": "المخطط الدائري"}, {"answer": 1, "explain": "من Insert ثم Charts اختر Insert Pie or Doughnut Chart، ومن 2-D Pie اختر Pie.", "options": ["الصيغ ثم منطقية ثم IF", "إدراج Insert ثم مخططات Charts ثم Insert Pie or Doughnut Chart ثم Pie من قسم 2-D Pie", "تصميم المخطط ثم تخطيط سريع فقط", "البيانات ثم إزالة التكرارات"], "q": "من أين تُدرج مخططًا دائريًا؟", "topic": "المخطط الدائري"}, {"answer": 2, "explain": "الدائري للنسب المئوية من كلٍّ واحد، أما التغير عبر الوقت فيناسبه الخطي.", "options": ["تتبع درجة حرارة مدينة عبر أشهر السنة", "تتبع إنتاج مزرعة عبر السنوات", "عرض نسبة الناجحين إلى غير المتفوقين في فصل", "مقارنة حرارة كل شهر بالذي قبله"], "q": "أي موقف يناسبه المخطط الدائري أكثر من الخطي؟", "topic": "المخطط الدائري"}, {"answer": 0, "explain": "البقية مخططات خطية لتغير عبر الوقت، أما الدائري فيعرض النسب المئوية.", "options": ["مخطط دائري لنسبة الناجحين", "مخطط خطي لتغير الإنتاج عبر السنوات", "مخطط خطي لتغير الحرارة عبر الأشهر", "مخطط خطي لتغير الأسعار عبر الأسابيع"], "q": "أي مما يأتي مختلف عن المجموعة؟", "topic": "المخطط الدائري"}, {"answer": 3, "explain": "المخططات وسيلة أسرع في المقارنة وفي تحليل الأشكال بدلًا من الأرقام.", "options": ["لأنها تحذف الأرقام", "لأنها لا تحتاج بيانات", "لأنها تطبع تلقائيًا", "لأنها تسهل المقارنة وتحليل الأشكال بدلًا من قراءة أرقام كثيرة"], "q": "لماذا تُعد المخططات وسيلة أسرع من الأرقام كما في تدريب 1؟", "topic": "قراءة المخططات وتطبيقاتها"}, {"answer": 1, "explain": "مثلت المخططات درجات حرارة جيبوتي وجزر القمر ومصر وموريتانيا لاستخراج الأعلى والأدنى وأكبر تغير وأقله.", "options": ["الجزائر والبحرين وتونس والمغرب", "جيبوتي وجزر القمر ومصر وموريتانيا", "السعودية وتونس والمغرب فقط", "مصر والسعودية والبحرين فقط"], "q": "في تدريب مقارنة درجات الحرارة، أي دول قارن بينها الكتاب؟", "topic": "قراءة المخططات وتطبيقاتها"}, {"answer": 2, "explain": "اعرض حرارة محرم في جميع البلدان بمخطط عمودي ثلاثي الأبعاد وحدد نمطًا من اختيارك.", "options": ["بمخطط دائري دون عنوان", "بدالة IF فقط", "بمخطط عمودي ثلاثي الأبعاد مع تحديد نمط مخطط من اختيارك", "بجدول ورقي"], "q": "في تدريب 2، كيف طلب الكتاب عرض درجات حرارة شهر محرم في جميع البلدان؟", "topic": "قراءة المخططات وتطبيقاتها"}, {"answer": 0, "explain": "أضف عنوان المخطط وعنواني المحورين، وغيّر نمط الأحرف والألوان، وأضف مخططات تفصيلية إذا لزم.", "options": ["عنوان للمخطط وعنوان للمحور الرأسي وعنوان للمحور الأفقي وتغيير نمط الأحرف والألوان", "كلمة مرور وحماية للورقة", "صفوف مخفية فقط", "رابط بريد إلكتروني"], "q": "أي عناصر طلب تدريب 2 إضافتها عند تنسيق مخطط شهر محرم؟", "topic": "قراءة المخططات وتطبيقاتها"}, {"answer": 3, "explain": "نسّق مخططك ليكون أكثر جاذبية مع عدم التأثير على سهولة قراءة المعلومات التي يمثلها.", "options": ["أن يكون معقدًا قدر الإمكان", "أن يستخدم لونًا واحدًا باهتًا", "أن يخفي القيم كلها", "أن يجعله أكثر جاذبية دون التأثير على سهولة قراءة المعلومات"], "q": "طلب الكتاب عرض حرارة جميع الأشهر في المغرب والسعودية وتونس. ما شرط تنسيق المخطط؟", "topic": "قراءة المخططات وتطبيقاتها"}, {"answer": 1, "explain": "من أسئلة الجدول: بلدان حرارة محرم أعلى من 20، وأدنى من 15، وجمادى الثاني أعلى من 33، وذو الحجة أعلى من 15.", "options": ["ما اسم ملف الدرجات؟", "في أي البلدان تكون حرارة شهر محرم أعلى من 20 درجة مئوية؟", "كم عدد أوراق العمل؟", "ما كلمة المرور القوية؟"], "q": "أي سؤال من أسئلة جدول تدريب 2 يقرأ المخطط لاستخراج البلدان؟", "topic": "قراءة المخططات وتطبيقاتها"}, {"answer": 0, "explain": "يمكنك تطبيق التعديلات الخاصة بك لتغيير تنسيق المخطط بعد إدراجه.", "options": ["صواب", "خطأ"], "q": "صواب أم خطأ: بعد إدراج المخطط الدائري يمكنك تطبيق تعديلاتك الخاصة لتغيير تنسيقه.", "topic": "قراءة المخططات وتطبيقاتها"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

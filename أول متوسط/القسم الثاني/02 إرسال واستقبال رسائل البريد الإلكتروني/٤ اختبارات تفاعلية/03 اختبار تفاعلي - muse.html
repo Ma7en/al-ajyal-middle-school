@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | إرسال واستقبال رسائل البريد الإلكتروني</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: إرسال واستقبال رسائل البريد الإلكتروني</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "البريد وسيلة تبادل رسائل بين شخصين أو أكثر، سريع، وحسابه مجاني بخدمات مثل <code>Gmail</code> و<code>Yahoo</code> و<code>Outlook</code>، ويقبل المرفقات.", "options": ["يعمل فقط بين أجهزة المدرسة الواحدة", "لا يقبل إلا النصوص دون صور أو مستندات", "بطيء لكنه يصل بعد أسبوع مهما كانت المسافة", "سريع جدًا فيُستقبل بعد ثوانٍ من إرساله بغض النظر عن المسافة، ويمكن إنشاء حساب مجاني وإرسال مرفقات"], "q": "ما أبرز مزايا البريد الإلكتروني كما وردت في الدرس؟", "topic": "مفهوم البريد الإلكتروني وعنوانه"}, {"answer": 2, "explain": "قبل <code>@</code> يأتي اسم المستخدم الشخصي، والرمز <code>@</code> يفصله عن باقي العنوان ويُنطق <code>at</code>.", "options": ["اسم مزود خدمة الإنترنت الخاص بالبريد", "موضوع الرسالة", "اسم المستخدم الشخصي", "امتداد نهاية البريد الإلكتروني"], "q": "في العنوان <code>saadsa.bl@outlook.com</code>، ماذا يمثل الجزء قبل الرمز <code>@</code>؟", "topic": "مفهوم البريد الإلكتروني وعنوانه"}, {"answer": 2, "explain": "بعد <code>@</code> يأتي اسم مزود الخدمة، ثم امتداد نهاية البريد <code>.com</code> تمامًا كما في عنوان الموقع الإلكتروني.", "options": ["اسم المستخدم الشخصي", "رمز الفصل بين أجزاء العنوان", "اسم مزود خدمة الإنترنت <code>ISP name</code> الخاص بالبريد الإلكتروني", "امتداد نهاية البريد مثل عناوين المواقع"], "q": "في العنوان نفسه <code>saadsa.bl@outlook.com</code>، ماذا يمثل الجزء <code>outlook</code>؟", "topic": "مفهوم البريد الإلكتروني وعنوانه"}, {"answer": 0, "explain": "تطبيق البريد مجاني ويُنزّل من متجر ويندوز، ويُفتح من أيقونته في شريط المهام.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: تطبيق البريد <code>Mail</code> مجاني الاستخدام ويمكن تنزيله من متجر ويندوز <code>Windows Store</code>.", "topic": "مفهوم البريد الإلكتروني وعنوانه"}, {"answer": 1, "explain": "لإرسال بريد تحتاج أولًا إلى معرفة عنوان البريد الإلكتروني للمستلم.", "options": ["إنشاء ألبوم صور", "معرفة عنوان البريد الإلكتروني للمستلم", "تفعيل النسخة المخفية", "تنزيل مرفق من رسالة سابقة"], "q": "ما أول ما تحتاج إليه قبل إرسال بريد إلكتروني إلى صديقك؟", "topic": "إرسال الرسالة وتحريرها"}, {"answer": 2, "explain": "تضغط بريد جديد، تكتب عنوان المستلم والموضوع والمحتوى الأساسي، ثم إرسال، أو تجاهل إذا غيرت رأيك.", "options": ["كتابة المحتوى ثم فتح شريط المهام ثم تجاهل <code>Discard</code>", "إرسال <code>Send</code> ثم بريد جديد ثم كتابة الموضوع", "بريد جديد <code>New Email</code> ثم كتابة عنوان المستلم والموضوع ومحتوى الرسالة ثم إرسال <code>Send</code>", "تجاهل <code>Discard</code> ثم بريد جديد ثم إرسال"], "q": "رتب خطوات إرسال رسالة جديدة في تطبيق البريد ترتيبًا صحيحًا.", "topic": "إرسال الرسالة وتحريرها"}, {"answer": 2, "explain": "يمكنك كتابة عناوين متعددة وفصلها بفاصلة منقوطة <code>;</code> لتصل الرسالة نفسها إلى أكثر من شخص.", "options": ["بشرطة مائلة", "بنقطة", "بفاصلة منقوطة <code>;</code>", "بالرمز <code>@</code>"], "q": "تريد أن تصل الرسالة نفسها إلى أكثر من شخص بكتابة عناوين متعددة في خانة المستلم. بمَ تفصل بين العناوين؟", "topic": "إرسال الرسالة وتحريرها"}, {"answer": 3, "explain": "زر تجاهل <code>Discard</code> يلغي الرسالة إذا غيرت رأيك ولم تعد تريد إرسالها.", "options": ["رد <code>Reply</code>", "إعادة توجيه <code>Forward</code>", "إرسال <code>Send</code>", "تجاهل <code>Discard</code>"], "q": "غيّرت رأيك بعد كتابة رسالة ولم تعد تريد إرسالها. ما الزر المناسب؟", "topic": "إرسال الرسالة وتحريرها"}, {"answer": 0, "explain": "تنسيق لخيارات التنسيق، وإدراج لإضافة المرفقات، وخيارات للتحقق من الكلمات أو تغيير اللغة.", "options": ["إدراج <code>Insert</code> للمرفقات، وخيارات <code>Options</code> للتحقق من الكلمات أو تغيير اللغة", "خيارات للمرفقات، وتنسيق للتحقق من الكلمات", "تنسيق <code>Format</code> للمرفقات، وإدراج <code>Insert</code> للغة", "كلاهما من علامة تبويب تنسيق فقط"], "q": "أي علامة تبويب تستخدمها لإضافة مرفقات إلى رسالتك، وأيها للتحقق من الكلمات أو تغيير اللغة؟", "topic": "إرسال الرسالة وتحريرها"}, {"answer": 0, "explain": "الثلاثة الأولى تضيف محتوى إلى الرسالة (رابط أو جدول أو ملف)، أما الأهمية العالية فتحدد درجة أهمية الرسالة وعجلتها للمستلم.", "options": ["أهمية عالية: لتحديد درجة أهمية الرسالة فيعرف المستلم إن كانت عاجلة", "ارتباط <code>Link</code>: يحول كلمة أو عبارة إلى رابط تشعبي لموقع إلكتروني", "ملفات <code>Files</code>: لإرفاق أي نوع من الملفات من جهازك", "جدول <code>Table</code>: لإضافة جدول في بريدك الإلكتروني"], "q": "أي أداة من أدوات تحرير الرسالة مختلفة عن البقية في وظيفتها؟", "topic": "إرسال الرسالة وتحريرها"}, {"answer": 2, "explain": "يُطلق على أي ملف تضيفه إلى الرسالة اسم مرفق، بشرط ألا يتجاوز حجمه الحد المسموح به لدى مزود الخدمة.", "options": ["الموضوع الذي تكتبه أعلى الرسالة", "التوقيع في نهاية الرسالة", "أي ملف تضيفه إلى الرسالة كصورة أو صوت أو فيديو أو مستند", "عنوان المستلم الذي ترسل إليه"], "q": "ما المقصود بـ«المرفق» في رسالة البريد الإلكتروني؟", "topic": "المرفقات وألبوم الصور"}, {"answer": 3, "explain": "بعد فتح الملف المحدد يظهر في رسالتك كمرفق، والضغط عليه بزر الفأرة الأيمن يعرض خيارات إضافية.", "options": ["الضغط بزر الفأرة الأيمن على علبة الوارد ثم اختيار الملف", "إرسال الرسالة أولًا ثم إرفاق الملف بعدها", "فتح <code>Open</code> ثم إدراج ثم استعراض هذا الكمبيوتر", "من إدراج <code>Insert</code> اضغط إرفاق ملف <code>Attach File</code>، ثم استعراض هذا الكمبيوتر <code>Browse this PC</code>، اختر الملف واضغط فتح <code>Open</code>"], "q": "ما الترتيب الصحيح لإرفاق ملف برسالتك؟", "topic": "المرفقات وألبوم الصور"}, {"answer": 3, "explain": "إضافة الصور تجعل الصورة جزءًا من محتوى الرسالة نفسه، بخلاف إرفاق ملف منفصل.", "options": ["تُرسل في رسالة ثانية تلقائيًا", "لا تُرفق أبدًا وتُحذف", "كملف منفصل عن محتوى الرسالة", "كجزء من محتوى البريد الإلكتروني وليس كملف منفصل"], "q": "إذا ضغطت على «صور» لإضافة صورة إلى رسالتك، فكيف تُرفق الصورة؟", "topic": "المرفقات وألبوم الصور"}, {"answer": 2, "explain": "الملفات الكبيرة تستغرق وقتًا طويلًا وقد لا تُستلم أبدًا، فالأفضل تحميل الفيديو على الإنترنت وإرسال رابطه.", "options": ["أرفقه كما هو ولو تأخر وصوله أيامًا", "أرسله دون موضوع حتى يصل أسرع", "لا ترفق ملفات كبيرة جدًا؛ حمّله على الإنترنت مثل يوتيوب <code>YouTube</code> وأرسل الرابط إلى صديقك", "قسّمه إلى مئة رسالة بريدية"], "q": "تريد إرسال فيديو مدته ساعة إلى صديقك. ما نصيحة الدرس؟", "topic": "المرفقات وألبوم الصور"}, {"answer": 1, "explain": "تنشئ رسالة، ومن إدراج تضغط الصور، فتظهر نافذة فتح، تحدد الصور وتضغط إدراج فتُعرض في الرسالة، ويمكنك قصها وتدويرها وتغيير حجمها وإعطاءها عنوانًا ووصفًا.", "options": ["رد على الكل ثم إرسال", "إدراج <code>Insert</code> ثم الصور <code>Pictures</code>، تحدد الصور ثم إدراج", "تنسيق ثم جدول <code>Table</code>", "خيارات ثم المحرر <code>Editor</code>"], "q": "في تدريب «الأماكن المفضلة» أنشأت ألبوم صور لثلاثة أماكن. من أي علامة تبويب وزر تبدأ إنشاء الألبوم؟", "topic": "المرفقات وألبوم الصور"}, {"answer": 0, "explain": "الرسالة الجديدة عنوانها غامق، ورقم بين قوسين يشير لعدد الرسائل الحديثة، والمعاينة تعرض المحتوى دون فتحها.", "options": ["يظهر عنوانها بخط غامق، ويظهر مجلد علبة الوارد بخط غامق مع رقم بين قوسين بعدد الرسائل الحديثة، وتظهر معاينة لمحتواها", "تصلك رسالة ثانية تخبرك بوصولها", "يتحول لون الرسالة إلى الأحمر دائمًا", "يختفي عنوانها من علبة الوارد"], "q": "وصلتك رسالة جديدة. كيف تعرف أنها جديدة قبل فتحها؟", "topic": "الرد وإعادة التوجيه والنسخ"}, {"answer": 0, "explain": "عند الرد يُضاف <code>RE:</code> بجانب الموضوع، وعند إعادة التوجيه يُضاف <code>FW:</code>.", "options": ["رد <code>Reply</code> ويُضاف <code>RE:</code> بجانب موضوع الرسالة", "رد على الكل ويُضاف <code>CC:</code>", "تجاهل <code>Discard</code> ويختفي الموضوع", "إعادة توجيه <code>Forward</code> ويظهر <code>FW:</code>"], "q": "تلقيت رسالة عن مسابقة الروبوتات بمدرستك وتريد الرد على مرسلها فقط. ما الزر وما الذي يظهر بجانب الموضوع؟", "topic": "الرد وإعادة التوجيه والنسخ"}, {"answer": 1, "explain": "الرد على الكل يرسل ردك إلى كل العناوين المذكورة في حقل المرسل أو حقل نسخة في الوقت نفسه.", "options": ["إعادة توجيه <code>Forward</code>", "الرد على الكل <code>Reply all</code>", "نسخة مخفية <code>Bcc</code>", "رد <code>Reply</code>"], "q": "محادثة بين زملائك في فريق كرة القدم لتحديد موعد التدريب، وتريد أن يصل ردك إلى كل العناوين في حقل المرسل وحقل نسخة برسالة واحدة. ما الخيار؟", "topic": "الرد وإعادة التوجيه والنسخ"}, {"answer": 3, "explain": "نسخة <code>Cc</code> (نسخة كربونية) تظهر المستلمين لبعضهم، ونسخة مخفية <code>Bcc</code> تخفي القائمة، وكلاهما يوفر كتابة الرسالة نفسها عدة مرات.", "options": ["<code>Bcc</code> تستخدم فقط للرد على الرسائل", "كلاهما يخفي قائمة المستلمين تمامًا", "<code>Cc</code> تخفي المستلمين و<code>Bcc</code> تظهرهم", "في <code>Cc</code> يمكن لأي شخص في القائمة رؤية مستلمي الرسالة الآخرين، أما <code>Bcc</code> فتخفي قائمة المستلمين"], "q": "ما الفرق الصحيح بين نسخة <code>Cc</code> ونسخة مخفية <code>Bcc</code>؟", "topic": "الرد وإعادة التوجيه والنسخ"}, {"answer": 0, "explain": "هكذا ورد في التدريب: نسخة <code>Cc</code> للزملاء الثلاثة، ونسخة مخفية <code>Bcc</code> للمعلم.", "options": ["للثلاثة نسخة <code>Cc</code>، وللمعلم نسخة مخفية <code>Bcc</code>", "للثلاثة نسخة مخفية، وللمعلم نسخة عادية تظهر للجميع", "للجميع إعادة توجيه <code>Forward</code>", "للجميع رد على الكل"], "q": "في تدريب الأماكن المفضلة: أرسلت الرسالة لزميل، ثم لثلاثة زملاء آخرين، ثم لمعلمك دون أن يعرف الزملاء. ما الاستخدام الصحيح؟", "topic": "الرد وإعادة التوجيه والنسخ"}, {"answer": 0, "explain": "تضغط إعادة توجيه، تكتب العناوين أو تختارها من قائمة العناوين، ويمكنك تعديل الرسالة ثم إرسالها.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عند إعادة توجيه رسالة يمكنك إجراء بعض التغييرات عليها قبل إرسالها إلى أصدقائك.", "topic": "الرد وإعادة التوجيه والنسخ"}, {"answer": 1, "explain": "لا تفتح أو ترد على رسالة من شخص غير معروف لاحتمال الفيروسات، وأخبر من هو أكبر منك فورًا عند المضايقات.", "options": ["إعادة توجيهها إلى كل زملائك", "عدم فتحها أو الرد عليها، فقد تحتوي فيروسات أو برمجيات ضارة، وإخبار من هو أكبر منك عند التعرض لمضايقات إلكترونية", "تنزيل مرفقاتها وحفظها على جهازك", "فتحها والرد عليها فورًا لمعرفة مرسلها"], "q": "وصلتك رسالة من شخص غير معروف فيها محتوى مزعج. ما التصرف الصحيح بحسب نصيحة الدرس؟", "topic": "قواعد البريد الإلكتروني والأمان"}, {"answer": 3, "explain": "كن مهذبًا خاصة مع معلمك أو من يكبرك، واتبع: التحية، الموضوع الرئيس، التوقيع.", "options": ["الموضوع الرئيس ثم التوقيع ثم التحية", "نص طويل بكل تفاصيل إجازتك الصيفية دون عنوان", "التوقيع فقط دون تحية أو موضوع", "التحية مثل «السلام عليكم» ثم الموضوع الرئيس ثم التوقيع باسمك"], "q": "ما الهيكل الصحيح لرسالة مهذبة إلى معلمك كما في الدرس؟", "topic": "قواعد البريد الإلكتروني والأمان"}, {"answer": 1, "explain": "الرسالة بدون عنوان قد تُتجاهل ظنًا أنها بريد عشوائي، فاكتب موضوعًا واضحًا دائمًا.", "options": ["لأن المرفقات لا تُرسل دون موضوع", "لأن الرسالة بلا عنوان قد يتجاهلها المستلم لاعتقاده أنها بريد عشوائي", "لأن عنوان الموضوع يخفي قائمة المستلمين", "لأن الموضوع يصحح الأخطاء الإملائية تلقائيًا"], "q": "لماذا يجب ألا تنسى كتابة عنوان في موضوع الرسالة؟", "topic": "قواعد البريد الإلكتروني والأمان"}, {"answer": 0, "explain": "التدقيق الإملائي قبل الإرسال قاعدة أساسية حتى لو كنت ترسل لصديق، ويتم من خيارات ثم المحرر.", "options": ["من خيارات <code>Options</code> اضغط المحرر <code>Editor</code> ثم فتح المحرر وتحقق من التدقيق الإملائي <code>Spelling</code> والنحو <code>Grammar</code>", "من إدراج ثم الصور <code>Pictures</code>", "بإعادة توجيه الرسالة إلى نفسك", "باستخدام نسخة مخفية <code>Bcc</code>"], "q": "قبل إرسال رسالتك إلى زملائك في مجموعة الأمن الرقمي، كيف تتحقق من خلوها من الأخطاء الإملائية؟", "topic": "قواعد البريد الإلكتروني والأمان"}, {"answer": 1, "explain": "يجب أن تكون رسائلك واضحة ومختصرة قدر الإمكان، فالطويلة تُتعب القارئ وتجعله يتجاهلها.", "options": ["رسالة منسقة ومصححة إملائيًا قبل إرسالها", "رسالة تصف جميع تفاصيل إجازتك الصيفية فتكون طويلة ومملة تُشعر القارئ بالتعب فيتجاهلها", "رسالة فيها تحية وموضوع رئيس وتوقيع", "رسالة قصيرة واضحة تطلب معلومات عن سبب الحاجة إلى الأمن الرقمي"], "q": "أي رسالة تخالف قاعدة «الكتابة باختصار ووضوح»؟", "topic": "قواعد البريد الإلكتروني والأمان"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

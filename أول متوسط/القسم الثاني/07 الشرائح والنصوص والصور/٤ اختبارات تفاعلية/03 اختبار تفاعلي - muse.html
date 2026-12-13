@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الشرائح والنصوص والصور</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: الشرائح والنصوص والصور</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 0, "explain": "الشريحة هي صفحة العرض التقديمي، وتختص كل شريحة بجزء معين منه، وتشبه الصفحة الفارغة التي نضيف إليها المعلومات.", "options": ["صفحة العرض التقديمي التي تُضاف إليها المعلومات", "ملف العرض كاملًا", "شريط الأدوات أعلى النافذة", "قسم الملاحظات أسفل النافذة"], "q": "ما الشريحة <code>slide</code> في العرض التقديمي؟", "topic": "الشرائح وواجهة البرنامج"}, {"answer": 1, "explain": "تُستخدم الصور المصغرة للتنقل السريع بين شرائح العرض التقديمي.", "options": ["تكبير خط العناوين", "التنقل السريع بين شرائح العرض التقديمي", "حفظ العرض تلقائيًا", "إدراج الصور من الإنترنت"], "q": "ما فائدة الصور المصغرة للشرائح <code>slide thumbnails</code>؟", "topic": "الشرائح وواجهة البرنامج"}, {"answer": 2, "explain": "قسم الملاحظات مخصص لكتابة ما يساعدك على تذكّر ما تريد قوله خلال العرض التقديمي.", "options": ["في مربع العنوان", "في التذييل", "في قسم الملاحظات", "في اسم الملف"], "q": "أين يكتب المقدم ما يريد تذكّره أثناء الإلقاء دون أن يظهر للجمهور في الشريحة؟", "topic": "الشرائح وواجهة البرنامج"}, {"answer": 3, "explain": "يُستخدم شريط التمرير وأزرار العرض لتكبير الشريحة أو تصغيرها وتغيير طريقة عرض الشرائح، ومكانهما الزاوية اليمنى السفلية.", "options": ["لترتيب الشرائح أبجديًا", "لإضافة شريحة جديدة", "لتشغيل الصوت", "لتكبير الشريحة أو تصغيرها وتغيير عرض الشرائح"], "q": "بمَ تستخدم شريط تمرير التكبير/التصغير <code>zoom slider</code> وأزرار العرض <code>view buttons</code>؟", "topic": "الشرائح وواجهة البرنامج"}, {"answer": 0, "explain": "العنوان الرئيس «مقصف بمدرستنا» في مربع العنوان، و«خطة عمل» في مربع العنوان الفرعي.", "options": ["في مربع «انقر لإضافة عنوان فرعي» <code>Click to add subtitle</code>", "في مربع «انقر لإضافة عنوان» <code>Click to add title</code>", "في قسم الملاحظات", "في تذييل الشريحة"], "q": "في مثال الكتاب «مقصف بمدرستنا»، أين كُتبت عبارة «خطة عمل»؟", "topic": "إدراج الشرائح والنصوص"}, {"answer": 1, "explain": "الضغط على سهم شريحة جديدة يُظهر قائمة بأنماط مختلفة تختار منها ما يناسب محتوى الشريحة.", "options": ["بالضغط على F5", "بالضغط على سهم «شريحة جديدة» <code>New Slide</code> ثم اختيار النمط من القائمة", "من قائمة «عرض» فقط", "بحذف الشريحة الحالية أولًا"], "q": "كيف تختار نمط شريحة جديدة مختلفًا عن النمط الافتراضي؟", "topic": "إدراج الشرائح والنصوص"}, {"answer": 2, "explain": "يعتمد اختيار نمط الشريحة على الموضوع المعروض فيها: أنماط للنص الكثير وأنماط للوسائط أو لتنظيم مختلف.", "options": ["استخدم النمط نفسه دائمًا", "النمط لا علاقة له بالمحتوى", "بعض الأنماط أفضل للنص الكثير وأخرى أفضل للوسائط المتعددة أو لتنظيم المعلومات بشكل مختلف", "الوسائط لا تُدرج إلا في الشريحة الأولى"], "q": "شريحة معظم محتواها نص طويل، وأخرى معظمها صور ووسائط. ما القاعدة التي يذكرها الكتاب لاختيار النمط؟", "topic": "إدراج الشرائح والنصوص"}, {"answer": 3, "explain": "يمكن تنسيق النص داخل الإطار وتدوير الإطار، وينطبق ذلك على جميع برامج مايكروسوفت أوفيس ومعظم البرامج الأخرى.", "options": ["تحويله إلى ملف صوتي", "إخفاؤه عن الطباعة فقط", "لا يمكن تغييره بعد الكتابة", "تنسيق النص داخله وتدوير الإطار نفسه"], "q": "ما الذي يمكن فعله بإطار مربع النص في باوربوينت كما في بقية برامج أوفيس؟", "topic": "إدراج الشرائح والنصوص"}, {"answer": 0, "explain": "القاعدة: لا يزيد العرض عن 10 شرائح، ولا تزيد مدته عن 20 دقيقة، ولا يحتوي على خط أصغر من 30 نقطة.", "options": ["10 شرائح و20 دقيقة وألا يصغر الخط عن 30 نقطة", "10 دقائق و20 شريحة وخط 30", "30 شريحة و10 دقائق وخط 20", "10 صور و20 كلمة و30 ثانية"], "q": "تنص قاعدة الخبير جاي كاوساكي 10/20/30 على ألا يزيد العرض عن…", "topic": "إدراج الشرائح والنصوص"}, {"answer": 1, "explain": "يعتمد عدد الشرائح على الموضوع الذي تريد تقديمه، وليس رقمًا ثابتًا.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عدد الشرائح في العرض التقديمي ثابت لا يتغير مهما كان الموضوع.", "topic": "إدراج الشرائح والنصوص"}, {"answer": 1, "explain": "أولًا اكتب عنوان الشريحة، ثم اضغط أيقونة صور مخزنة، واكتب كلمة البحث واضغط Enter، واختر صورة واضغط إدراج فتُدرج مباشرة.", "options": ["إدراج ثم كتابة كلمة البحث ثم اختيار الصورة", "كتابة العنوان، ثم أيقونة صور مخزنة، ثم كلمة البحث وEnter، ثم اختيار الصورة والضغط على إدراج <code>Insert</code>", "اختيار الصورة ثم فتح باوربوينت", "الضغط على F5 ثم اختيار الصورة"], "q": "ما ترتيب خطوات إدراج صورة مخزنة <code>stock images</code> كما في الكتاب؟", "topic": "الصور وأفكار التصميم"}, {"answer": 2, "explain": "يعرض البرنامج أفكارًا على الجانب الأيسر في جزء أفكار تصميمية، وتحدد منها التصميم الذي تريده.", "options": ["في قسم الملاحظات", "في شريط التمرير", "في جزء «أفكار تصميمية» <code>Design Ideas</code> على الجانب الأيسر", "في نافذة الرأس والتذييل"], "q": "أين يعرض باوربوينت اقتراحات تصميم جاهزة لشريحتك؟", "topic": "الصور وأفكار التصميم"}, {"answer": 3, "explain": "من علامتي تبويب الشريط الرئيسي وإدراج يمكنك تنسيق الكائنات وإدراجها كما في مايكروسوفت وورد.", "options": ["عرض وتصميم فقط", "الانتقالات والحركات", "ملف ومساعدة", "الشريط الرئيسي <code>Home</code> وإدراج <code>Insert</code>"], "q": "من أي علامتي تبويب يمكنك تنسيق الكائنات وإدراجها كما في وورد؟", "topic": "الصور وأفكار التصميم"}, {"answer": 0, "explain": "رقم الشريحة خيار في الرأس والتذييل، وليس مصدرًا للصور؛ أما البقية فمصادر صور وردت في الدرس وتدريبه الأول.", "options": ["رقم الشريحة <code>Slide number</code>", "صور مخزنة <code>stock images</code>", "صورة من جهاز الحاسب الخاص بك", "صورة من مصدر عبر الإنترنت"], "q": "أي مما يلي مختلف عن المجموعة من حيث كونه مصدرًا لإدراج صورة في الشريحة؟", "topic": "الصور وأفكار التصميم"}, {"answer": 1, "explain": "الرؤوس والتذييلات مواضع أعلى وأسفل كل شريحة تساعدك في كتابة معلومات حول العرض وتظهر في كافة الشرائح.", "options": ["عناوين الشرائح الكبيرة", "مواضع أعلى وأسفل كل شريحة لكتابة معلومات عن العرض تظهر في كافة الشرائح", "أزرار التنقل بين الشرائح", "أنماط ألوان الخلفية"], "q": "ما الرؤوس والتذييلات؟", "topic": "الرأس والتذييل والسمات"}, {"answer": 2, "explain": "من علامة التبويب إدراج ومن مجموعة نص تضغط على الرأس والتذييل فتظهر النافذة.", "options": ["علامة تبويب تصميم، مجموعة تخصيص", "علامة تبويب عرض، مجموعة طرق العرض", "علامة تبويب إدراج <code>Insert</code>، مجموعة نص <code>Text</code>، ثم «الرأس والتذييل» <code>Header &amp; Footer</code>", "بالضغط على Esc"], "q": "من أين تفتح نافذة الرأس والتذييل؟", "topic": "الرأس والتذييل والسمات"}, {"answer": 3, "explain": "خيار رقم الشريحة يطبق الترقيم على كافة الشرائح، وخيار تذييل الصفحة لكتابة نص صغير مثل اسم المؤلف.", "options": ["العنوان والعنوان الفرعي", "التاريخ الثابت وأفكار تصميمية", "فارز الشرائح وصفحة الملاحظات", "رقم الشريحة <code>Slide number</code> وتذييل الصفحة <code>Footer</code>"], "q": "تريد ترقيم كل الشرائح وكتابة اسمك أسفلها. أي خيارين تحدد في نافذة الرأس والتذييل؟", "topic": "الرأس والتذييل والسمات"}, {"answer": 0, "explain": "تطبيق يطبق التغييرات على الشريحة المحددة، وتطبيق على الكل يطبقها على العرض التقديمي بأكمله.", "options": ["الأول للشريحة المحددة والثاني للعرض التقديمي بأكمله", "لا فرق بينهما", "الأول يحذف والثاني يحفظ", "الأول للصور والثاني للنصوص"], "q": "ما الفرق بين «تطبيق» <code>Apply</code> و«تطبيق على الكل» <code>Apply to All</code> في نافذة الرأس والتذييل؟", "topic": "الرأس والتذييل والسمات"}, {"answer": 1, "explain": "يوجد خيار يؤدي إلى إزالة كافة المعلومات من الشريحة الأولى، فيبقى التذييل في بقية الشرائح دون شريحة العنوان.", "options": ["حذف التذييل من كل الشرائح", "الخيار الذي يزيل كافة المعلومات من الشريحة الأولى (شريحة العنوان)", "إخفاء الصور المصغرة", "تغيير نمط الخلفية"], "q": "في تدريب «مشروع المدن» طلب الكتاب إضافة التاريخ والوقت ورقم الشريحة في تذييل كل شريحة باستثناء شريحة العنوان. أي خيار يحقق الاستثناء؟", "topic": "الرأس والتذييل والسمات"}, {"answer": 1, "explain": "يمكن تغيير لون خلفية كل شريحة؛ فتطبيق اللون على شريحة واحدة ممكن، و«تطبيق على الكل» خيار لتعميمه على كافة الشرائح.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: لا يمكن تطبيق ألوان خلفيات مختلفة على شرائح مختلفة.", "topic": "الرأس والتذييل والسمات"}, {"answer": 2, "explain": "من تصميم ومن مجموعة تخصيص تضغط تنسيق الخلفية، وضمن تعبئة تختار اللون، ثم تطبيق على الكل فتتغير خلفية كافة الشرائح.", "options": ["إدراج ← نص ← تذييل", "عرض ← فارز الشرائح ← حذف", "تصميم <code>Design</code> ← تخصيص <code>Customize</code> ← تنسيق الخلفية <code>Background Format</code> ← اختيار اللون من تعبئة ← تطبيق على الكل", "الشريط الرئيسي ← لصق"], "q": "ما خطوات تغيير لون خلفية كل الشرائح دفعة واحدة؟", "topic": "الرأس والتذييل والسمات"}, {"answer": 3, "explain": "طريقة العرض عادي هي طريقة العرض الافتراضية في البرنامج، وليست فارز الشرائح كما ورد خطأً في تدريب الكتاب.", "options": ["فارز الشرائح <code>Slide Sorter</code>", "صفحة الملاحظات <code>Notes Page</code>", "عرض الشرائح من البداية", "عادي <code>Normal View</code>"], "q": "ما طريقة العرض الافتراضية في باوربوينت؟", "topic": "طرق العرض"}, {"answer": 0, "explain": "فارز الشرائح يتيح مشاهدة الشرائح بحجم أصغر للتحقق من التخطيط والانتقالات والحركات، ونقل الشرائح لتغيير ترتيبها وحذفها بتحديدها والضغط على Delete.", "options": ["فارز الشرائح <code>Slide Sorter</code> لمشاهدتها بحجم أصغر", "صفحة الملاحظات", "أفكار تصميمية", "الرأس والتذييل"], "q": "تريد التحقق من تخطيط الشرائح وانتقالاتها وحركاتها وإعادة ترتيبها وحذف بعضها بسرعة. أي طريقة عرض تناسبك؟", "topic": "طرق العرض"}, {"answer": 1, "explain": "لمعاينة العرض اضغط F5، ولإيقافه في أي وقت اضغط Esc، واستخدم الفأرة أو مفاتيح الأسهم للتنقل بين الشرائح.", "options": ["الإيقاف بـ F2 والتنقل بالمسافة فقط", "الإيقاف بـ Esc، والتنقل بالفأرة أو مفاتيح الأسهم", "الإيقاف بـ Delete والتنقل بعجلة الفأرة فقط", "لا يمكن إيقاف العرض قبل نهايته"], "q": "أثناء معاينة العرض بـ F5 أردت إيقافه، وبعدها التنقل بين الشرائح. ما الصحيح؟", "topic": "طرق العرض"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

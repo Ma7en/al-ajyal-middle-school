@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | الروبوتات الافتراضية</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: الروبوتات الافتراضية</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 3, "explain": "الواقع الافتراضي محاكاة مشابهة للعالم الحقيقي تُقدَّم للمستخدم ببيئة اصطناعية تجعله يعتقد أنها حقيقية.", "options": ["نوع من الروبوتات المعدنية التي تُشترى جاهزة", "شبكة تربط أجهزة الحاسب في المدرسة", "لعبة إلكترونية لا علاقة لها بالواقع", "محاكاة مشابهة للعالم الحقيقي ببيئة اصطناعية تُنشأ ببرامج الحاسب"], "q": "ما المقصود بالواقع الافتراضي كما عرّفه الدرس؟", "topic": "الواقع الافتراضي والمحاكاة"}, {"answer": 0, "explain": "عند غياب المعدات يمكن الاستعانة ببرامج حاسوبية لإنشاء الروبوتات الافتراضية وبرمجتها ومحاكاتها.", "options": ["استخدام برامج حاسوبية لإنشاء روبوتات افتراضية وبرمجتها ومحاكاتها", "شراء روبوت غالٍ على حسابه", "الاكتفاء بقراءة الكتاب دون تطبيق", "تأجيل تعلم الروبوتات نهائيًا"], "q": "طالب لا تتوفر في مدرسته معدات روبوتية. ما الحل الذي يقترحه الدرس؟", "topic": "الواقع الافتراضي والمحاكاة"}, {"answer": 1, "explain": "من مزاياها قلة التكلفة لأن معظم برامجها مجانية، لا غلاء البرامج.", "options": ["توفر طريقة سريعة لتشخيص الأخطاء وتصحيحها", "تتطلب إنفاق مبالغ كبيرة لأن برامجها غالية", "تناسب أنماط التعلم المختلفة للطلبة", "تغني عن المعدات التي قد تتعرض للتلف"], "q": "أي مما يلي ليس من مزايا الروبوتات الافتراضية؟", "topic": "الواقع الافتراضي والمحاكاة"}, {"answer": 0, "explain": "ذكر الدرس أن المحاكاة الروبوتية وسيلة مهمة للتعرف على مفاهيم علمية مختلفة كالحركة والقوة.", "options": ["صحيحة", "خطأ"], "q": "المحاكاة الروبوتية وسيلة مهمة للتعرف على مفاهيم علمية مثل الحركة والقوة وتأثيرها في التحكم بالروبوتات.", "topic": "الواقع الافتراضي والمحاكاة"}, {"answer": 1, "explain": "العكس: يناسب أنماط التعلم المختلفة، ويوفر طريقة سريعة لتشخيص الأخطاء وتصحيحها.", "options": ["صحيحة", "خطأ"], "q": "الروبوت الافتراضي يناسب أسلوب تعلم واحدًا فقط، ولا يمكن تشخيص الخطأ وتصحيحه بسرعة عند استخدامه.", "topic": "الواقع الافتراضي والمحاكاة"}, {"answer": 0, "explain": "الروبوت مجهز سابقًا بعجلات للحركة وعدة مستشعرات مدمجة تمكّنه من التفاعل مع بيئته، ويحتوي قلمًا لرسم خطوط وأشكال.", "options": ["مجهز بعجلات للحركة وعدة مستشعرات مدمجة وقلم للرسم", "يعمل دون أي مستشعرات", "لا يتحرك إلا بالدفع اليدوي", "يرسم فقط ولا يتحرك"], "q": "ما الذي يميز روبوت فيكس كود في آر الافتراضي الذي ستستخدمه في مشاريعك؟", "topic": "روبوت VEXcode VR ومستشعراته"}, {"answer": 0, "explain": "الجيروسكوب مستشعر يُستخدم للقياس والحفاظ على الاتجاه والسرعة والزاوية.", "options": ["القياس والحفاظ على الاتجاه والسرعة والزاوية", "تغيير لون قلم الروبوت", "عرض الرسائل في نافذة المراقبة", "التقاط الأقراص المغناطيسية"], "q": "ما وظيفة مستشعر الجيرسكوب في الروبوت؟", "topic": "روبوت VEXcode VR ومستشعراته"}, {"answer": 1, "explain": "قطر العجلات 50 مليمترًا كما في مخطط الروبوت بالدرس.", "options": ["100 مليمتر", "50 مليمترًا", "200 مليمتر", "20 مليمترًا"], "q": "كم يبلغ قطر عجلات روبوت VEXcode VR الافتراضي؟", "topic": "روبوت VEXcode VR ومستشعراته"}, {"answer": 3, "explain": "المستشعرات المذكورة: الرؤية الأمامي والسفلي، الجيرسكوب، الاصطدام الأيمن والأيسر، والكهرومغناطيسي؛ لا مستشعر حرارة غرفة.", "options": ["مستشعر الرؤية الأمامي", "مستشعر الاصطدام الأيمن والأيسر", "مستشعر الرؤية السفلي", "مستشعر قياس درجة حرارة الغرفة"], "q": "أي مستشعر مما يلي لا يوجد في روبوت VEXcode VR؟", "topic": "روبوت VEXcode VR ومستشعراته"}, {"answer": 0, "explain": "هذه معلومة وردت في فقرة «هل تعلم» بالدرس.", "options": ["صحيحة", "خطأ"], "q": "يمكن للروبوت استخدام المستشعر الكهرومغناطيسي ليتفاعل مع كائنات اللعبة في التحديات المختلفة.", "topic": "روبوت VEXcode VR ومستشعراته"}, {"answer": 1, "explain": "هي منصة قائمة على اللبنات ومدعومة من سكراتش، تسحب فيها اللبنات إلى مساحة العمل وتوصّلها معًا.", "options": ["برنامج جداول بيانات", "منصة برمجية قائمة على اللبنات البرمجية ومدعومة من سكراتش لبرمجة الروبوت الافتراضي", "برنامج لتحرير الصور", "متصفح إنترنت"], "q": "ما منصة فيكس كود في آر <code>VEXcode VR</code>؟", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 0, "explain": "يفتح VEXcode VR الملفات بامتداد vrblocks فقط، ونقطة الحفظ الافتراضية مجلد التنزيلات.", "options": ["<code>.vrblocks</code>", "<code>.pptx</code>", "<code>.mp3</code>", "<code>.docx</code>"], "q": "ما امتداد الملفات التي يفتحها <code>VEXcode VR</code> من مشاريعك الحالية؟", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 1, "explain": "زر افتح الملعب يحمّل نافذة المحاكاة (ساحة اللعب) لتجربة الروبوت.", "options": ["يغيّر لغة الواجهة", "يحمّل نافذة المحاكاة التي تمكّنك من تجربة الروبوت", "يغلق البرنامج", "يحذف المشروع"], "q": "ماذا يفعل زر «افتح الملعب» <code>Open Playground</code> في شريط الأدوات؟", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 2, "explain": "الكاميرا العلوية هي الوضع الافتراضي، وتعرض خريطة ساحة اللعب كاملة من الأعلى.", "options": ["كاميرا التتبع", "كاميرا السائق", "الكاميرا العلوية <code>Top Camera</code>", "كاميرا الشخص الأول"], "q": "أي طريقة عرض للكاميرا هي الوضع الافتراضي عند فتح نافذة ساحة اللعب؟", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 2, "explain": "كاميرا الشخص الأول (كاميرا السائق) تعرض الساحة وكأن سائقًا يقود الروبوت من داخله.", "options": ["كاميرا التتبع", "لا توجد كاميرا كهذه", "كاميرا الشخص الأول <code>First Person Camera</code>", "الكاميرا العلوية"], "q": "طالب يريد أن يرى ساحة اللعب وكأن سائقًا يقود الروبوت من داخله. أي كاميرا يختار؟", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 0, "explain": "لوحة التحكم تتيح الوصول إلى قيم أجهزة الاستشعار في الوقت الفعلي، وتُفتح بزر التوسيع ثم لوحة التحكم.", "options": ["الضغط على زر التوسيع <code>Expand</code> ثم زر لوحة التحكم <code>Dashboard</code>", "تغيير اسم المشروع", "الضغط على زر إيقاف البرنامج", "إغلاق ساحة اللعب ثم فتحها"], "q": "كيف تفتح لوحة التحكم لساحة اللعب لترى قيم المستشعرات في الوقت الفعلي؟", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 1, "explain": "توجد ثلاث طرق: اللبنات، والمزج بين اللبنات ومعاينة بايثون بمستعرض البرمجة، والبرمجة النصية ببايثون.", "options": ["صحيحة", "خطأ"], "q": "يمكن البرمجة في منصة فيكس كود في آر باللبنات فقط، ولا توجد واجهة بايثون نصية.", "topic": "بيئة البرمجة وواجهتها"}, {"answer": 3, "explain": "فئة نظام الدفع Drivetrain تتحكم في حركة الروبوت، وتشبه فئة الحركة في سكراتش.", "options": ["التعليقات <code>Comments</code>", "المتغيرات <code>Variables</code>", "العمليات <code>Operators</code>", "نظام الدفع <code>Drivetrain</code>"], "q": "أي فئة تتحكم في حركة الروبوت في ساحة اللعب؟", "topic": "فئات اللبنات البرمجية"}, {"answer": 3, "explain": "فئة الاستشعار Sensing تُستخدم لقراءة قيم مستشعرات الروبوت.", "options": ["الأحداث <code>Events</code>", "المغناطيس <code>Magnet</code>", "العرض <code>Looks</code>", "الاستشعار <code>Sensing</code>"], "q": "أي فئة تُستخدم لقراءة قيم مستشعرات الروبوت؟", "topic": "فئات اللبنات البرمجية"}, {"answer": 2, "explain": "فئة المغناطيس تُستخدم لالتقاط الأقراص في ساحات لعب معينة.", "options": ["إضافة التعليقات", "التحكم في سير المقطع البرمجي", "التقاط الأقراص في ساحات لعب معينة", "إنشاء متغيرات جديدة"], "q": "ما وظيفة فئة المغناطيس <code>Magnet</code>؟", "topic": "فئات اللبنات البرمجية"}, {"answer": 2, "explain": "تُربط اللبنات ببعضها وتُنفَّذ وفق ترتيبها، وعند التشغيل تُنفَّذ اللبنات المتصلة فقط.", "options": ["تُنفَّذ اللبنات المنفصلة أولًا", "لا يهم ترتيب اللبنات", "تُنفَّذ اللبنات المتصلة ببعضها وفق ترتيبها", "تُنفَّذ كل اللبنات في وقت واحد"], "q": "ماذا يعني مفهوم «تسلسل العمليات»؟", "topic": "فئات اللبنات البرمجية"}, {"answer": 0, "explain": "مربعان × 200 مليمتر = 400 مليمتر، وهي القيمة المضبوطة في لبنة تحرك.", "options": ["400 مليمتر", "600 مليمتر", "100 مليمتر", "200 مليمتر"], "q": "في مثال الدرس، يتحرك الروبوت مربعين للأمام في ساحة «شبكة خريطة» التي ضلع مربعها 200 مليمتر. كم المسافة الإجمالية؟", "topic": "تحريك الروبوت وبناء المربع"}, {"answer": 3, "explain": "المربع 4 أضلاع و4 زوايا قائمة؛ تنشئ ضلعًا وزاوية ثم تكرر الخطوات 3 مرات أخرى.", "options": ["4 مرات أخرى", "مرة واحدة", "مرتين", "3 مرات أخرى"], "q": "لرسم مربع 3×3 كما في الدرس، أنشأت ضلعًا وزاوية ثم كررت اللبنات. كم مرة تكررها بعد المرة الأولى؟", "topic": "تحريك الروبوت وبناء المربع"}, {"answer": 1, "explain": "السرعة الافتراضية 50%، وتقبل لبنتا سرعة القيادة والانعطاف قيمًا بين 0% و100%.", "options": ["75%، والمدى 10-90%", "50%، والمدى 0% إلى 100%", "100%، والمدى 0-50%", "20%، والمدى 0-100%"], "q": "إذا لم تعدّل سرعة الروبوت عند إنشائه، فكم تكون افتراضيًا؟ وما مدى قيم لبنتي السرعة؟", "topic": "تحريك الروبوت وبناء المربع"}, {"answer": 1, "explain": "ضلع المربع في شبكة الخريطة 200 مليمتر، فـ5 مربعات = 1000 مليمتر للأمام ومثلها للخلف.", "options": ["2000 مليمتر", "1000 مليمتر", "500 مليمتر", "250 مليمترًا"], "q": "في تدريب الدرس: يتحرك الروبوت للأمام 5 مربعات ثم ينعطف يسارًا 90 درجة ثم يرجع للخلف 5 مربعات، بسرعة حركة 20% وانعطاف 50%. كم مليمترًا يقطع في كل اتجاه؟", "topic": "تحريك الروبوت وبناء المربع"}, {"answer": 2, "explain": "الحفظ من قائمة ملف باختيار حفظ في الجهاز، وتغيير الاسم من شريط الأدوات عبر اسم المشروع وزر إعادة التسمية Rename.", "options": ["الحفظ تلقائي في ساحة اللعب", "الحفظ من شريط الأدوات، والتسمية من قائمة ملف", "الحفظ من قائمة ملف «حفظ في الجهاز» فيُنزَّل في التنزيلات، والتسمية من شريط الأدوات بالضغط على اسم المشروع ثم إعادة التسمية", "لا يمكن حفظ المشروع"], "q": "كيف تحفظ مشروعك في <code>VEXcode VR</code> وكيف تغيّر اسمه؟", "topic": "تحريك الروبوت وبناء المربع"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | المخططات البيانية ونصائح لعرض متميز</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: المخططات البيانية ونصائح لعرض متميز</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 0, "explain": "من نافذة اختيار رسم SmartArt اختر فئة قائمة ثم قائمة مربعات عمودية، واضغط كل مربع واكتب فئات القائمة كالطلبة والمعلمين وطاقم الإدارة.", "options": ["قائمة مربعات عمودية <code>Vertical Box List</code> من فئة قائمة <code>List</code> في SmartArt", "مخطط خطي", "مخطط دائري", "جدول بيانات Excel"], "q": "في خطة عمل «مقصف بمدرستنا» أراد الكتاب عرض فئات العملاء المحتملين (الطلبة والمعلمين وطاقم الإدارة). ما الرسم الذي اختاره؟", "topic": "رسم SmartArt"}, {"answer": 1, "explain": "اضغط الشريحة، ثم من إدراج ومن مجموعة رسومات توضيحية اضغط SmartArt فتظهر نافذة الاختيار.", "options": ["علامة تبويب حركات، مجموعة التوقيت", "علامة تبويب إدراج <code>Insert</code>، مجموعة رسومات توضيحية <code>Illustrations</code>، ثم SmartArt", "قائمة عرض", "نافذة الرأس والتذييل"], "q": "من أين تُدرج رسم SmartArt؟", "topic": "رسم SmartArt"}, {"answer": 2, "explain": "إذا لم تعرف الرسم المناسب فابحث في نافذة الاختيار حيث يوجد وصف تفصيلي لكل SmartArt.", "options": ["زر المعاينة", "شريط تمرير التكبير", "وصف تفصيلي لكل رسم SmartArt تبحث فيه", "قسم الملاحظات"], "q": "لا تعرف أي رسم SmartArt يناسب معلوماتك. ما الذي يساعدك داخل نافذة الاختيار؟", "topic": "رسم SmartArt"}, {"answer": 1, "explain": "لكل رسم غرضه؛ فالقائمة للعناصر المتتابعة والهرمي للتدرج والدورة للعمليات المتكررة، واختيار النوع الخاطئ يربك الجمهور.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: يمكن استخدام أي نوع من رسومات SmartArt لتقديم أي نوع من المعلومات.", "topic": "رسم SmartArt"}, {"answer": 3, "explain": "يمكنك استخدام علامتي تبويب تصميم SmartArt وتنسيق أسفل شريط أدوات SmartArt لتنسيق الرسم.", "options": ["إدراج وعرض", "حركات وانتقالات", "ملف ومساعدة", "تصميم SmartArt <code>SmartArt Design</code> وتنسيق <code>Format</code> أسفل شريط أدوات SmartArt"], "q": "من أي علامتي تبويب تنسّق رسم SmartArt ليبدو جميلًا وملائمًا لذوقك؟", "topic": "تحرير SmartArt"}, {"answer": 0, "explain": "لإضافة أشكال اضغط السهم بجوار إضافة شكل، ولتغيير الترتيب استخدم زري التحريك لأعلى ولأسفل.", "options": ["إضافة شكل <code>Add Shape</code>، وزرا التحريك لأعلى <code>Move Up</code> ولأسفل <code>Move Down</code>", "اقتطاع الصوت وتكراره", "تطبيق على الكل ومعاينة", "حذف وفارز الشرائح"], "q": "تحتاج شكلًا إضافيًا في رسم SmartArt، وتريد تغيير ترتيب عنصر. ما الأداتان؟", "topic": "تحرير SmartArt"}, {"answer": 1, "explain": "جرّب تغيير الألوان والأنماط لجعل الرسم حيويًا، لكن حافظ على البساطة والوضوح لأن كثرة الألوان والأنماط قد تكون مربكة أحيانًا.", "options": ["باستخدام كل الألوان والأنماط معًا", "بزر تغيير الألوان <code>Change Colors</code> وأنماط SmartArt مع الحفاظ على البساطة والوضوح", "بحذف النصوص منه", "بتكبيره حتى يغطي الشريحة كلها"], "q": "كيف تجعل رسم SmartArt أكثر حيوية دون إرباك الجمهور؟", "topic": "تحرير SmartArt"}, {"answer": 2, "explain": "لحذف شكل اضغط عليه ثم Delete، ولتغيير الحجم اضغط حد الرسم واسحب مقابض تغيير الحجم للداخل أو للخارج.", "options": ["حذف الشريحة كلها", "الضغط على Esc مرتين", "تحديد الشكل ثم Delete، وسحب مقابض تغيير الحجم بعد الضغط على حد الرسم", "من نافذة الرأس والتذييل"], "q": "كيف تحذف شكلًا واحدًا من رسم SmartArt وتغيّر حجم الرسم كله؟", "topic": "تحرير SmartArt"}, {"answer": 3, "explain": "المخطط البياني تمثيل رسومي لمجموعة من الأرقام، ويمكنك تحويل بيانات جدول رقمي إلى مخطط مصور يسهل قراءته.", "options": ["قائمة مربعات عمودية", "تأثير انتقالي بين الشرائح", "قسم ملاحظات قابل للطباعة", "تمثيل رسومي لمجموعة من الأرقام يحوّل بيانات جدول رقمي إلى صورة تسهل قراءتها"], "q": "ما المخطط البياني؟", "topic": "المخططات البيانية"}, {"answer": 0, "explain": "ستُفتح ورقة عمل Excel بجدول محدد سابقًا، غيّره وفق معلوماتك، وعند إغلاق نافذة جدول البيانات يبقى المخطط ظاهرًا على الشريحة.", "options": ["تُفتح ورقة عمل Excel بجدول محدد سابقًا تغيّره وفق المعلومات التي تريد تضمينها", "يُحذف العرض", "يبدأ عرض الشرائح تلقائيًا", "تظهر نافذة الرأس والتذييل"], "q": "بعد اختيار مخطط خطي <code>Line</code> من نافذة إدراج مخطط والضغط على موافق، ماذا يحدث؟", "topic": "المخططات البيانية"}, {"answer": 1, "explain": "لإضافة معلومات جديدة اضغط بزر الفأرة الأيمن واضغط تحرير البيانات، وستظهر ورقة العمل مرة أخرى؛ ويمكنك إضافة الصفوف والأعمدة والعمليات الحسابية.", "options": ["احذف المخطط وأعد إدراجه من الصفر حتمًا", "اضغط بزر الفأرة الأيمن واختر تحرير البيانات <code>Edit Data</code> فتظهر ورقة العمل مرة أخرى", "اضغط F5", "من جزء أفكار تصميمية"], "q": "أدرجت مخططًا ثم احتجت إضافة بيانات جديدة إليه. كيف تعود إلى جدول البيانات؟", "topic": "المخططات البيانية"}, {"answer": 1, "explain": "يمكن تخصيصهما؛ فلمخطط تستخدم علامة تبويب تصميم لتغيير النمط واللون كما في Excel، ولرسم SmartArt علامتا التصميم والتنسيق.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: لا يمكن تخصيص رسم SmartArt أو مخطط بياني بعد إدراجه.", "topic": "المخططات البيانية"}, {"answer": 2, "explain": "في خيارات المحور كتب الحد الأدنى 100 والحد الأقصى 65000 والوحدة الكبرى 5000، ثم أغلق النافذة فتغير مقياس المحور الرأسي.", "options": ["25", "500", "5000", "65000"], "q": "في مثال الكتاب غيّر مقياس المحور الرأسي Y: الحد الأدنى 100 والحد الأقصى 65000. ما قيمة الوحدة الكبرى <code>Major Unit</code>؟", "topic": "المخططات البيانية"}, {"answer": 3, "explain": "إذا ضغطت ضغطًا مزدوجًا على عنصر داخل المخطط ظهرت نافذة التنسيق الخاصة بالعنصر المحدد، كتنسيق المحور Format Axis.", "options": ["بالضغط على Esc", "من شريط تمرير التكبير", "بحذف العنصر", "بالضغط ضغطًا مزدوجًا على العنصر فتظهر نافذة التنسيق الخاصة به"], "q": "كيف تفتح نافذة تنسيق عنصر داخل المخطط مثل المحور الرأسي؟", "topic": "المخططات البيانية"}, {"answer": 0, "explain": "إجمالي الفأرة 714 وهو الأعلى، والشاشة 295 وهو الأدنى، والهدف من الرسم إظهار الصنف الأكثر والأقل مبيعًا وكتابة الأصناف بالترتيب الصحيح.", "options": ["الأكثر الفأرة والأقل الشاشة", "الأكثر الشاشة والأقل الفأرة", "الأكثر الطابعة والأقل لوحة المفاتيح", "كلها متساوية"], "q": "في تدريب مبيعات شركة مكونات الحاسب (فأرة 714، لوحة مفاتيح 458، طابعة 390، شاشة 295)، ما الصنف الأكثر والأقل مبيعًا الذي يجب إظهاره في SmartArt؟", "topic": "المخططات البيانية"}, {"answer": 1, "explain": "العرض الطويل يُشعر الجمهور بالملل والقصير يعطي انطباعًا بنقص المعرفة، والجيد أن تكون المدة بين 15 و20 دقيقة.", "options": ["5 دقائق فقط", "بين 15 و20 دقيقة", "ساعة كاملة", "لا أهمية للمدة"], "q": "ما مدة العرض التقديمي الجيدة التي ينصح بها الكتاب؟", "topic": "نصائح لعرض متميز"}, {"answer": 2, "explain": "ادرس موضوعك جيدًا وحدد هدفك بدقة و5-6 مفاهيم رئيسة تريد إيصالها لجمهورك قبل أن تبدأ في إنشاء العرض.", "options": ["مفهوم واحد فقط", "20 مفهومًا", "5-6 مفاهيم رئيسة بعد دراسة الموضوع جيدًا وتحديد الهدف بدقة", "لا حاجة لتحديد مفاهيم"], "q": "قبل إنشاء العرض، كم مفهومًا رئيسًا ينصح الكتاب بتحديده لإيصاله للجمهور؟", "topic": "نصائح لعرض متميز"}, {"answer": 3, "explain": "وضع الجمهور وخلفياتهم في الاعتبار يساعدك على تحديد المحتوى وطريقة التوصيل، وهدفك إثارة إعجابهم بعمق معرفتك بدل إبهارهم بمعلومات لا صلة لها.", "options": ["احفظ أسماء الحضور", "اعرض أكبر قدر من المعلومات مهما كانت", "تجنب النظر إلى الجمهور", "راعِ خلفيات الجمهور لتحديد المحتوى وطريقة التوصيل، وأبهرهم بعمق معرفتك لا بمعلومات لا صلة لها بالموضوع"], "q": "ما معنى «اعرف جمهورك» في نصائح الكتاب؟", "topic": "نصائح لعرض متميز"}, {"answer": 0, "explain": "القاعة الكبيرة تعني جمهورًا أكثر وقد تحتاج ميكروفونًا ومكبرات صوت؛ تحقق من المعدات قبل البدء واستعن بزملائك للتأكد أن من في الخلف يسمعك.", "options": ["قد تحتاج معدات إضافية كالميكروفون ومكبرات الصوت، والتحقق من المعدات ومكان جهاز العرض ووقوفك بحيث يراك ويسمعك الجميع", "لا شيء يتغير", "تقصير العرض إلى دقيقتين", "إلغاء الصور"], "q": "ستقدم في قاعة كبيرة بدل الفصل الدراسي. ما الذي يلزمك التحقق منه؟", "topic": "نصائح لعرض متميز"}, {"answer": 1, "explain": "ينصح الكتاب بعكس ذلك: تجنب المبالغة في التحليل وكثرة النصوص، ويمكن أن يقتصر محتوى الشريحة على بضعة أسطر وصورة أو صورتين.", "options": ["البحث في مصادر مختلفة كالكتب والإنترنت وعدم الاعتماد على مصدر واحد", "حشو كل شريحة بأكبر قدر من النصوص حتى يقرأها الجمهور", "تنظيم الموضوع في 3 أو 4 نقاط فرعية وعدم إزدحام الشرائح بالنصوص والصور", "تلخيص النقاط الرئيسة في جملة واحدة في نهاية العرض وإنهاؤه بطريقة إيجابية"], "q": "أي مما يلي مختلف عن المجموعة من حيث كونه من نصائح تحضير العرض في الكتاب؟", "topic": "نصائح لعرض متميز"}, {"answer": 2, "explain": "الأزرق الفاتح مثلًا أسهل قراءة من الأصفر الفاقع، واستخدم درجات اللون الواحد؛ فالمجموعة الكبيرة والمتنوعة من الألوان ترهق عيون الجمهور.", "options": ["استخدم الأحمر والأزرق والأخضر والبنفسجي معًا في شريحة واحدة", "اللون لا يؤثر في القراءة", "تجنب الألوان الفاقعة كالأصفر الفاقع، واستخدم درجات اللون الواحد بدلًا من عدة ألوان", "غيّر لون كل كلمة"], "q": "ما نصيحة الكتاب في ألوان العرض؟", "topic": "نصائح لعرض متميز"}, {"answer": 3, "explain": "تسهم التأثيرات في الحفاظ على تركيز الجمهور برؤية الموضوعات تظهر واحدًا بعد الآخر، دون مبالغة لأن كثرتها تشتت الجمهور.", "options": ["لأنها تزيد حجم الملف فقط", "لأنها ممنوعة في العروض", "لأنها تخفي النصوص", "لأنها تحافظ على تركيز الجمهور بظهور الموضوعات واحدًا تلو الآخر، لكن كثرتها تشتتهم وتصرف اهتمامهم عن المحتوى"], "q": "لماذا تستخدم التأثيرات الانتقالية والحركية دون إفراط؟", "topic": "نصائح لعرض متميز"}, {"answer": 1, "explain": "كلا العبارتين خطأ في تدريب الكتاب: كثرة النص تزحم الشرائح، وطلب آراء الأصدقاء وعدم الخوف من النقد يساعدك على التحسن ويعزز ثقتك.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: كلما زاد حجم النص في العرض التقديمي كان أكثر إمتاعًا للجمهور، ولا يجب أخذ آراء الآخرين وانتقاداتهم بعين الاعتبار.", "topic": "نصائح لعرض متميز"}, {"answer": 0, "explain": "تدرب على تقديم موضوعك بالملاحظات أو دونها لتجد النقطة إذا فقدتها، وتحدث بصوت واضح ومرتفع وبنبرات متنوعة، وتدرب أمام أصدقائك واطلب آراءهم.", "options": ["التدرب جيدًا بالملاحظات أو دونها، والتحدث بصوت واضح مرتفع وبنبرات متنوعة، والعرض أمام الأصدقاء وطلب آرائهم", "حفظ النص حرفيًا دون فهم", "عدم التدرب حتى يبدو العرض عفويًا", "قراءة الشرائح بصوت منخفض"], "q": "ما أفضل طريقة للتدرب على إلقاء العرض كما ينصح الكتاب؟", "topic": "نصائح لعرض متميز"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

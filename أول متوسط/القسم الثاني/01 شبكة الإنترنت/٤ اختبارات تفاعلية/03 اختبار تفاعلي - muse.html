@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | شبكة الإنترنت</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: شبكة الإنترنت</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "الإنترنت شبكة عالمية من ملايين الحواسيب المتصلة، وتربط بين الشبكات الخاصة والعامة والحكومية والأكاديمية.", "options": ["برنامج لتشغيل مقاطع الفيديو على الحاسب", "موقع إلكتروني واحد يضم كل صفحات العالم", "شبكة عالمية تتكون من ملايين الحواسيب التي تتبادل المعلومات", "شبكة داخل مدرسة واحدة تربط أجهزة المعمل فقط"], "q": "ما التعريف الأدق لشبكة الإنترنت كما ورد في الدرس؟", "topic": "مفهوم الإنترنت والاتصال به"}, {"answer": 2, "explain": "يلزمك جهاز قادر على الاتصال وخط أو كابل وموجّه يصلك بمزود الخدمة، أما الطابعة فليست شرطًا للاتصال.", "options": ["الموجّه <code>Router</code> الذي يربط الحاسب بمزود الخدمة", "خط هاتف أو كابل متصل بمزود خدمة الإنترنت", "طابعة ملونة لطباعة صفحات المواقع", "جهاز حاسب يمكنه الاتصال بالشبكة سلكيًا أو لاسلكيًا"], "q": "أي مما يأتي لا تحتاج إليه للاتصال بالإنترنت بحسب الدرس؟", "topic": "مفهوم الإنترنت والاتصال به"}, {"answer": 3, "explain": "<code>ISP</code> هو شركة الاتصالات التي تتيح لك الاتصال بالإنترنت، بينما الموجّه <code>Router</code> هو الجهاز الذي يربط حاسبك بهذه الشركة.", "options": ["المتصفح الذي تفتح به صفحات المواقع", "عنوان الموقع الذي تكتبه في شريط العناوين", "الجهاز الذي يربط حاسبك بخط الهاتف في المنزل", "شركة الاتصالات التي توفر لك إمكانية الاتصال بالإنترنت"], "q": "ما المقصود بمزود خدمة الإنترنت <code>ISP</code>؟", "topic": "مفهوم الإنترنت والاتصال به"}, {"answer": 0, "explain": "يمكن توصيل الحاسب والهاتف الذكي والتلفاز الذكي وحتى السيارة وبعض الأجهزة الإلكترونية بالإنترنت.", "options": ["الهاتف الذكي والتلفاز الذكي والسيارة", "الكرسي والمكتب والدفتر الورقي", "المصباح والباب والنافذة", "الحاسب والثلاجة العادية والمروحة"], "q": "أي مجموعة كلها أجهزة يمكن توصيلها بالإنترنت كما ذكر الدرس؟", "topic": "مفهوم الإنترنت والاتصال به"}, {"answer": 0, "explain": "هذا هو وصف الدرس للإنترنت: أكبر شبكة، تجمع أنواعًا مختلفة من الشبكات حول العالم.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: الإنترنت أكبر شبكة حاسب، وتربط بين الشبكات الخاصة والعامة والحكومية والأكاديمية.", "topic": "مفهوم الإنترنت والاتصال به"}, {"answer": 1, "explain": "امتداد المجال يدل على فئة استخدام الموقع، و<code>.com</code> للفئات التجارية.", "options": ["اختصار الشبكة العنكبوتية العالمية", "امتداد المجال ويشير إلى فئة استخدام الموقع، وهو خاص بالفئات التجارية", "اسم محرك البحث", "بروتوكول نقل النص التشعبي الآمن"], "q": "في العنوان <code>https://www.bing.com</code>، ماذا يمثل الجزء <code>.com</code>؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 2, "explain": "<code>.gov</code> للمواقع الحكومية، ويليه ما يشير إلى الدولة، والمواقع السعودية تستخدم <code>.sa</code>.", "options": ["كلاهما جزء من اسم محرك البحث", "<code>.gov</code> للتجارة و<code>.sa</code> للبحث", "<code>.gov</code> للمواقع الحكومية و<code>.sa</code> تشير إلى الدولة (السعودية)", "<code>.gov</code> للتعليم و<code>.sa</code> لاسم الوزارة"], "q": "موقع وزارة التعليم <code>www.moe.gov.sa</code>؛ ماذا يدل عليه الامتداد <code>.gov</code> واللاحقة <code>.sa</code>؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 1, "explain": "الامتداد <code>.edu</code> يستخدم لمواقع المؤسسات التعليمية.", "options": ["<code>.com</code>", "<code>.edu</code>", "<code>.org</code>", "<code>.gov</code>"], "q": "أي امتداد تتوقع أن تجده في موقع مؤسسة تعليمية مثل <code>www.ien.edu.sa</code>؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 2, "explain": "<code>www</code> اختصار <code>World Wide Web</code>، وتشير إلى أن الخادم يوفر المعلومات بتنسيق معين عبر متصفحات المواقع.", "options": ["العنوان الرقمي لجهاز الإنترنت", "بروتوكول نقل النص التشعبي الآمن", "اختصار عبارة «الشبكة العنكبوتية العالمية» <code>World Wide Web</code>", "اسم شركة الاتصالات المزودة للخدمة"], "q": "ماذا تعني الحروف <code>www</code> في أسماء المواقع الإلكترونية؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 0, "explain": "<code>http</code> بروتوكول نقل النص التشعبي و<code>https</code> نسخته الآمنة، وهما بروتوكولا اتصال بين المتصفح والخوادم.", "options": ["بروتوكولا اتصال يساعدان متصفحات المواقع في التواصل مع الخوادم", "تغيير الصفحة الرئيسية للمتصفح", "تصفية نتائج البحث عن الصور حسب اللون", "حفظ الصور على جهاز الحاسب"], "q": "ما وظيفة بروتوكولي <code>http</code> و<code>https</code>؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 1, "explain": "قد تجد أحيانًا عنوان <code>IP</code> بدل عنوان <code>URL</code>، وهو العنوان الرقمي، وكتابته تفتح الموقع نفسه.", "options": ["تاريخ إنشاء موقع جوجل", "عنوان بروتوكول الإنترنت <code>IP</code>، وهو العنوان الرقمي لجهاز الإنترنت", "رقم هاتف شركة جوجل", "حجم صفحة موقع جوجل بالميجابايت"], "q": "كتبتَ في شريط العناوين الرقم <code>172.217.17.46</code> بدل عنوان <code>URL</code> ففتح متصفحك موقع جوجل. ماذا يمثل هذا الرقم؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 0, "explain": "تتميز عناوين المواقع بعالميتها، فالعنوان نفسه يفتح المحتوى نفسه من أي مكان.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: عناوين المواقع الإلكترونية عالمية، فيمكنك فتح الصفحة نفسها ورؤية المحتوى نفسه بغض النظر عن مكان وجودك.", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 0, "explain": "جاء تيم بيرنرز لي بفكرة شبكة عالمية تصل جميع أجهزة الحاسب ويمكن لأي شخص الوصول إلى معلوماتها.", "options": ["تيم بيرنرز لي", "مدير شركة مايكروسوفت", "مؤسس محرك بحث بينج", "مخترع الهاتف الذكي"], "q": "من صاحب فكرة «الشبكة العالمية» عام 1989 أثناء عمله في المنظمة الأوروبية للأبحاث النووية <code>CERN</code>؟", "topic": "عنوان الموقع وبروتوكولاته"}, {"answer": 2, "explain": "معيار «الجهة المسؤولة» أساسي: معرفة الجهة المسؤولة عن الموقع تتحقق بها من مصداقية المعلومات.", "options": ["لون خلفية الموقع وعدد صوره", "عدد زوار الموقع في اليوم الواحد", "الجهة المسؤولة عن الموقع للتحقق من مصداقية المعلومات", "سرعة تحميل الصفحة الرئيسية فقط"], "q": "طلب منك معلمك جمع معلومات عن مكافحة المخدرات من موقع المديرية العامة لمكافحة المخدرات. ما أول ما تتحقق منه لتقييم المصدر؟", "topic": "تقييم مصادر المعلومات"}, {"answer": 0, "explain": "يتحقق معيار هدف الموقع بتحديد الغرض من المعلومات، ويجب أن يكون واضحًا أيًا كان نوعه.", "options": ["أن يكون الغرض من الموقع واضحًا: إعطاء معلومات أو تدريس أو بيع أو ترفيه أو تقديم خدمات", "تاريخ إنشاء الموقع وآخر تحديث لمعلوماته", "معرفة الجهة المسؤولة عن إدارة الموقع", "مدى صحة الروابط المعروضة في الموقع"], "q": "أي وصف يطابق معيار «هدف الموقع» في تقييم المصادر الإلكترونية؟", "topic": "تقييم مصادر المعلومات"}, {"answer": 0, "explain": "دقة المعلومات تعني مدى دقة وصحة المعلومات المقدمة، ومن المهم أيضًا معرفة صلاحية الروابط المعروضة.", "options": ["صلاحية الروابط المعروضة فيه", "حجم الصور الموجودة في صفحاته", "لون الخط المستخدم في العناوين", "عدد الصفحات التي يضمها الموقع"], "q": "عند تقييم «دقة المعلومات» في موقع ما، ما الذي تنتبه إليه أيضًا بحسب الدرس؟", "topic": "تقييم مصادر المعلومات"}, {"answer": 1, "explain": "الحداثة تُقاس بتاريخ الإنشاء وآخر تحديث، حتى لا تقتبس معلومات قديمة.", "options": ["بمعرفة الجهة المسؤولة عنه", "بمعرفة تاريخ إنشاء الموقع وآخر تحديث للموقع والمعلومات المعروضة فيه", "بوضوح الغرض من الموقع", "بعدد الروابط التي تعمل في الموقع"], "q": "كيف يتحقق معيار «حداثة الموقع»؟", "topic": "تقييم مصادر المعلومات"}, {"answer": 1, "explain": "ليس كل ما يعرض على الإنترنت صحيحًا، لذا تتحرى الدقة وتتأكد من جودة المعلومات وحداثتها قبل اقتباسها.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: كل ما يُعرض على الإنترنت صحيح، فيمكنك اقتباس أي معلومة دون التحقق من جودتها وحداثتها.", "topic": "تقييم مصادر المعلومات"}, {"answer": 3, "explain": "تكتب عنوان الصفحة في شريط العناوين وتضغط <code>Enter</code> لفتحها.", "options": ["الضغط بزر الفأرة الأيمن واختيار حفظ الصورة باسم", "فتح الإعدادات واختيار البدء والصفحة الرئيسية", "كتابة العنوان في مربع بحث الصور ثم الضغط على تصفية", "كتابة العنوان في شريط العناوين ثم الضغط على <code>Enter</code>"], "q": "لفتح صفحة <code>www.ien.edu.sa</code> في مايكروسوفت إيدج <code>Microsoft Edge</code>، ما الخطوة الصحيحة؟", "topic": "المتصفح والصفحة الرئيسية"}, {"answer": 3, "explain": "تفتح الإعدادات والمزيد ثم الإعدادات، ومنها «البدء والصفحة الرئيسية وعلامات التبويب الجديدة» لتفعيل زر الصفحة الرئيسية وإدخال عنوانها.", "options": ["من الضغط بزر الفأرة الأيمن على صورة في الصفحة", "من أيقونة تصفية <code>Filter</code> في نتائج الصور", "من محرك بحث بينج ثم الضغط على فيديوهات", "من زر الإعدادات والمزيد <code>Settings and more</code> ثم الإعدادات <code>Settings</code>"], "q": "رتبتَ في تدريب الكتاب تغيير الصفحة الرئيسية للمتصفح إلى موقع <code>https://www.neom.com/ar-sa</code>. من أين تبدأ في إيدج؟", "topic": "المتصفح والصفحة الرئيسية"}, {"answer": 3, "explain": "الصفحة الرئيسة تصل إليها بسرعة برمزها في شريط الأدوات، ويمكن أيضًا جعلها صفحة بداية البرنامج.", "options": ["يحوّل الموقع إلى محرك بحث", "يمنع فتح أي موقع آخر غيره", "يحفظ صور الموقع تلقائيًا على جهازك", "الوصول إليه بسهولة باستخدام رمز الصفحة الرئيسة في شريط أدوات المتصفح"], "q": "ما فائدة تعيين موقع محدد كصفحة رئيسة لمايكروسوفت إيدج؟", "topic": "المتصفح والصفحة الرئيسية"}, {"answer": 3, "explain": "عوامل التصفية تخصص نتائج الصور وفق حقوق الملكية الفكرية، وخيار الترخيص المذكور يجد الصور التي تقدم تراخيص لإعادة الاستخدام.", "options": ["حفظ الصورة باسم <code>Save image as</code> مباشرة دون معاينة", "زر الصفحة الرئيسية ثم إدخال عنوان موقع جديد", "الضغط على فيديوهات <code>Videos</code> ثم تشغيل <code>Play</code>", "أيقونة تصفية <code>Filter</code> ثم خيار «حرية التعديل والمشاركة والاستخدام التجاري» من تصفية الترخيص <code>License</code>"], "q": "تبحث في بينج <code>Bing</code> عن صور «جدة» لعرض تقديمي وتريد صورًا مجانية الاستخدام تسمح بالتعديل والمشاركة والاستخدام التجاري. ما الأداة والخيار المناسبان؟", "topic": "البحث عن الصور والفيديو والتصفية"}, {"answer": 2, "explain": "حجم الصورة يصنف النتائج إلى صغيرة ومتوسطة وكبيرة، ويفيد لاختيار ما يناسب العروض أو المستندات.", "options": ["اللون <code>Color</code>", "التاريخ <code>Date</code>", "حجم الصورة <code>Image size</code>", "النوع <code>Type</code>"], "q": "أي عامل تصفية تستخدمه إذا أردت صورًا صغيرة الحجم فقط لمستندك، كما في تدريب التنمر الإلكتروني؟", "topic": "البحث عن الصور والفيديو والتصفية"}, {"answer": 0, "explain": "الثلاثة الأولى عوامل تصفية لنتائج البحث، أما حفظ الصورة باسم فهو خطوة لحفظ صورة بعد معاينتها والتأكد أنها مجانية الاستخدام، وليس عامل تصفية.", "options": ["حفظ الصورة باسم <code>Save image as</code>: لحفظ صورة أعجبتك على جهازك", "التاريخ <code>Date</code>: لتصفية المحتوى المحمّل خلال فترة زمنية معينة", "النوع <code>Type</code>: لتحديد الصور أو الرسومات أو القصاصات الفنية", "الترخيص <code>License</code>: للحصول على المحتوى مجاني الاستخدام"], "q": "أي خيار من خيارات التصفية التالية مختلف عن البقية في وظيفته؟", "topic": "البحث عن الصور والفيديو والتصفية"}, {"answer": 1, "explain": "لتنزيل فيديو مفيد تحتاج مساعد تنزيل مقاطع الفيديو، ويُسمح بتنزيل المجاني الاستخدام فقط، وكلما طالت مدة المقطع زاد حجم الملف.", "options": ["تنزيل الفيديو يتم من زر الصفحة الرئيسية في المتصفح", "تحتاج برنامج مساعد تنزيل مقاطع الفيديو <code>Video Download Helper</code>، ولا يسمح إلا بتنزيل مقاطع الفيديو مجانية الاستخدام", "يمكن تنزيل أي فيديو مهما كان مصدره", "كلما قصرت مدة الفيديو زاد حجم ملفه"], "q": "وجدت مقطع فيديو مفيدًا على يوتيوب وأردت تنزيله. ما تنبيه الدرس الصحيح؟", "topic": "البحث عن الصور والفيديو والتصفية"}, {"answer": 1, "explain": "عند نسخ نص من الإنترنت إلى مستندك لا تنسَ الإشارة إلى المصدر الذي نسخت منه.", "options": ["تصفية الصور حسب اللون الأزرق", "الإشارة إلى المصدر الذي نسخت منه المعلومات", "حذف الكلمات المفتاحية من البحث", "تغيير الصفحة الرئيسية للمتصفح"], "q": "في تدريب التنمر الإلكتروني نسختَ نصًا يشرح المقصود به إلى محرر النصوص. ما الذي لا يجب أن تنساه؟", "topic": "البحث عن الصور والفيديو والتصفية"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>

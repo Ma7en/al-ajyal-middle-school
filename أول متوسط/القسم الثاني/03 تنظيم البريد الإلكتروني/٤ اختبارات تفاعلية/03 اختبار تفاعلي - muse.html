@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تفاعلي | تنظيم البريد الإلكتروني</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--teal:#0e9594;--coral:#ff7a59;--yellow:#ffc53d;--bg:#eef4fb;--card:#fff;--text:#1d2b3a;--muted:#5b6b7c;--ok:#1a9e54;--bad:#d64545}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dbeafe,#eef4fb 45%,#fff7e6);color:var(--text);min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),#1b5fa8);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 14px 34px rgba(18,58,109,.28)}
+.hero .pill{display:inline-block;background:var(--yellow);color:#5a3d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.92;font-size:17px}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 8px 24px rgba(18,58,109,.10)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.hero h1{font-size:27px}}
+.mode{border:2px solid #d7e4f2;border-radius:16px;padding:18px;cursor:pointer;text-align:right;background:#f8fbff;font-family:inherit}
+.mode:hover{border-color:var(--teal)}
+.mode.sel{border-color:var(--teal);background:#e6f7f7;box-shadow:0 0 0 3px rgba(14,149,148,.18)}
+.mode b{font-size:20px;color:var(--navy)}
+.mode span{display:block;color:var(--muted);margin-top:6px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;align-items:center}
+.opts label{cursor:pointer;font-size:16px}
+.opts input[type=number]{width:64px;padding:5px;border:1px solid #c4d4e6;border-radius:8px;font-family:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:20px}
+.btn:hover{filter:brightness(1.07)}
+.btn.secondary{background:var(--navy)}
+.btn.ghost{background:#e8eff7;color:var(--navy)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topic{background:#e6f7f7;color:#0b6e6d;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.timer{font-weight:800;color:var(--coral);font-size:19px}
+.progress{height:12px;background:#e2ebf5;border-radius:999px;margin:16px 0 6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:999px;transition:width .35s}
+.qtext{font-size:23px;font-weight:700;line-height:1.8;margin:14px 0 18px;white-space:pre-line}
+.qtext code,.opt code,.explain code{background:#eef2f8;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.opt{display:block;width:100%;text-align:right;background:#f8fbff;border:2px solid #d7e4f2;border-radius:14px;padding:15px 18px;margin:10px 0;font-size:18px;cursor:pointer;font-family:inherit;line-height:1.7}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#eaf2fd}
+.opt.correct{border-color:var(--ok);background:#e7f7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecec}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:17px;display:none}
+.explain.ok{background:#e7f7ee;border:1px solid #b6e4c8}
+.explain.bad{background:#fdecec;border:1px solid #f3c2c2}
+.score{font-size:56px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.score small{font-size:22px;color:var(--muted)}
+.msg{text-align:center;font-size:20px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:11px;border-bottom:1px solid #e2ebf5;text-align:right;font-size:16px}
+th{color:var(--navy)}
+.bar{height:10px;background:#e2ebf5;border-radius:999px;min-width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.review{border:1px solid #f3c2c2;background:#fff8f8;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.9}
+.review b.q{color:var(--navy)}
+.hidden{display:none}
+.foot{text-align:center;color:var(--muted);margin-top:22px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">المهارات الرقمية | أول متوسط | القسم الثاني</span>
+    <h1>اختبار تفاعلي: تنظيم البريد الإلكتروني</h1>
+    <p id="heroSub"></p>
+  </div>
+
+  <div class="card" id="startCard">
+    <b style="font-size:20px;color:var(--navy)">اختر وضع اللعب:</b>
+    <div class="modes">
+      <button class="mode sel" id="modePractice"><b>🎯 وضع التدريب</b><span>تغذية راجعة فورية وشرح بعد كل إجابة، عشان تتعلم وانت بتحل.</span></button>
+      <button class="mode" id="modeTest"><b>🏆 وضع الاختبار</b><span>من غير مساعدة أثناء الحل، وفي النهاية نتيجتك وتحليل أدائك ومراجعة أخطائك.</span></button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optShuffle" checked> خلط الأسئلة</label>
+      <label><input type="checkbox" id="optTimer"> مؤقّت: <input type="number" id="optMinutes" value="15" min="1" max="120"> دقيقة</label>
+    </div>
+    <button class="btn" id="btnStart">ابدأ الآن ▶</button>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="topbar">
+      <span class="topic" id="qTopic"></span>
+      <span id="qCount" style="color:var(--muted);font-weight:700"></span>
+      <span class="timer hidden" id="timerBox">⏱ <span id="timerText"></span></span>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <button class="btn hidden" id="btnNext">التالي ←</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="msg" id="resMsg"></div>
+    <div class="score"><span id="resScore"></span><small id="resTotal"></small></div>
+    <div class="msg" id="resPct" style="color:var(--teal)"></div>
+    <h3 style="color:var(--navy)">تحليل الأداء حسب المحور</h3>
+    <table><thead><tr><th>المحور</th><th>النتيجة</th><th style="width:34%"></th></tr></thead><tbody id="topicRows"></tbody></table>
+    <div id="wrongBox"></div>
+    <button class="btn" id="btnRetry">إعادة المحاولة 🔄</button>
+    <button class="btn ghost" id="btnHome">العودة للبداية</button>
+  </div>
+  <div class="foot">اختبار تفاعلي من إعداد Muse — يعمل دون إنترنت</div>
+</div>
+<script>
+const QUESTIONS = [{"answer": 2, "explain": "جهات الاتصال تحفظ بيانات من تراسلهم فتؤدي مهام البريد بصورة أسرع دون كتابة العناوين كل مرة.", "options": ["تصفية نتائج البحث عن الصور", "تغيير الصفحة الرئيسية للمتصفح", "حفظ معلومات أصدقائك كالاسم والكنية والعنوان ورقم الهاتف وعنوان البريد الإلكتروني لاستخدامها بسرعة", "حذف الرسائل القديمة تلقائيًا"], "q": "ما فائدة جهات الاتصال (دفتر العناوين) في برنامج البريد <code>Mail</code>؟", "topic": "جهات الاتصال"}, {"answer": 3, "explain": "تفتح نافذة جهات الاتصال بالتبديل إلى الأشخاص، تكتب المعلومات، ثم تضغط حفظ.", "options": ["حذف <code>Delete</code> ثم كتابة المعلومات ثم مشاركة", "حفظ <code>Save</code> ثم التبديل إلى الأشخاص ثم كتابة المعلومات", "فتح التقويم ثم حدث جديد ثم حفظ", "التبديل إلى الأشخاص <code>Switch to People</code> من القائمة الجانبية، كتابة معلومات صديقك، ثم حفظ <code>Save</code>"], "q": "ما الترتيب الصحيح لإضافة جهة اتصال جديدة؟", "topic": "جهات الاتصال"}, {"answer": 3, "explain": "للتعديل تضغط تحرير <code>Edit</code> وتغيّر المعلومات، وللحذف تحدد الجهة وتضغط حذف، وللمشاركة تضغط مشاركة.", "options": ["مشاركة <code>Share</code>", "حذف <code>Delete</code>", "إعادة تسمية <code>Rename</code>", "تحرير <code>Edit</code> ثم تغيير المعلومات"], "q": "غيّر زميلك في فريق الروبوتات رقم هاتفه. ما الزر الذي تستخدمه لتعديل جهة اتصاله؟", "topic": "جهات الاتصال"}, {"answer": 1, "explain": "الثلاثة الأولى عمليات على جهات الاتصال، أما التبديل إلى التقويم فينقلك إلى ميزة التقويم لتنظيم المواعيد.", "options": ["حذف <code>Delete</code>: حذف جهة اتصال محددة", "التبديل إلى التقويم <code>Switch to calendar</code>: فتح نافذة التقويم لتنظيم جدولك", "مشاركة <code>Share</code>: مشاركة جهة اتصال مع غيرك", "تحرير <code>Edit</code>: تعديل معلومات جهة اتصال"], "q": "أي زر من أزرار جهات الاتصال مختلف عن البقية في وظيفته؟", "topic": "جهات الاتصال"}, {"answer": 0, "explain": "تحدد جهة الاتصال المراد حذفها ثم تضغط حذف.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: لحذف جهة اتصال تحددها أولًا ثم تضغط حذف <code>Delete</code>.", "topic": "جهات الاتصال"}, {"answer": 2, "explain": "يمكنك إدارة بريدك وجهات اتصالك ومهامك أينما كنت عبر موقع خدمة البريد من المتصفح.", "options": ["لا يمكن قراءة البريد إلا من حاسبك الخاص", "بفتح تطبيق الصور على جهاز صديقك", "من متصفح الإنترنت بالدخول إلى موقع خدمة البريد مثل <code>outlook.live.com</code> وتسجيل الدخول، فكل ما تحتاجه الاتصال بالإنترنت", "بإرسال رسالة إلى نفسك من هاتف صديقك"], "q": "أنت عند صديقك ولا تستخدم حاسبك الخاص وتريد قراءة بريدك. كيف تدخل إليه بحسب الدرس؟", "topic": "البريد من المتصفح وأمانه"}, {"answer": 2, "explain": "على الأجهزة الخارجية كن حذرًا: لا تحفظ بيانات الدخول، وسجّل الخروج من حساب بريدك بعد الانتهاء.", "options": ["حفظ اسم المستخدم وكلمة المرور على الجهاز لتسهيل الدخول لاحقًا، وترك الحساب مفتوحًا", "فتح كل المرفقات من مرسلين مجهولين، ثم إغلاق المتصفح فقط", "تجنب حفظ اسم المستخدم وكلمة المرور على هذه الأجهزة، وتذكر تسجيل الخروج من حسابك", "إرسال كلمة المرور إلى صديقك احتياطًا، وحذف كل الرسائل"], "q": "عند تسجيل الدخول إلى بريدك من جهاز خارجي، ما الاحتياطان اللذان ذكرهما الدرس؟", "topic": "البريد من المتصفح وأمانه"}, {"answer": 0, "explain": "تفتح المتصفح وتدخل عنوان خدمة البريد وتسجل الدخول، ثم تضغط المجلد المطلوب لتشاهد رسائله.", "options": ["فتح المتصفح وإدخال عنوان موقع خدمة البريد، تسجيل الدخول، ثم الضغط على المجلد الذي تريده ومشاهدة الرسائل", "إنشاء مجلد جديد ثم تسجيل الدخول ثم البحث", "الضغط على المجلد ثم فتح المتصفح ثم إدخال العنوان", "تسجيل الخروج ثم فتح المتصفح ثم قراءة الرسائل"], "q": "ما ترتيب خطوات قراءة رسائلك في موقع خدمة البريد الإلكتروني؟", "topic": "البريد من المتصفح وأمانه"}, {"answer": 2, "explain": "مع كثرة الرسائل تنظمها في مجلدات وفق نهج يناسب طبيعتها أو مرسلها أو احتياجاتك المحددة.", "options": ["لأن علبة الوارد لا تقبل أكثر من عشر رسائل", "لأن المجلدات تزيد سرعة الإنترنت", "لأن عدد الرسائل يكبر كلما كبرت جهات اتصالك، فيلزم تجميعها وفق طبيعتها أو مرسلها أو احتياجاتك", "لأن الرسائل تُحذف تلقائيًا بعد أسبوع"], "q": "لماذا تحتاج إلى تنظيم رسائلك في مجلدات بعد استخدام البريد فترة؟", "topic": "تنظيم الرسائل في مجلدات"}, {"answer": 0, "explain": "تنتبه أولًا إن كان هناك أكثر من حساب على جهازك، ثم تنشئ المجلد وتكتب اسمه وتضغط <code>Enter</code>.", "options": ["كل المجلدات <code>All Folders</code> ثم إنشاء مجلد جديد <code>Create new folder</code> ثم كتابة الاسم والضغط على <code>Enter</code>", "الضغط على علم <code>Flag</code> بجانب رسالة من زملائك", "التبديل إلى الأشخاص ثم حفظ <code>Save</code>", "البحث <code>Search</code> ثم كتابة «المشروع» ثم حذف"], "q": "في تدريب مشروع الروبوتات أردت إنشاء مجلد باسم «المشروع» في صندوق الوارد. ما الخطوات الصحيحة؟", "topic": "تنظيم الرسائل في مجلدات"}, {"answer": 0, "explain": "النقل يتم بزر الفأرة الأيمن على الرسالة ثم نقل ثم اختيار المجلد الهدف.", "options": ["تحدد الرسالة وتضغط عليها بزر الفأرة الأيمن، ثم نقل <code>Move</code>، ثم تضغط المجلد الذي تريد نقلها إليه", "تبحث عن كلمة مفتاحية ثم تضغط <code>Enter</code>", "تحذف الرسالة ثم تعيد إرسالها إلى نفسك", "تضيف علمًا أحمر على الرسالة فتنتقل تلقائيًا"], "q": "كيف تنقل رسالة واردة من زميلك عن المشروع إلى مجلد «المشروع»؟", "topic": "تنظيم الرسائل في مجلدات"}, {"answer": 3, "explain": "بالضغط بزر الفأرة الأيمن على المجلد تختار إعادة تسمية لتغيير اسمه أو حذف لحذفه.", "options": ["نقل <code>Move</code> للتغيير، ومشاركة <code>Share</code> للحذف", "بحث <code>Search</code> للتغيير، وعلم <code>Flag</code> للحذف", "تحرير <code>Edit</code> للتغيير، وحفظ <code>Save</code> للحذف", "إعادة تسمية <code>Rename</code> لتغيير الاسم، وحذف <code>Delete</code> لحذف المجلد"], "q": "أردت تغيير اسم مجلد أنشأته، ثم حذفه لاحقًا. ما الخياران الصحيحان من قائمة زر الفأرة الأيمن؟", "topic": "تنظيم الرسائل في مجلدات"}, {"answer": 3, "explain": "تظهر في نتائج البحث الرسائل التي تحتوي كلمة البحث سواء في عنوان الرسالة أو محتواها.", "options": ["ترسل رسالة جديدة إلى مرسلها تسأله عنها", "تغيّر اسم مجلد علبة الوارد", "تحذف كل المجلدات وتبدأ من جديد", "تكتب في مربع البحث كلمة مفتاحية مرتبطة بالرسالة ثم تضغط البحث <code>Search</code> أو <code>Enter</code>"], "q": "نسيت مكان رسالة قديمة وتاريخ استلامها. كيف تعثر عليها؟", "topic": "البحث والعلامة Flag"}, {"answer": 0, "explain": "البحث يجد الكلمة المفتاحية في عنوان الرسالة أو محتواها على حد سواء.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: نتائج البحث في البريد تشمل الرسائل التي تحتوي كلمة البحث في عنوانها أو في محتواها.", "topic": "البحث والعلامة Flag"}, {"answer": 1, "explain": "العلم <code>Flag</code> يميز الرسائل التي تحتاج انتباهًا خاصًا أو تريد الرجوع إليها لاحقًا.", "options": ["إعادة تسمية مجلد علبة الوارد", "إضافة العلامة الحمراء الصغيرة التي تشبه العلم <code>Flag</code> في الجانب الأيمن للرسالة", "حذف الرسالة حتى لا تنساها", "مشاركة جهة اتصال مرسلها"], "q": "وصلتك رسالة مهمة تحتاج انتباهًا خاصًا وتريد التحقق منها لاحقًا والعثور عليها بسهولة. ما الأداة المناسبة؟", "topic": "البحث والعلامة Flag"}, {"answer": 0, "explain": "ولإزالة العلم تضغط إشارة العلم مرة أخرى فيختفي.", "options": ["تضغط مجلد علبة الوارد، تمرر المؤشر على الرسالة فتظهر إشارة علم صغيرة، تضغط عليها فتتحول إلى اللون الأحمر", "تضغط بزر الفأرة الأيمن على المجلد وتختار إعادة تسمية", "تنقل الرسالة إلى مجلد جديد اسمه علم", "تكتب كلمة <code>Flag</code> في مربع البحث وتضغط <code>Enter</code>"], "q": "كيف تضيف علمًا <code>Flag</code> إلى رسالة في علبة الوارد <code>Inbox</code>؟", "topic": "البحث والعلامة Flag"}, {"answer": 1, "explain": "من قائمة الكل تختار معلّمة <code>Flagged</code> فيُعرض فقط ما وضعت عليه علمًا في المجلد المحدد.", "options": ["تفتح التقويم وتختار العرض الشهري", "تحدد المجلد، تضغط السهم بجوار الكل <code>All</code>، ثم تضغط معلّمة <code>Flagged</code> فتُعرض الرسائل المعلّمة", "تبحث عن كلمة «علم» في مربع البحث", "تحذف الرسائل غير المعلّمة من المجلد"], "q": "علّمتَ عدة رسائل بالعلم وتريد عرضها وحدها. ما الخطوات؟", "topic": "البحث والعلامة Flag"}, {"answer": 1, "explain": "إلى جانب التواصل، يتيح البريد تنظيم وقتك بالتقويم وتدوين مهامك لتتذكرها.", "options": ["إخفاء قائمة مستلمي الرسالة", "تنظيم جدولك الزمني وواجباتك وأوقات دراستك ووقت فراغك بتدوين المهام التي تريد تذكرها", "إرفاق الملفات الكبيرة بالرسائل", "البحث عن الصور مجانية الاستخدام"], "q": "ما فائدة ميزة التقويم <code>Calendar</code> في برنامج البريد؟", "topic": "التقويم في البريد الإلكتروني"}, {"answer": 2, "explain": "بعد الحفظ يُضاف الحدث إلى تقويمك، ويمكنك تحديث التقويم بمواعيد المشروع كما في التدريب.", "options": ["حدث جديد ثم التبديل إلى التقويم ثم حذف", "فتح جهات الاتصال ثم مشاركة ثم حفظ", "التبديل إلى التقويم <code>Switch to calendar</code>، ثم حدث جديد <code>New event</code>، كتابة اسم الحدث وملء المعلومات، ثم حفظ <code>Save</code>", "البحث عن الحدث ثم الضغط على علم أحمر"], "q": "ما الترتيب الصحيح لإضافة حدث جديد إلى تقويمك، مثل موعد عرض مشروع الروبوتات؟", "topic": "التقويم في البريد الإلكتروني"}, {"answer": 0, "explain": "الدعوة تكون بالاسم من جهات الاتصال أو بعنوان البريد مباشرة لمن ليسوا مسجلين عندك.", "options": ["بكتابة اسم الشخص واختياره من جهات اتصالك، أو كتابة عنوان بريد إلكتروني لمن ليسوا في قائمة جهات اتصالك", "بنقل الحدث إلى مجلد «المشروع»", "بإضافة علم <code>Flag</code> على الحدث", "بتغيير اسم مجلد علبة الوارد إلى اسم الحدث"], "q": "كيف تدعو أشخاصًا إلى حدث في تقويمك؟", "topic": "التقويم في البريد الإلكتروني"}, {"answer": 3, "explain": "يمكنك الاختيار بين عرض يومي أو أسبوعي أو شهري، والأسبوعي يعرض الأسبوع كاملًا بشكل إجمالي، كما يمكنك اختيار عدد الأيام في العرض اليومي.", "options": ["عرض معلّمة <code>Flagged</code>", "عرض كل المجلدات", "العرض اليومي", "العرض الأسبوعي للتقويم"], "q": "تريد مشاهدة أحداثك وجدولك اليومي بشكل إجمالي لأسبوع كامل لاختيار أيام عرض المشروع. أي عرض تستخدم؟", "topic": "التقويم في البريد الإلكتروني"}, {"answer": 1, "explain": "الثلاثة الأولى أدوات تنقل وبحث داخل التقويم، أما حذف جهة اتصال فعملية من جهات الاتصال لا من التقويم.", "options": ["السهم للعودة إلى الشهر السابق", "زر حذف <code>Delete</code> لحذف جهة اتصال من دفتر العناوين", "أيقونة البحث للعثور على حدث معين", "السهم للتحرك إلى الشهر التالي"], "q": "أي عنصر من عناصر نافذة التقويم مختلف عن البقية في وظيفته؟", "topic": "التقويم في البريد الإلكتروني"}, {"answer": 0, "explain": "تعلن الأيام بنسخة مخفية للعائلة والأصدقاء لدعوتهم للحضور والمشاهدة، ولا تنس تحديث تقويمك بمواعيد المشروع.", "options": ["إرسال بريد بنسخة مخفية <code>Bcc</code> إلى قائمتي «العائلة» و«الأصدقاء» للإعلان ودعوتهم، وتحديث التقويم بمواعيد المشروع", "حذف مجلد «المشروع» وإلغاء كل الأحداث", "إعادة تسمية كل جهات الاتصال، وتسجيل الخروج من البريد", "تعليم كل الرسائل بعلم أحمر، ثم حذفها"], "q": "في تدريب فريق الروبوتات، بعد الاتفاق على أربعة أيام لعرض المشروع، ما الخطوتان الأخيرتان الصحيحتان؟", "topic": "التقويم في البريد الإلكتروني"}, {"answer": 0, "explain": "بعد تعلم الأساسيات سابقًا، يعلّمك هذا الدرس تنظيم بريدك لأداء المهام نفسها بسرعة أكبر.", "options": ["صح", "خطأ"], "q": "صح أم خطأ: تنظيم البريد في هذا الدرس هدفه أن تؤدي مهام الإرسال والاستقبال وإرفاق الصور وألبوم الصور بصورة أسرع.", "topic": "تنظيم الرسائل في مجلدات"}];
+let mode='practice', order=[], idx=0, answers=[], timerId=null, remain=0, locked=false;
+const $=id=>document.getElementById(id);
+$('heroSub').textContent = QUESTIONS.length + ' سؤالًا من محتوى الدرس: فهم وتطبيق وتصنيف وسيناريوهات.';
+function setMode(m){mode=m;$('modePractice').classList.toggle('sel',m==='practice');$('modeTest').classList.toggle('sel',m==='test');}
+$('modePractice').onclick=()=>setMode('practice');
+$('modeTest').onclick=()=>setMode('test');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=QUESTIONS.map((_,i)=>i);
+  if($('optShuffle').checked) shuffle(order);
+  idx=0;answers=new Array(QUESTIONS.length).fill(-1);
+  $('startCard').classList.add('hidden');$('resultCard').classList.add('hidden');$('quizCard').classList.remove('hidden');
+  clearInterval(timerId);
+  if($('optTimer').checked){remain=Math.max(1,parseInt($('optMinutes').value)||15)*60;$('timerBox').classList.remove('hidden');tick();
+    timerId=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timerId);finish();}},1000);}
+  else $('timerBox').classList.add('hidden');
+  show();
+}
+function tick(){const m=Math.floor(remain/60),s=remain%60;$('timerText').textContent=m+':'+String(s).padStart(2,'0');}
+function show(){
+  locked=false;
+  const q=QUESTIONS[order[idx]];
+  $('qTopic').textContent=q.topic;
+  $('qCount').textContent='السؤال '+(idx+1)+' من '+QUESTIONS.length;
+  $('progBar').style.width=(idx/QUESTIONS.length*100)+'%';
+  $('qText').innerHTML=q.q;
+  const box=$('qOpts');box.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=op;
+    b.onclick=()=>choose(i,b);box.appendChild(b);
+  });
+  $('qExplain').style.display='none';$('btnNext').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(i,btn){
+  if(locked)return;
+  answers[order[idx]]=i;
+  const q=QUESTIONS[order[idx]];
+  const btns=[...$('qOpts').children];
+  if(mode==='practice'){
+    locked=true;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('correct');});
+    if(i!==q.answer)btn.classList.add('wrong');
+    const ex=$('qExplain');
+    ex.className='explain '+(i===q.answer?'ok':'bad');
+    ex.innerHTML=(i===q.answer?'✅ <b>إجابة صحيحة!</b> ':'❌ <b>إجابة غير صحيحة.</b> ')+q.explain;
+    ex.style.display='block';
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'عرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }else{
+    btns.forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+    $('btnNext').textContent=idx===QUESTIONS.length-1?'إنهاء وعرض النتيجة 🏁':'التالي ←';
+    $('btnNext').classList.remove('hidden');
+  }
+}
+$('btnNext').onclick=()=>{if(idx<QUESTIONS.length-1){idx++;show();}else finish();};
+function finish(){
+  clearInterval(timerId);
+  $('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
+  let correct=0;const topics={};
+  QUESTIONS.forEach((q,i)=>{
+    topics[q.topic]=topics[q.topic]||{c:0,t:0};topics[q.topic].t++;
+    if(answers[i]===q.answer){correct++;topics[q.topic].c++;}
+  });
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  $('resScore').textContent=correct;$('resTotal').textContent=' / '+QUESTIONS.length;
+  $('resPct').textContent='النسبة: '+pct+'٪';
+  $('resMsg').textContent=pct>=90?'🌟 ممتاز! أتقنت الدرس':pct>=75?'👏 أحسنت! قريب من الإتقان':pct>=50?'💪 جيد، راجع أخطاءك وحاول مرة أخرى':'📚 لا بأس، راجع الدرس ثم أعد المحاولة';
+  $('topicRows').innerHTML=Object.entries(topics).map(([t,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<tr><td>'+t+'</td><td>'+v.c+' / '+v.t+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>';
+  }).join('');
+  const wrong=QUESTIONS.map((q,i)=>({q,i})).filter(({q,i})=>answers[i]!==q.answer);
+  $('wrongBox').innerHTML=wrong.length?'<h3 style="color:var(--navy)">مراجعة الأسئلة التي أخطأت فيها ('+wrong.length+')</h3>'+wrong.map(({q,i})=>
+    '<div class="review"><b class="q">'+q.q+'</b><br>إجابتك: '+(answers[i]>=0?q.options[answers[i]]:'— لم تُجب —')+'<br>الإجابة الصحيحة: <b>'+q.options[q.answer]+'</b><br>'+q.explain+'</div>').join('')
+    :'<p class="msg" style="margin-top:18px">🎉 لا أخطاء! إجاباتك كلها صحيحة.</p>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('btnStart').onclick=start;
+$('btnRetry').onclick=start;
+$('btnHome').onclick=()=>{$('resultCard').classList.add('hidden');$('startCard').classList.remove('hidden');};
+</script>
+</body>
+</html>
