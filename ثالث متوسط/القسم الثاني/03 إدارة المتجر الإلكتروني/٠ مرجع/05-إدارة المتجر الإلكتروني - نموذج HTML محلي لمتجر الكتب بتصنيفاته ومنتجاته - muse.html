@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة متجر الكتب المستعملة — تصنيفات ومنتجات (نموذج محلي)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#faf7f2;color:#223;line-height:1.8}
+header{background:#8a5a2b;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:26px}header .en{font-family:Arial;font-size:15px;opacity:.92}
+nav{background:#66431f;color:#fff;padding:10px 24px;display:flex;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav a{color:#fff;text-decoration:none;font-weight:bold}nav a:hover{text-decoration:underline}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px;transition:max-width .3s}
+main.mobile{max-width:400px}main.tablet{max-width:768px}
+.note{background:#fff3d6;border:2px solid #f0b43c;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+.hero{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#8a5a2b,#66431f);color:#fff;padding:44px 28px;text-align:center;margin-bottom:22px}
+.hero .art{font-size:84px;line-height:1.2;letter-spacing:8px}
+.hero h2{margin:8px 0;font-size:30px}.hero p{max-width:720px;margin:6px auto}
+#overlay{position:absolute;inset:0;background:#000;opacity:.25;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.panel{background:#fff;border:2px solid #e3d9ec;border-radius:16px;padding:20px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:2px solid #e3d9ec;border-radius:16px;padding:18px;text-align:center}
+.card .art{font-size:72px;line-height:1.25;background:#faf7f2;border-radius:12px;padding:14px 0}
+.card h3{margin:8px 0 2px}.en{font-family:Arial}.cat{display:inline-block;background:#eaf6f3;color:#0e7c74;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:bold}
+.old{color:#888;text-decoration:line-through;font-family:Arial}.price{color:#be3c3c;font-weight:bold;font-size:20px;font-family:Arial}
+.stars{color:#f0a500;letter-spacing:2px}
+button{background:#8a5a2b;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:16px;cursor:pointer;font-family:inherit;margin:4px}
+button:hover{background:#66431f}button.grey{background:#96a0af}button.teal{background:#0e7c74}
+button.danger{background:#c0392b;padding:7px 12px}button.chip{background:#fff;color:#66431f;border:2px solid #8a5a2b}
+button.chip.on{background:#8a5a2b;color:#fff}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #eee;text-align:right;vertical-align:top}
+input,select,textarea{width:100%;padding:11px;border:2px solid #d8cfe4;border-radius:10px;font-size:16px;font-family:inherit;margin:6px 0 14px}
+label{font-weight:bold}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.total{font-size:20px;font-weight:bold;text-align:left;margin-top:12px}
+.ok{background:#eaf6f3;border:2px solid #0e7c74;border-radius:12px;padding:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}
+.cols a{color:#66431f;text-decoration:none;font-weight:bold}.cols .ic{font-size:52px;display:block}
+.square{width:min(340px,90%);aspect-ratio:1/1;margin:14px auto;border-radius:16px;background:linear-gradient(160deg,#cdeac0,#7fb069);display:flex;align-items:center;justify-content:center;font-size:110px}
+.check label{display:block;font-weight:normal;padding:6px 0}.check input{width:auto;margin-left:8px}
+footer{text-align:center;color:#777;padding:22px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.hero .art{font-size:56px}}
+</style>
+</head>
+<body>
+<header><h1>📚 متجر الكتب المستعملة</h1><span class="en">Used Books Store — management model</span></header>
+<nav>
+<a href="#home">الرئيسة Home</a><a href="#shop">المتجر Shop</a><a href="#about">حول About</a>
+<a href="#cart">سلة المشتريات Cart (<span id="cartCount">0</span>)</a><a href="#checkout">إتمام الطلب Checkout</a><a href="#admin">الإدارة Admin</a>
+</nav>
+<main id="wrap">
+<div class="note"><strong>نموذج محلي مكافئ للتدريب — ليس متجرًا منشورًا:</strong> يعرض هذا النموذج نتيجة تدريب 4: متجر الكتب المستعملة بتصنيفاته وصور منتجاته وكتبه منظمة في تصنيفاتها، مع محاكاة إضافة كتاب ونشره وطلبات نموذجية وقائمة الاختبار الست.
+يعمل هذا الملف وحده دون اتصال بالإنترنت (التنسيق والبرمجة والصور الرمزية مضمّنة فيه)، ولا يرسل أي بيانات.
+<strong>بيانات نموذجية موثقة:</strong> تصنيفات الكتب وعناوينها وأسعارها وحالتها نموذجية لأن الكتاب يطلب إنشاءها واختيار صورها دون تحديدها؛ أما الخطوات فمن الكتاب. لا تُدخل بيانات شخصية أو مصرفية حقيقية أبدًا.</div>
+
+<section class="hero" id="home"><div id="overlay"></div>
+<div class="art" id="heroArt">📚📕📗</div>
+<h2 id="welcomeTitle">كتب مستعملة منظمة في تصنيفاتها</h2>
+<p id="welcomeText">روايات وكتب مدرسية وكتب أطفال وكتب علمية — كل كتاب بصورته وحالته وسعره في تصنيفه المناسب.</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">اذهب للتسوق Go shopping</button>
+</section>
+
+
+<section class="panel" id="designPanel">
+<h2>أدوات تجربة التصميم (تحاكي تعديلات ووردبريس)</h2>
+<p>جرّب هنا ما ستفعله في لوحة تحكم ووردبريس، ثم نفّذه فعليًا بخطوات الدليل المرافق (نفس الرقم):</p>
+<label>عتامة الغشاء Overlay opacity فوق الصورة الرئيسة: <span id="ovVal">25%</span></label>
+<input type="range" id="ovRange" min="0" max="80" value="25" oninput="setOverlay(this.value)">
+<label>الرسالة الترحيبية (حرّرها ثم طبّق):</label>
+<input id="welcomeInput" value="كتب مستعملة منظمة في تصنيفاتها">
+<button class="teal" onclick="applyWelcome()">تطبيق النص</button>
+<button class="grey" onclick="cycleHero()">تغيير الصورة الرئيسة Replace</button>
+<p><strong>المعاينة Preview بأحجام الشاشات:</strong>
+<button class="chip" onclick="setPreview('mobile',this)">جوال</button>
+<button class="chip" onclick="setPreview('tablet',this)">جهاز لوحي</button>
+<button class="chip on" onclick="setPreview('',this)">حاسب</button></p>
+</section>
+
+<section id="shop">
+<h2>المتجر Shop — المنتجات</h2>
+<div class="row">
+<div><label>بحث عن منتج Search</label><input id="q" placeholder="اكتب اسم المنتج..." oninput="renderProducts()"></div>
+<div><label>ترتيب المنتجات Sort</label><select id="sort" onchange="renderProducts()">
+<option value="default">الافتراضي</option><option value="low">السعر: من الأقل</option>
+<option value="high">السعر: من الأعلى</option><option value="name">الاسم</option></select></div>
+</div>
+<p id="catChips"></p>
+<div class="grid" id="products"></div>
+<p id="noResults"></p>
+</section>
+
+<section class="panel" id="about">
+<h2>حول About — متجر الكتب المستعملة</h2>
+<p>نبيع كتبًا مستعملة بحالة جيدة. معلومات الاتصال التالية نموذجية، والصورة مربعة والأيقونات مرتبطة.</p>
+<div class="square" title="صورة صفحة حول مقصوصة مربعة Square">📚</div>
+<p style="text-align:center">صورة مقصوصة بنسبة مربعة Square وعرض واسع — كما في خطوات الكتاب.</p>
+<h3>اتصل بنا Contact us (بيانات نموذجية)</h3>
+<p>البريد النموذجي: <span class="en" dir="ltr">store@example.com</span> — الهاتف النموذجي: <span class="en" dir="ltr">0500 000 000</span><br>
+العنوان النموذجي: عنوان المدرسة — بيانات تدريبية فقط.</p>
+<div class="cols">
+<a href="#about" title="رابط تدريبي — في ووردبريس الصق عنوان URL الحقيقي"><span class="ic">✉️</span>البريد الإلكتروني</a>
+<a href="#about" title="رابط تدريبي — في ووردبريس الصق عنوان URL الحقيقي"><span class="ic">📷</span>صور وتواصل</a>
+<a href="#about" title="رابط تدريبي — في ووردبريس الصق عنوان URL الحقيقي"><span class="ic">💬</span>محادثة</a>
+<a href="#about" title="رابط تدريبي — في ووردبريس الصق عنوان URL الحقيقي"><span class="ic">▶️</span>فيديو</a>
+</div>
+<p>الأيقونات أعلاه صور مرتبطة Linked Images في أعمدة Columns؛ روابطها هنا تدريبية داخلية، وفي ووردبريس تُلصق عناوين URL آمنة (موقع المدرسة أو روابط تدريبية) وتُختبر في المعاينة.</p>
+</section>
+
+<section class="panel" id="admin">
+<h2>لوحة إدارة المتجر (محاكاة WooCommerce)</h2>
+<h3>التصنيفات Categories</h3>
+<div id="catTable"></div>
+<h3>إضافة منتج جديد Add New Product (محاكاة النشر Publish)</h3>
+<div class="row">
+<div><label>اسم المنتج Product Name</label><input id="npName" placeholder="مثال: منتج جديد"></div>
+<div><label>التصنيف Category</label><select id="npCat"></select></div>
+</div>
+<label>وصف المنتج Product Description</label><input id="npDesc" placeholder="وصف قصير يبيع المنتج">
+<div class="row">
+<div><label>السعر الافتراضي Regular Price (ر.س)</label><input id="npPrice" type="number" min="1" value="50"></div>
+<div><label>سعر التخفيض Sale Price (ر.س) — اختياري</label><input id="npSale" type="number" min="0" value="0"></div>
+</div>
+<label>صورة المنتج (رمز تعبيري يمثل الصورة)</label>
+<select id="npArt"><option>🎁</option><option>👕</option><option>👜</option><option>📚</option><option>🧢</option><option>☕</option></select>
+<button class="teal" onclick="addProduct()">نشر Publish</button>
+<p id="npMsg"></p>
+<h3>طلبات العملاء Orders (بيانات نموذجية فقط)</h3>
+<table><tr><th>رقم الطلب</th><th>العميل (نموذجي)</th><th>العناصر</th><th>الحالة Status</th><th>تحديث</th></tr>
+<tbody id="ordersBody"></tbody></table>
+<p>في WooCommerce الحقيقي: اضغط رقم الطلب لتفاصيله (العناصر والشحن والفوترة والدفع)، ثم حدّث الحالة وأضف ملاحظة Add Notes. لا بيانات عملاء حقيقية في الحصة أبدًا.</p>
+<h3>قائمة اختبار المتجر الست (الكتاب)</h3>
+<div class="check" id="checklist">
+<label><input type="checkbox" onchange="checkProgress()"> الأزرار وروابط التنقل تعمل بشكل صحيح</label>
+<label><input type="checkbox" onchange="checkProgress()"> معلومات المنتجات والأسعار في سلة التسوق صحيحة</label>
+<label><input type="checkbox" onchange="checkProgress()"> شريط التصفح يعمل بشكل صحيح</label>
+<label><input type="checkbox" onchange="checkProgress()"> جميع النصوص خالية من الأخطاء الإملائية والنحوية</label>
+<label><input type="checkbox" onchange="checkProgress()"> جميع الصور بما فيها صور المنتجات صحيحة وتظهر بشكل سليم</label>
+<label><input type="checkbox" onchange="checkProgress()"> الموقع مستجيب Responsive مع الجوال والمحمول والمكتبي</label>
+</div>
+<p id="checkMsg">أنجزت 0 من 6</p>
+</section>
+
+
+<section class="panel" id="cart">
+<h2>سلة المشتريات Cart</h2>
+<div id="cartBody"></div><div class="total" id="cartTotal"></div>
+<p><strong>تحقق قبل الدفع:</strong> هل المنتجات صحيحة؟ هل عددها صحيح؟ هل المجموع صحيح؟</p>
+<button class="grey" onclick="renderCart()">عرض السلة View Cart / تحديث Update</button>
+<button onclick="document.getElementById('checkout').scrollIntoView()">التقدم لإتمام الطلب Proceed to Checkout</button>
+</section>
+
+<section class="panel" id="checkout">
+<h2>إتمام الطلب Checkout (محاكاة تدريبية)</h2>
+<div class="row">
+<div><label>الاسم الأول First name</label><input id="fname" value="طالب (نموذجي)"></div>
+<div><label>الاسم الأخير Last name</label><input id="lname" value="مثال"></div>
+</div>
+<label>عنوان الشحن Shipping address (بيانات نموذجية فقط)</label>
+<input id="addr" value="عنوان المدرسة — بيانات نموذجية للتدريب">
+<label>طريقة الدفع Payment method</label>
+<select id="pay"><option value="cod" selected>الدفع نقدًا عند الاستلام Cash on Delivery</option>
+<option disabled>بطاقة ائتمان/خصم — غير مفعّلة في النموذج التدريبي</option></select>
+<button onclick="placeOrder()">تأكيد الطلب Place Order</button>
+<div id="orderMsg" style="margin-top:14px"></div>
+</section>
+</main>
+<footer>نموذج تدريبي محلي لتدريب 4 في درس «إدارة المتجر الإلكتروني» — التنفيذ الفعلي في WooCommerce بخطوات الدليل المرافق.</footer>
+<script>
+var PRODUCTS=[{"id": 1, "name": "رواية «مدن الملح» — مستعملة", "en": "Used Novel", "art": "📕", "price": 25, "old": 40, "cat": "روايات", "desc": "حالة جيدة، غلاف ورقي، بلا كتابة داخلية (نموذجي)."}, {"id": 2, "name": "كتاب رياضيات أول متوسط — مستعمل", "en": "Used Math Textbook", "art": "📗", "price": 20, "old": 35, "cat": "كتب مدرسية", "desc": "حالة ممتازة، صفحات كاملة (نموذجي)."}, {"id": 3, "name": "قصص أطفال مصورة — مستعملة", "en": "Used Children Stories", "art": "📙", "price": 15, "old": 25, "cat": "كتب أطفال", "desc": "قصص مصورة بحالة جيدة (نموذجي)."}, {"id": 4, "name": "موسوعة العلوم المبسطة — مستعملة", "en": "Used Science Book", "art": "📘", "price": 35, "old": 55, "cat": "كتب علمية", "desc": "كتاب علمي مبسط بحالة جيدة جدًا (نموذجي)."}, {"id": 5, "name": "ديوان شعر — مستعمل", "en": "Used Poetry Book", "art": "📓", "price": 18, "old": 0, "cat": "روايات", "desc": "ديوان شعر بحالة جيدة (نموذجي)."}, {"id": 6, "name": "أطلس العالم — مستعمل", "en": "Used World Atlas", "art": "🗺️", "price": 40, "old": 60, "cat": "كتب علمية", "desc": "أطلس ملون بحالة ممتازة (نموذجي)."}];
+var HEROES=["📚📕📗", "📖📚🔖", "📙📘📓"];
+var cart={},activeCat="الكل",heroIdx=0;
+function money(n){return "SAR "+n;}
+function cats(){var s=["الكل"];PRODUCTS.forEach(function(p){if(s.indexOf(p.cat)<0)s.push(p.cat);});return s;}
+function renderChips(){document.getElementById("catChips").innerHTML=cats().map(function(c){
+ return '<button class="chip'+(c===activeCat?" on":"")+'" onclick="setCat(\''+c+'\')">'+c+"</button>";}).join(" ");}
+function setCat(c){activeCat=c;renderChips();renderProducts();}
+function visibleProducts(){
+ var q=(document.getElementById("q").value||"").trim();
+ var list=PRODUCTS.filter(function(p){return (activeCat==="الكل"||p.cat===activeCat)
+   &&(!q||p.name.indexOf(q)>=0||p.en.toLowerCase().indexOf(q.toLowerCase())>=0);});
+ var s=document.getElementById("sort").value;
+ if(s==="low")list.sort(function(a,b){return a.price-b.price;});
+ if(s==="high")list.sort(function(a,b){return b.price-a.price;});
+ if(s==="name")list.sort(function(a,b){return a.name.localeCompare(b.name,"ar");});
+ return list;}
+function renderProducts(){
+ var list=visibleProducts(),h="";
+ list.forEach(function(p){
+  h+='<div class="card"><div class="art">'+p.art+'</div><span class="cat">'+p.cat+'</span>'
+   +"<h3>"+p.name+'</h3><div class="en" dir="ltr">'+p.en+"</div>"
+   +'<div class="stars" title="تقييم العملاء (نموذجي)">★★★★★</div><p>'+p.desc+"</p>"
+   +(p.old?'<div><span class="old">'+money(p.old)+'</span> <span class="price">'+money(p.price)+"</span></div>"
+          :'<div class="price">'+money(p.price)+"</div>")
+   +'<p><button onclick="addToCart('+p.id+')">إضافة إلى السلة Add to Cart</button></p></div>';});
+ document.getElementById("products").innerHTML=h;
+ document.getElementById("noResults").textContent=list.length?"":"لا منتجات مطابقة؛ جرّب كلمة بحث أو تصنيفًا آخر.";}
+function byId(id){return PRODUCTS.filter(function(x){return x.id==id;})[0];}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();
+ document.getElementById("cart").scrollIntoView();}
+function removeItem(id){delete cart[id];renderCart();}
+function setQty(id,v){var q=parseInt(v,10);if(isNaN(q)||q<1){delete cart[id];}else{cart[id]=q;}renderCart();}
+function cartTotals(){var n=0,t=0;for(var id in cart){n+=cart[id];t+=byId(id).price*cart[id];}
+ return{count:n,total:t};}
+function renderCart(){
+ var ids=Object.keys(cart),body=document.getElementById("cartBody");
+ document.getElementById("cartCount").textContent=cartTotals().count;
+ if(!ids.length){body.innerHTML="<p>السلة فارغة. اختر منتجًا من المتجر واضغط «إضافة إلى السلة Add to Cart».</p>";
+  document.getElementById("cartTotal").textContent="";return;}
+ var h="<table><tr><th>المنتج Product</th><th>السعر Price</th><th>العدد Qty</th><th>المجموع الفرعي Subtotal</th><th>حذف Delete</th></tr>";
+ ids.forEach(function(id){var p=byId(id);
+  h+="<tr><td>"+p.art+" "+p.name+"</td><td>"+money(p.price)+"</td>"
+   +'<td><input type="number" min="1" value="'+cart[id]+'" style="width:80px" onchange="setQty('+id+',this.value)"></td>'
+   +"<td>"+money(p.price*cart[id])+"</td>"
+   +'<td><button class="danger" onclick="removeItem('+id+')">✕ حذف</button></td></tr>';});
+ body.innerHTML=h+"</table>";
+ document.getElementById("cartTotal").textContent="المجموع الكلي Total: "+money(cartTotals().total);}
+function placeOrder(){
+ var msg=document.getElementById("orderMsg"),t=cartTotals();
+ if(!t.count){msg.innerHTML='<div class="note">السلة فارغة؛ أضف منتجًا وتحقق منه ومن عدده أولًا.</div>';return;}
+ if(!document.getElementById("fname").value.trim()||!document.getElementById("addr").value.trim()){
+  msg.innerHTML='<div class="note">أكمل الاسم وعنوان الشحن (بيانات نموذجية) ثم اضغط Place Order.</div>';return;}
+ var num="DEMO-"+Math.floor(1000+Math.random()*9000);
+ msg.innerHTML='<div class="ok"><strong>تم تأكيد الطلب بنجاح (محاكاة تدريبية، لا دفع فعلي).</strong><br>'
+  +"رقم الطلب النموذجي: "+num+"<br>عدد المنتجات: "+t.count+" — المجموع: "+money(t.total)
+  +"<br>طريقة الدفع: نقدًا عند الاستلام Cash on Delivery.</div>";
+ cart={};renderCart();}
+function setOverlay(v){document.getElementById("overlay").style.opacity=v/100;
+ document.getElementById("ovVal").textContent=v+"%";}
+function applyWelcome(){var v=document.getElementById("welcomeInput").value.trim();
+ if(v)document.getElementById("welcomeTitle").textContent=v;}
+function cycleHero(){heroIdx=(heroIdx+1)%HEROES.length;
+ document.getElementById("heroArt").textContent=HEROES[heroIdx];}
+function setPreview(cls,btn){document.getElementById("wrap").className=cls;
+ var bs=btn.parentNode.querySelectorAll("button");
+ bs.forEach(function(b){b.classList.remove("on");});btn.classList.add("on");}
+
+var ORDERS=[["2001", "عميل نموذجي 1", "رواية مستعملة ×1", "قيد المعالجة Processing"], ["2002", "عميل نموذجي 2", "كتاب رياضيات مستعمل ×2", "مكتمل Completed"]];
+var CATROWS=[["روايات", "novels", "— (نموذجي)"], ["كتب مدرسية", "school-books", "— (نموذجي)"], ["كتب أطفال", "children-books", "— (نموذجي)"], ["كتب علمية", "science-books", "— (نموذجي)"]];
+function renderAdmin(){
+ document.getElementById("catTable").innerHTML="<table><tr><th>التصنيف Name</th><th>الاسم اللطيف Slug</th><th>التصنيف الأب Parent</th></tr>"
+  +CATROWS.map(function(c){return "<tr><td>"+c[0]+'</td><td class="en" dir="ltr">'+c[1]+"</td><td>"+c[2]+"</td></tr>";}).join("")+"</table>";
+ var sel=document.getElementById("npCat");
+ sel.innerHTML=cats().slice(1).map(function(c){return "<option>"+c+"</option>";}).join("");
+ renderOrders();}
+function renderOrders(){
+ document.getElementById("ordersBody").innerHTML=ORDERS.map(function(o,i){
+  return "<tr><td>#"+o[0]+"</td><td>"+o[1]+"</td><td>"+o[2]+"</td>"
+   +'<td><select id="ost'+i+'">'+["قيد المعالجة Processing","معلّق On hold","مكتمل Completed","ملغي Cancelled"]
+     .map(function(s){return "<option"+(s===o[3]?" selected":"")+">"+s+"</option>";}).join("")+"</select></td>"
+   +'<td><button class="teal" onclick="updateOrder('+i+')">تحديث Update</button></td></tr>';}).join("");}
+function updateOrder(i){ORDERS[i][3]=document.getElementById("ost"+i).value;renderOrders();}
+function addProduct(){
+ var name=document.getElementById("npName").value.trim();
+ var price=parseInt(document.getElementById("npPrice").value,10);
+ var sale=parseInt(document.getElementById("npSale").value,10)||0;
+ var msg=document.getElementById("npMsg");
+ if(!name||isNaN(price)||price<1){msg.innerHTML='<span class="note">اكتب اسم المنتج وسعرًا افتراضيًا صحيحًا أولًا.</span>';return;}
+ if(sale&&sale>=price){msg.innerHTML='<span class="note">سعر التخفيض يجب أن يكون أقل من السعر الافتراضي؛ راجع هامش ربحك قبل الخصم.</span>';return;}
+ var nid=Math.max.apply(null,PRODUCTS.map(function(p){return p.id;}))+1;
+ PRODUCTS.push({id:nid,name:name,en:"New Product (model)",
+  art:document.getElementById("npArt").value,
+  price:sale||price,old:sale?price:0,
+  cat:document.getElementById("npCat").value,
+  desc:document.getElementById("npDesc").value.trim()||"منتج أضفته بنفسك في محاكاة النشر."});
+ renderChips();renderProducts();renderAdmin();
+ msg.innerHTML='<span class="ok">نُشر المنتج «'+name+'» وأصبح مرئيًا في صفحة المتجر أعلاه — كما يحدث بعد Publish في WooCommerce.</span>';
+ document.getElementById("shop").scrollIntoView();}
+function checkProgress(){
+ var boxes=document.querySelectorAll("#checklist input"),n=0;
+ boxes.forEach(function(b){if(b.checked)n++;});
+ document.getElementById("checkMsg").textContent="أنجزت "+n+" من 6"
+  +(n===6?" — متجرك جاهز للتصدير Export ثم النشر عبر مزود استضافة.":"");}
+renderAdmin();
+
+renderChips();renderProducts();renderCart();
+</script>
+</body>
+</html>
