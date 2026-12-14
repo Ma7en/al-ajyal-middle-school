@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:النموذجي;طالب;;;
+FN;CHARSET=UTF-8:طالب النموذجي (جهة اتصال نموذجية)
+ORG;CHARSET=UTF-8:مدرسة نموذجية
+EMAIL;TYPE=INTERNET,PREF:student@example.com
+TEL;TYPE=CELL:+966500000000
+NOTE;CHARSET=UTF-8:جهة اتصال نموذجية للتدريب على درس تنظيم البريد الإلكتروني - ليست بيانات شخص حقيقي؛ رقم الهاتف نموذجي بأصفار.
+END:VCARD
