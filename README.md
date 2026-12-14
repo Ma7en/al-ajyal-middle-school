@@ -1,14 +1,235 @@
 # Al Ajyal Middle School | متوسطة الأجيال
 
-مواد تدريس المهارات الرقمية للمرحلة المتوسطة. ملفات كل صف مرتبة حسب القسم، ثم حسب تسلسل الدروس في الكتاب.
-
-| الصف | المواد المتاحة | نسخ Word لمقتطفات الكتاب |
-|---|---|---|
-| أول متوسط | ٢٥ درسًا في قسمين، مع اختبارات الوحدات والقراءة الإثرائية | لكل ملف PDF نسخة Word بجانبه |
-| ثاني متوسط | ٢٣ درسًا في قسمين، مع ٨ اختبارات وحدات وقسم للذكاء الاصطناعي يتضمن فيديو | جميع مقتطفات الكتاب الـ٣٣ لها نسخة Word مراجَعة بجانب ملفات PDF الأصلية |
-| ثالث متوسط | ٢٤ درسًا في قسمين، مع ٨ اختبارات وحدات وقراءة إثرائية عن الذكاء الاصطناعي | جميع مقتطفات الكتاب الـ٢٥ لها نسخة Word مراجَعة بجانب ملفات PDF الأصلية |
-
-- تتوفر أوراق العمل واختبارات الوحدات ونماذج الإجابة بصيغتي PDF وWord.
-- نزّل ملف الاختبار التفاعلي بصيغة HTML وافتحه في المتصفح لتشغيله دون إنترنت. تجد روابط الشرح في ملفات TXT داخل مجلدات الدروس.
-- نماذج الإجابة وآخر شريحة في كل عرض للمعلم فقط. اختبارات الوحدات منفصلة عن ملفات الدروس.
-- استخدم ملفات PDF الأصلية للرجوع إلى صفحات الكتاب أو طباعتها.
+<table dir="rtl" width="100%">
+<tr><th width="50%">العربية</th><th width="50%">English</th></tr>
+<tr>
+<td dir="rtl" valign="top">
+<b>تسلسل المجلدات</b><ul><li>الصف<ul><li>القسم<ul><li>الدرس<ul><li><code>01-مرجع</code></li><li><code>02-تحضير</code></li><li><code>03-الشرح</code></li><li><code>04-العروض</code></li><li><code>05-اختبارات-تفاعلية</code></li><li><code>06-الفيديوهات</code></li><li><code>07-أوراق-العمل</code></li></ul></li></ul></li></ul></li></ul>
+</td>
+<td dir="ltr" valign="top">
+<b>Folder hierarchy</b><ul><li>Grade<ul><li>Part<ul><li>Lesson<ul><li><code>01-Reference</code></li><li><code>02-Preparation</code></li><li><code>03-Explanation</code></li><li><code>04-Presentations</code></li><li><code>05-Interactive-Quizzes</code></li><li><code>06-Videos</code></li><li><code>07-Worksheets</code></li></ul></li></ul></li></ul></li></ul>
+</td>
+</tr>
+<tr>
+<td dir="rtl" valign="top">
+<b>01-الصف-الاول</b>
+<ul>
+<li><b>01-القسم-الاول</b><ul>
+<li><code>01-أجهزة-الحاسب</code></li>
+<li><code>02-نظام-التشغيل</code></li>
+<li><code>03-إعدادات-نظام-التشغيل-الأساسية</code></li>
+<li><code>04-التنسيق-المتقدم-(معالجة-النصوص)</code></li>
+<li><code>05-دمج-المراسلات</code></li>
+<li><code>06-إتمام-عملية-الدمج</code></li>
+<li><code>07-التنسيق-المتقدم-(جداول-البيانات)</code></li>
+<li><code>08-الدوال-المتقدمة</code></li>
+<li><code>09-ما-البرنامج</code></li>
+<li><code>10-المتغيرات-والثوابت</code></li>
+<li><code>11-إدخال-البيانات</code></li>
+<li><code>12-المعاملات-في-بايثون</code></li>
+<li><code>13-الرسم-باستخدام-البرمجة</code></li>
+<li><code>اختبارات-الوحدات</code></li>
+</ul></li>
+<li><b>02-القسم-الثاني</b><ul>
+<li><code>01-شبكة-الإنترنت</code></li>
+<li><code>02-إرسال-واستقبال-رسائل-البريد-الإلكتروني</code></li>
+<li><code>03-تنظيم-البريد-الإلكتروني</code></li>
+<li><code>04-الاستخدام-الآمن-للإنترنت</code></li>
+<li><code>05-الدوال-المنطقية</code></li>
+<li><code>06-تنسيق-المخططات</code></li>
+<li><code>07-الشرائح-والنصوص-والصور</code></li>
+<li><code>08-تأثيرات-الوسائط-المتعددة-المتقدمة</code></li>
+<li><code>09-المخططات-البيانية-ونصائح-لعرض-متميز</code></li>
+<li><code>10-الروبوتات-الافتراضية</code></li>
+<li><code>11-الإحداثيات-في-البرمجة</code></li>
+<li><code>12-الحركة-التلقائية</code></li>
+<li><code>اختبارات-الوحدات</code></li>
+<li><code>قراءة-إثرائية</code></li>
+</ul></li>
+</ul>
+</td>
+<td dir="ltr" valign="top">
+<b>01-First-Grade</b>
+<ul>
+<li><b>01-First-Part</b><ul>
+<li><code>01-Computer-Devices</code></li>
+<li><code>02-Operating-System</code></li>
+<li><code>03-Basic-OS-Settings</code></li>
+<li><code>04-Advanced-Formatting-Word-Processing</code></li>
+<li><code>05-Mail-Merge</code></li>
+<li><code>06-Completing-the-Merge</code></li>
+<li><code>07-Advanced-Formatting-Spreadsheets</code></li>
+<li><code>08-Advanced-Functions</code></li>
+<li><code>09-What-is-a-Program</code></li>
+<li><code>10-Variables-and-Constants</code></li>
+<li><code>11-Data-Input</code></li>
+<li><code>12-Operators-in-Python</code></li>
+<li><code>13-Drawing-with-Programming</code></li>
+<li><code>Unit-Tests</code></li>
+</ul></li>
+<li><b>02-Second-Part</b><ul>
+<li><code>01-The-Internet</code></li>
+<li><code>02-Sending-and-Receiving-Email</code></li>
+<li><code>03-Organizing-Email</code></li>
+<li><code>04-Safe-Internet-Use</code></li>
+<li><code>05-Logical-Functions</code></li>
+<li><code>06-Formatting-Charts</code></li>
+<li><code>07-Slides-Text-and-Images</code></li>
+<li><code>08-Advanced-Multimedia-Effects</code></li>
+<li><code>09-Charts-and-Presentation-Tips</code></li>
+<li><code>10-Virtual-Robots</code></li>
+<li><code>11-Coordinates-in-Programming</code></li>
+<li><code>12-Automatic-Movement</code></li>
+<li><code>Unit-Tests</code></li>
+<li><code>Enrichment-Reading</code></li>
+</ul></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td dir="rtl" valign="top">
+<b>02-الصف-الثاني</b>
+<ul>
+<li><b>01-القسم-الاول</b><ul>
+<li><code>01-الوسائط-المتعددة</code></li>
+<li><code>02-إنشاء-فيلم</code></li>
+<li><code>03-التأثيرات-البصرية</code></li>
+<li><code>04-مقدمة-إلى-مخطط-المعلومات-البياني</code></li>
+<li><code>05-تخصيص-التصميم</code></li>
+<li><code>06-المعاملات-الشرطية-والمعاملات-المنطقية-في-بايثون</code></li>
+<li><code>07-الجمل-الشرطية-في-البايثون</code></li>
+<li><code>08-اتخاذ-القرارات</code></li>
+<li><code>09-الشروط-المتداخلة</code></li>
+<li><code>10-الحلقات</code></li>
+<li><code>11-الحلقات-المتداخلة</code></li>
+<li><code>12-الدوال</code></li>
+<li><code>13-جداول-بيانات-إكسل-في-بايثون</code></li>
+<li><code>اختبارات-الوحدات</code></li>
+</ul></li>
+<li><b>02-القسم-الثاني</b><ul>
+<li><code>01-قواعد-البيانات-والنماذج</code></li>
+<li><code>02-التعامل-مع-قاعدة-البيانات</code></li>
+<li><code>03-العمليات-الحسابية-المركبة</code></li>
+<li><code>04-الدوال-والمراجع</code></li>
+<li><code>05-أساسيات-الشبكات</code></li>
+<li><code>06-أدوات-التواصل-والمواطنة-الرقمية</code></li>
+<li><code>07-المخططات-البيانية-المتقدمة</code></li>
+<li><code>08-التعامل-مع-المخططات-البيانية</code></li>
+<li><code>09-التحكم-في-الروبوت</code></li>
+<li><code>10-البرمجة-التركيبية</code></li>
+<li><code>اختبارات-الوحدات</code></li>
+<li><code>قسم-الذكاء-الاصطناعي</code></li>
+</ul></li>
+</ul>
+</td>
+<td dir="ltr" valign="top">
+<b>02-Second-Grade</b>
+<ul>
+<li><b>01-First-Part</b><ul>
+<li><code>01-Multimedia</code></li>
+<li><code>02-Creating-a-Film</code></li>
+<li><code>03-Visual-Effects</code></li>
+<li><code>04-Introduction-to-Infographics</code></li>
+<li><code>05-Customizing-Design</code></li>
+<li><code>06-Conditional-and-Logical-Operators-in-Python</code></li>
+<li><code>07-Conditional-Statements-in-Python</code></li>
+<li><code>08-Decision-Making</code></li>
+<li><code>09-Nested-Conditions</code></li>
+<li><code>10-Loops</code></li>
+<li><code>11-Nested-Loops</code></li>
+<li><code>12-Functions</code></li>
+<li><code>13-Excel-Spreadsheets-in-Python</code></li>
+<li><code>Unit-Tests</code></li>
+</ul></li>
+<li><b>02-Second-Part</b><ul>
+<li><code>01-Databases-and-Forms</code></li>
+<li><code>02-Working-with-Databases</code></li>
+<li><code>03-Compound-Arithmetic-Operations</code></li>
+<li><code>04-Functions-and-References</code></li>
+<li><code>05-Networking-Basics</code></li>
+<li><code>06-Communication-Tools-and-Digital-Citizenship</code></li>
+<li><code>07-Advanced-Charts</code></li>
+<li><code>08-Working-with-Charts</code></li>
+<li><code>09-Robot-Control</code></li>
+<li><code>10-Block-Based-Programming</code></li>
+<li><code>Unit-Tests</code></li>
+<li><code>Artificial-Intelligence-Section</code></li>
+</ul></li>
+</ul>
+</td>
+</tr>
+<tr>
+<td dir="rtl" valign="top">
+<b>03-الصف-الثالث</b>
+<ul>
+<li><b>01-القسم-الاول</b><ul>
+<li><code>01-مقدمة-في-الأمن-السيبراني</code></li>
+<li><code>02-حماية-جهاز-الحاسب-الشخصي</code></li>
+<li><code>03-إنشاء-قواعد-البيانات</code></li>
+<li><code>04-الاستعلام-في-قاعدة-البيانات</code></li>
+<li><code>05-التقارير-في-قواعد-البيانات</code></li>
+<li><code>06-مقدمة-في-التجارة-الإلكترونية</code></li>
+<li><code>07-التعاملات-عبر-الإنترنت</code></li>
+<li><code>08-القوائم-وصفوف-البيانات</code></li>
+<li><code>09-المكتبات-البرمجية</code></li>
+<li><code>10-بناء-الواجهات-الرسومية-بلغة-البايثون</code></li>
+<li><code>11-القواميس</code></li>
+<li><code>12-القوائم-المتداخلة</code></li>
+<li><code>13-الملفات</code></li>
+<li><code>اختبارات-الوحدات</code></li>
+</ul></li>
+<li><b>02-القسم-الثاني</b><ul>
+<li><code>01-إنشاء-المتجر-الإلكتروني</code></li>
+<li><code>02-تصميم-المتجر-الإلكتروني</code></li>
+<li><code>03-إدارة-المتجر-الإلكتروني</code></li>
+<li><code>04-صيانة-أجهزة-الحاسب</code></li>
+<li><code>05-التخزين-السحابي</code></li>
+<li><code>06-مهارات-متقدمة-في-مايكروسوفت-وورد</code></li>
+<li><code>07-مهارات-متقدمة-في-مايكروسوفت-إكسل</code></li>
+<li><code>08-مهارات-متقدمة-في-مايكروسوفت-باوربوينت</code></li>
+<li><code>09-مستشعرات-المسافة</code></li>
+<li><code>10-مستشعرات-العين</code></li>
+<li><code>11-مستشعرات-الاصطدام</code></li>
+<li><code>اختبارات-الوحدات</code></li>
+<li><code>قراءة-إثرائية</code></li>
+</ul></li>
+</ul>
+</td>
+<td dir="ltr" valign="top">
+<b>03-Third-Grade</b>
+<ul>
+<li><b>01-First-Part</b><ul>
+<li><code>01-Introduction-to-Cybersecurity</code></li>
+<li><code>02-Protecting-Your-Personal-Computer</code></li>
+<li><code>03-Creating-Databases</code></li>
+<li><code>04-Database-Queries</code></li>
+<li><code>05-Database-Reports</code></li>
+<li><code>06-Introduction-to-E-Commerce</code></li>
+<li><code>07-Online-Transactions</code></li>
+<li><code>08-Lists-and-Tuples</code></li>
+<li><code>09-Software-Libraries</code></li>
+<li><code>10-Building-GUIs-with-Python</code></li>
+<li><code>11-Dictionaries</code></li>
+<li><code>12-Nested-Lists</code></li>
+<li><code>13-Files</code></li>
+<li><code>Unit-Tests</code></li>
+</ul></li>
+<li><b>02-Second-Part</b><ul>
+<li><code>01-Creating-an-Online-Store</code></li>
+<li><code>02-Designing-the-Online-Store</code></li>
+<li><code>03-Managing-the-Online-Store</code></li>
+<li><code>04-Computer-Maintenance</code></li>
+<li><code>05-Cloud-Storage</code></li>
+<li><code>06-Advanced-Microsoft-Word-Skills</code></li>
+<li><code>07-Advanced-Microsoft-Excel-Skills</code></li>
+<li><code>08-Advanced-Microsoft-PowerPoint-Skills</code></li>
+<li><code>09-Distance-Sensors</code></li>
+<li><code>10-Eye-Sensors</code></li>
+<li><code>11-Bumper-Sensors</code></li>
+<li><code>Unit-Tests</code></li>
+<li><code>Enrichment-Reading</code></li>
+</ul></li>
+</ul>
+</td>
+</tr>
+</table>
