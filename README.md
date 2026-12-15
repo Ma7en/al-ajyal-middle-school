@@ -4,9 +4,9 @@
 <tr><th width="50%">العربية</th><th width="50%">English</th></tr>
 <tr>
 <td dir="rtl" valign="top">
-<ul><li><b><code>01-الصف-الاول</code></b> (1022)<ul>
-<li><b><code>01-القسم-الاول</code></b> (533)<ul>
-<li><b><code>01-أجهزة-الحاسب</code></b> (34)<ul>
+<ul><li><b><code>01-الصف-الاول</code></b> (1030)<ul>
+<li><b><code>01-القسم-الاول</code></b> (541)<ul>
+<li><b><code>01-أجهزة-الحاسب</code></b> (42)<ul>
 <li><b><code>01-مرجع</code></b> (2)<ul>
 <li><code>01-01-01-أجهزة-الحاسب-4649e022.docx</code></li>
 <li><code>01-01-01-أجهزة-الحاسب-4649e022.pdf</code></li>
@@ -40,7 +40,7 @@
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
 </ul></li>
-<li><b><code>07-أوراق-العمل</code></b> (12)<ul>
+<li><b><code>07-أوراق-العمل</code></b> (20)<ul>
 <li><code>01-01-ورقة-عمل-أجهزة-الحاسب.docx</code></li>
 <li><code>01-02-ورقة-عمل-أجهزة-الحاسب.pdf</code></li>
 <li><code>01-03-نموذج-إجابة-أجهزة-الحاسب.docx</code></li>
@@ -53,6 +53,14 @@
 <li><code>03-02-ورقة-عمل-أجهزة-الحاسب.pdf</code></li>
 <li><code>03-03-نموذج-إجابة-أجهزة-الحاسب.docx</code></li>
 <li><code>03-04-نموذج-إجابة-أجهزة-الحاسب.pdf</code></li>
+<li><code>04-01-ورقة-عمل-أنواع-الحواسيب-ومكوناتها-muse.docx</code></li>
+<li><code>04-02-ورقة-عمل-أنواع-الحواسيب-ومكوناتها-muse.pdf</code></li>
+<li><code>05-01-ورقة-عمل-الأجهزة-الملحقة-muse.docx</code></li>
+<li><code>05-02-ورقة-عمل-الأجهزة-الملحقة-muse.pdf</code></li>
+<li><code>06-01-ورقة-عمل-التخزين-ووحداته-muse.docx</code></li>
+<li><code>06-02-ورقة-عمل-التخزين-ووحداته-muse.pdf</code></li>
+<li><code>07-01-اختبار-قصير-أجهزة-الحاسب-muse.docx</code></li>
+<li><code>07-02-اختبار-قصير-أجهزة-الحاسب-muse.pdf</code></li>
 </ul></li>
 <li><code>أجهزة-الحاسب-كتاب-المهارات-الرقمية-١٤٤٨.pdf</code></li>
 </ul></li>
@@ -1456,9 +1464,9 @@
 </ul></li></ul>
 </td>
 <td dir="ltr" valign="top">
-<ul><li><b><code>01-Grade-First</code></b> (1022)<ul>
-<li><b><code>01-Part-First</code></b> (533)<ul>
-<li><b><code>01-Devices-Computer</code></b> (34)<ul>
+<ul><li><b><code>01-Grade-First</code></b> (1030)<ul>
+<li><b><code>01-Part-First</code></b> (541)<ul>
+<li><b><code>01-Devices-Computer</code></b> (42)<ul>
 <li><b><code>01-Reference</code></b> (2)<ul>
 <li><code>01-01-01-Devices-Computer-4649e022.docx</code></li>
 <li><code>01-01-01-Devices-Computer-4649e022.pdf</code></li>
@@ -1492,7 +1500,7 @@
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
 </ul></li>
-<li><b><code>07-Worksheets-Work</code></b> (12)<ul>
+<li><b><code>07-Worksheets-Work</code></b> (20)<ul>
 <li><code>01-01-Worksheet-Devices-الحاسب.docx</code></li>
 <li><code>01-02-Worksheet-Devices-الحاسب.pdf</code></li>
 <li><code>01-03-Answer-Key-Devices-الحاسب.docx</code></li>
@@ -1505,6 +1513,14 @@
 <li><code>03-02-Worksheet-Devices-الحاسب.pdf</code></li>
 <li><code>03-03-Answer-Key-Devices-الحاسب.docx</code></li>
 <li><code>03-04-Answer-Key-Devices-الحاسب.pdf</code></li>
+<li><code>04-01-Worksheet-أنواع-الحواسيب-ومكوناتها-muse.docx</code></li>
+<li><code>04-02-Worksheet-أنواع-الحواسيب-ومكوناتها-muse.pdf</code></li>
+<li><code>05-01-Worksheet-الأجهزة-الملحقة-muse.docx</code></li>
+<li><code>05-02-Worksheet-الأجهزة-الملحقة-muse.pdf</code></li>
+<li><code>06-01-Worksheet-Storage-ووحداته-muse.docx</code></li>
+<li><code>06-02-Worksheet-Storage-ووحداته-muse.pdf</code></li>
+<li><code>07-01-Test-قصير-Devices-Computer-muse.docx</code></li>
+<li><code>07-02-Test-قصير-Devices-Computer-muse.pdf</code></li>
 </ul></li>
 <li><code>Devices-Computer-Digital-Skills-Textbook-١٤٤٨.pdf</code></li>
 </ul></li>
