@@ -309,7 +309,7 @@ const favKey=(g,p,l)=>g+"/"+p+"/"+l;
 function toggleFav(e,g,p,l){e.stopPropagation();const k=favKey(g,p,l);favs.has(k)?favs.delete(k):favs.add(k);localStorage.setItem("ajyal-favs",JSON.stringify([...favs]));render()}
 function applyTheme(dark){document.documentElement.classList.toggle("dark",dark);$("themeBtn").textContent=dark?"☀️":"🌙";localStorage.setItem("ajyal-theme",dark?"dark":"light")}
 function toggleTheme(){applyTheme(!document.documentElement.classList.contains("dark"))}
-const PIN_HASH="c5cb1d3a85997f4c3b4daaffe1535c046c0711464466c19aa053ddc37d636d0c";
+const PIN_HASH="bc83cbb2d6dcba934deedb695609dd3ae689a72b210a8f1b86f6b1bc4c68d348";
 let teacherUnlocked=sessionStorage.getItem("ajyal-teacher")==="1";
 const isAnswerKey=f=>f.name.includes("Answer-Key");
 const visibleFile=f=>teacherUnlocked||!isAnswerKey(f);
