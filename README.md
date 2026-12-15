@@ -33,9 +33,9 @@
 <li><code>01-عرض-أجهزة-الحاسب.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-أجهزة-الحاسب.html</code></li>
+<li><code>02-اختبار-تفاعلي-أجهزة-الحاسب.html</code></li>
+<li><code>03-اختبار-تفاعلي-أجهزة-الحاسب-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -97,9 +97,9 @@
 <li><code>01-عرض-نظام-التشغيل.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-نظام-التشغيل.html</code></li>
+<li><code>02-اختبار-تفاعلي-نظام-التشغيل.html</code></li>
+<li><code>03-اختبار-تفاعلي-نظام-التشغيل-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -152,9 +152,9 @@
 <li><code>01-عرض-إعدادات-نظام-التشغيل-الأساسية.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إعدادات-نظام-التشغيل-الأساسية.html</code></li>
+<li><code>02-اختبار-تفاعلي-إعدادات-نظام-التشغيل-الأساسية.html</code></li>
+<li><code>03-اختبار-تفاعلي-إعدادات-نظام-التشغيل-الأساسية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -208,9 +208,9 @@
 <li><code>01-عرض-التنسيق-المتقدم.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-التنسيق-المتقدم-(معالجة-النصوص).html</code></li>
+<li><code>02-اختبار-تفاعلي-التنسيق-المتقدم-(معالجة-النصوص).html</code></li>
+<li><code>03-اختبار-تفاعلي-التنسيق-المتقدم-(معالجة-النصوص)-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -262,9 +262,9 @@
 <li><code>01-عرض-دمج-المراسلات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-دمج-المراسلات.html</code></li>
+<li><code>02-اختبار-تفاعلي-دمج-المراسلات.html</code></li>
+<li><code>03-اختبار-تفاعلي-دمج-المراسلات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -318,9 +318,9 @@
 <li><code>01-عرض-إتمام-عملية-الدمج.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إتمام-عملية-الدمج.html</code></li>
+<li><code>02-اختبار-تفاعلي-إتمام-عملية-الدمج.html</code></li>
+<li><code>03-اختبار-تفاعلي-إتمام-عملية-الدمج-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -371,9 +371,9 @@
 <li><code>01-عرض-التنسيق-المتقدم-(جداول-البيانات).pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-التنسيق-المتقدم-(جداول-البيانات).html</code></li>
+<li><code>02-اختبار-تفاعلي-التنسيق-المتقدم-(جداول-البيانات).html</code></li>
+<li><code>03-اختبار-تفاعلي-التنسيق-المتقدم-(جداول-البيانات)-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -424,9 +424,9 @@
 <li><code>01-عرض-الدوال-المتقدمة.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الدوال-المتقدمة.html</code></li>
+<li><code>02-اختبار-تفاعلي-الدوال-المتقدمة.html</code></li>
+<li><code>03-اختبار-تفاعلي-الدوال-المتقدمة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -482,9 +482,9 @@
 <li><code>01-عرض-ما-البرنامج.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-ما-البرنامج.html</code></li>
+<li><code>02-اختبار-تفاعلي-ما-البرنامج.html</code></li>
+<li><code>03-اختبار-تفاعلي-ما-البرنامج-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -540,9 +540,9 @@
 <li><code>01-عرض-المتغيرات-والثوابت.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-المتغيرات-والثوابت.html</code></li>
+<li><code>02-اختبار-تفاعلي-المتغيرات-والثوابت.html</code></li>
+<li><code>03-اختبار-تفاعلي-المتغيرات-والثوابت-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -598,9 +598,9 @@
 <li><code>01-عرض-إدخال-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إدخال-البيانات.html</code></li>
+<li><code>02-اختبار-تفاعلي-إدخال-البيانات.html</code></li>
+<li><code>03-اختبار-تفاعلي-إدخال-البيانات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -656,9 +656,9 @@
 <li><code>01-عرض-المعاملات-في-بايثون.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-المعاملات-في-بايثون.html</code></li>
+<li><code>02-اختبار-تفاعلي-المعاملات-في-بايثون.html</code></li>
+<li><code>03-اختبار-تفاعلي-المعاملات-في-بايثون-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -716,9 +716,9 @@
 <li><code>01-عرض-الرسم-باستخدام-البرمجة.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الرسم-باستخدام-البرمجة.html</code></li>
+<li><code>02-اختبار-تفاعلي-الرسم-باستخدام-البرمجة.html</code></li>
+<li><code>03-اختبار-تفاعلي-الرسم-باستخدام-البرمجة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -799,9 +799,9 @@
 <li><code>01-عرض-شبكة-الإنترنت.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-شبكة-الإنترنت.html</code></li>
+<li><code>02-اختبار-تفاعلي-شبكة-الإنترنت.html</code></li>
+<li><code>03-اختبار-تفاعلي-شبكة-الإنترنت-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -861,9 +861,9 @@
 <li><code>01-عرض-إرسال-واستقبال-رسائل-البريد-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إرسال-واستقبال-رسائل-البريد-الإلكتروني.html</code></li>
+<li><code>02-اختبار-تفاعلي-إرسال-واستقبال-رسائل-البريد-الإلكتروني.html</code></li>
+<li><code>03-اختبار-تفاعلي-إرسال-واستقبال-رسائل-البريد-الإلكتروني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -917,9 +917,9 @@
 <li><code>01-عرض-تنظيم-البريد-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-تنظيم-البريد-الإلكتروني.html</code></li>
+<li><code>02-اختبار-تفاعلي-تنظيم-البريد-الإلكتروني.html</code></li>
+<li><code>03-اختبار-تفاعلي-تنظيم-البريد-الإلكتروني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -970,9 +970,9 @@
 <li><code>01-عرض-الاستخدام-الآمن-للإنترنت.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الاستخدام-الآمن-للإنترنت.html</code></li>
+<li><code>02-اختبار-تفاعلي-الاستخدام-الآمن-للإنترنت.html</code></li>
+<li><code>03-اختبار-تفاعلي-الاستخدام-الآمن-للإنترنت-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1024,9 +1024,9 @@
 <li><code>01-عرض-الدوال-المنطقية.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الدوال-المنطقية.html</code></li>
+<li><code>02-اختبار-تفاعلي-الدوال-المنطقية.html</code></li>
+<li><code>03-اختبار-تفاعلي-الدوال-المنطقية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1077,9 +1077,9 @@
 <li><code>01-عرض-تنسيق-المخططات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-تنسيق-المخططات.html</code></li>
+<li><code>02-اختبار-تفاعلي-تنسيق-المخططات.html</code></li>
+<li><code>03-اختبار-تفاعلي-تنسيق-المخططات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1131,9 +1131,9 @@
 <li><code>01-عرض-الشرائح-والنصوص-والصور.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الشرائح-والنصوص-والصور.html</code></li>
+<li><code>02-اختبار-تفاعلي-الشرائح-والنصوص-والصور.html</code></li>
+<li><code>03-اختبار-تفاعلي-الشرائح-والنصوص-والصور-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1185,9 +1185,9 @@
 <li><code>01-عرض-تأثيرات-الوسائط-المتعددة-المتقدمة.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-تأثيرات-الوسائط-المتعددة-المتقدمة.html</code></li>
+<li><code>02-اختبار-تفاعلي-تأثيرات-الوسائط-المتعددة-المتقدمة.html</code></li>
+<li><code>03-اختبار-تفاعلي-تأثيرات-الوسائط-المتعددة-المتقدمة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1239,9 +1239,9 @@
 <li><code>01-عرض-المخططات-البيانية-ونصائح-لعرض-متميز.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-المخططات-البيانية-ونصائح-لعرض-متميز.html</code></li>
+<li><code>02-اختبار-تفاعلي-المخططات-البيانية-ونصائح-لعرض-متميز.html</code></li>
+<li><code>03-اختبار-تفاعلي-المخططات-البيانية-ونصائح-لعرض-متميز-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1292,9 +1292,9 @@
 <li><code>01-عرض-الروبوتات-الافتراضية.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الروبوتات-الافتراضية.html</code></li>
+<li><code>02-اختبار-تفاعلي-الروبوتات-الافتراضية.html</code></li>
+<li><code>03-اختبار-تفاعلي-الروبوتات-الافتراضية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1352,9 +1352,9 @@
 <li><code>01-عرض-الإحداثيات-في-البرمجة.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الإحداثيات-في-البرمجة.html</code></li>
+<li><code>02-اختبار-تفاعلي-الإحداثيات-في-البرمجة.html</code></li>
+<li><code>03-اختبار-تفاعلي-الإحداثيات-في-البرمجة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1407,9 +1407,9 @@
 <li><code>01-عرض-الحركة-التلقائية.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الحركة-التلقائية.html</code></li>
+<li><code>02-اختبار-تفاعلي-الحركة-التلقائية.html</code></li>
+<li><code>03-اختبار-تفاعلي-الحركة-التلقائية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -1493,9 +1493,9 @@
 <li><code>01-Presentation-Devices-الحاسب.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Devices-الحاسب.html</code></li>
+<li><code>02-Interactive-Quiz-Devices-الحاسب.html</code></li>
+<li><code>03-Interactive-Quiz-Devices-Computer-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1557,9 +1557,9 @@
 <li><code>01-Presentation-System-التشغيل.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-System-التشغيل.html</code></li>
+<li><code>02-Interactive-Quiz-System-التشغيل.html</code></li>
+<li><code>03-Interactive-Quiz-System-Operating-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1612,9 +1612,9 @@
 <li><code>01-Presentation-Settings-System-Operating-الأساسية.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Settings-System-Operating-الأساسية.html</code></li>
+<li><code>02-Interactive-Quiz-Settings-System-Operating-الأساسية.html</code></li>
+<li><code>03-Interactive-Quiz-Settings-System-Operating-Basic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1668,9 +1668,9 @@
 <li><code>01-Presentation-Formatting-المتقدم.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Formatting-Advanced-(Word-النصوص).html</code></li>
+<li><code>02-Interactive-Quiz-Formatting-Advanced-(Word-النصوص).html</code></li>
+<li><code>03-Interactive-Quiz-Formatting-Advanced-(Word-Processing)-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1722,9 +1722,9 @@
 <li><code>01-Presentation-Mail-المراسلات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Mail-المراسلات.html</code></li>
+<li><code>02-Interactive-Quiz-Mail-المراسلات.html</code></li>
+<li><code>03-Interactive-Quiz-Mail-Merge-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1778,9 +1778,9 @@
 <li><code>01-Presentation-Completing-الدمج.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Completing-الدمج.html</code></li>
+<li><code>02-Interactive-Quiz-Completing-الدمج.html</code></li>
+<li><code>03-Interactive-Quiz-Completing-Merge-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1831,9 +1831,9 @@
 <li><code>01-Presentation-Formatting-Advanced-(Spreadsheets-البيانات).pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Formatting-Advanced-(Spreadsheets-البيانات).html</code></li>
+<li><code>02-Interactive-Quiz-Formatting-Advanced-(Spreadsheets-البيانات).html</code></li>
+<li><code>03-Interactive-Quiz-Formatting-Advanced-(Spreadsheets-Data)-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1884,9 +1884,9 @@
 <li><code>01-Presentation-Functions-المتقدمة.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Functions-المتقدمة.html</code></li>
+<li><code>02-Interactive-Quiz-Functions-المتقدمة.html</code></li>
+<li><code>03-Interactive-Quiz-Functions-Advanced-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -1942,9 +1942,9 @@
 <li><code>01-Presentation-What-is-البرنامج.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-What-is-البرنامج.html</code></li>
+<li><code>02-Interactive-Quiz-What-is-البرنامج.html</code></li>
+<li><code>03-Interactive-Quiz-What-is-Program-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2000,9 +2000,9 @@
 <li><code>01-Presentation-Variables-والثوابت.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Variables-والثوابت.html</code></li>
+<li><code>02-Interactive-Quiz-Variables-والثوابت.html</code></li>
+<li><code>03-Interactive-Quiz-Variables-and-Constants-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2058,9 +2058,9 @@
 <li><code>01-Presentation-Input-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Input-البيانات.html</code></li>
+<li><code>02-Interactive-Quiz-Input-البيانات.html</code></li>
+<li><code>03-Interactive-Quiz-Input-Data-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2116,9 +2116,9 @@
 <li><code>01-Presentation-Operators-in-بايثون.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Operators-in-بايثون.html</code></li>
+<li><code>02-Interactive-Quiz-Operators-in-بايثون.html</code></li>
+<li><code>03-Interactive-Quiz-Operators-in-Python-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2176,9 +2176,9 @@
 <li><code>01-Presentation-Drawing-Using-البرمجة.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Drawing-Using-البرمجة.html</code></li>
+<li><code>02-Interactive-Quiz-Drawing-Using-البرمجة.html</code></li>
+<li><code>03-Interactive-Quiz-Drawing-Using-Programming-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2259,9 +2259,9 @@
 <li><code>01-Presentation-Network-الإنترنت.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Network-الإنترنت.html</code></li>
+<li><code>02-Interactive-Quiz-Network-الإنترنت.html</code></li>
+<li><code>03-Interactive-Quiz-Network-Internet-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2321,9 +2321,9 @@
 <li><code>01-Presentation-Sending-and-Receiving-Messages-Email-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Sending-and-Receiving-Messages-Email-الإلكتروني.html</code></li>
+<li><code>02-Interactive-Quiz-Sending-and-Receiving-Messages-Email-الإلكتروني.html</code></li>
+<li><code>03-Interactive-Quiz-Sending-and-Receiving-Messages-Email-Electronic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2377,9 +2377,9 @@
 <li><code>01-Presentation-Organizing-Email-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Organizing-Email-الإلكتروني.html</code></li>
+<li><code>02-Interactive-Quiz-Organizing-Email-الإلكتروني.html</code></li>
+<li><code>03-Interactive-Quiz-Organizing-Email-Electronic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2430,9 +2430,9 @@
 <li><code>01-Presentation-Use-Safe-للإنترنت.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Use-Safe-للإنترنت.html</code></li>
+<li><code>02-Interactive-Quiz-Use-Safe-للإنترنت.html</code></li>
+<li><code>03-Interactive-Quiz-Use-Safe-Internet-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2484,9 +2484,9 @@
 <li><code>01-Presentation-Functions-المنطقية.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Functions-المنطقية.html</code></li>
+<li><code>02-Interactive-Quiz-Functions-المنطقية.html</code></li>
+<li><code>03-Interactive-Quiz-Functions-Logical-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2537,9 +2537,9 @@
 <li><code>01-Presentation-Formatting-المخططات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Formatting-المخططات.html</code></li>
+<li><code>02-Interactive-Quiz-Formatting-المخططات.html</code></li>
+<li><code>03-Interactive-Quiz-Formatting-Charts-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2591,9 +2591,9 @@
 <li><code>01-Presentation-Slides-and-Text-والصور.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Slides-and-Text-والصور.html</code></li>
+<li><code>02-Interactive-Quiz-Slides-and-Text-والصور.html</code></li>
+<li><code>03-Interactive-Quiz-Slides-and-Text-and-Images-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2645,9 +2645,9 @@
 <li><code>01-Presentation-Effects-Media-Multimedia-المتقدمة.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Effects-Media-Multimedia-المتقدمة.html</code></li>
+<li><code>02-Interactive-Quiz-Effects-Media-Multimedia-المتقدمة.html</code></li>
+<li><code>03-Interactive-Quiz-Effects-Media-Multimedia-Advanced-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2699,9 +2699,9 @@
 <li><code>01-Presentation-Charts-and-Tips-Presentation-متميز.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Charts-and-Tips-Presentation-متميز.html</code></li>
+<li><code>02-Interactive-Quiz-Charts-and-Tips-Presentation-متميز.html</code></li>
+<li><code>03-Interactive-Quiz-Charts-and-Tips-Presentation-Outstanding-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2752,9 +2752,9 @@
 <li><code>01-Presentation-Robots-الافتراضية.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Robots-الافتراضية.html</code></li>
+<li><code>02-Interactive-Quiz-Robots-الافتراضية.html</code></li>
+<li><code>03-Interactive-Quiz-Robots-Virtual-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2812,9 +2812,9 @@
 <li><code>01-Presentation-Coordinates-in-البرمجة.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Coordinates-in-البرمجة.html</code></li>
+<li><code>02-Interactive-Quiz-Coordinates-in-البرمجة.html</code></li>
+<li><code>03-Interactive-Quiz-Coordinates-in-Programming-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2867,9 +2867,9 @@
 <li><code>01-Presentation-Movement-التلقائية.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Movement-التلقائية.html</code></li>
+<li><code>02-Interactive-Quiz-Movement-التلقائية.html</code></li>
+<li><code>03-Interactive-Quiz-Movement-Automatic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -2963,7 +2963,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الوسائط-المتعددة.html</code></li>
 <li><code>02-اختبار-تفاعلي-الوسائط-المتعددة.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الوسائط-المتعددة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الوسائط-المتعددة.txt</code></li>
@@ -3018,7 +3018,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-إنشاء-فيلم.html</code></li>
 <li><code>02-اختبار-تفاعلي-إنشاء-فيلم.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-إنشاء-فيلم-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-إنشاء-فيلم.txt</code></li>
@@ -3071,7 +3071,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-التأثيرات-البصرية.html</code></li>
 <li><code>02-اختبار-تفاعلي-التأثيرات-البصرية.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-التأثيرات-البصرية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-التأثيرات-البصرية.txt</code></li>
@@ -3125,7 +3125,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-مقدمة-إلى-مخطط-المعلومات-البياني.html</code></li>
 <li><code>02-اختبار-تفاعلي-مقدمة-إلى-مخطط-المعلومات-البياني.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-مقدمة-إلى-مخطط-المعلومات-البياني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-مقدمة-إلى-مخطط-المعلومات-البياني.txt</code></li>
@@ -3179,7 +3179,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-تخصيص-التصميم.html</code></li>
 <li><code>02-اختبار-تفاعلي-تخصيص-التصميم.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-تخصيص-التصميم-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-تخصيص-التصميم.txt</code></li>
@@ -3234,7 +3234,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-المعاملات-الشرطية-والمعاملات-المنطقية-في-بايثون.html</code></li>
 <li><code>02-اختبار-تفاعلي-المعاملات-الشرطية-والمعاملات-المنطقية-في-بايثون.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-المعاملات-الشرطية-والمعاملات-المنطقية-في-بايثون-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-المعاملات-الشرطية-والمعاملات-المنطقية-في-بايثون.txt</code></li>
@@ -3288,7 +3288,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الجمل-الشرطية-في-البايثون.html</code></li>
 <li><code>02-اختبار-تفاعلي-الجمل-الشرطية-في-البايثون.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الجمل-الشرطية-في-البايثون-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الجمل-الشرطية-في-البايثون.txt</code></li>
@@ -3344,7 +3344,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-اتخاذ-القرارات.html</code></li>
 <li><code>02-اختبار-تفاعلي-اتخاذ-القرارات.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-اتخاذ-القرارات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-اتخاذ-القرارات.txt</code></li>
@@ -3397,7 +3397,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الشروط-المتداخلة.html</code></li>
 <li><code>02-اختبار-تفاعلي-الشروط-المتداخلة.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الشروط-المتداخلة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الشروط-المتداخلة.txt</code></li>
@@ -3457,7 +3457,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الحلقات.html</code></li>
 <li><code>02-اختبار-تفاعلي-الحلقات.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الحلقات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الحلقات.txt</code></li>
@@ -3515,7 +3515,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الحلقات-المتداخلة.html</code></li>
 <li><code>02-اختبار-تفاعلي-الحلقات-المتداخلة.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الحلقات-المتداخلة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الحلقات-المتداخلة.txt</code></li>
@@ -3576,7 +3576,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الدوال.html</code></li>
 <li><code>02-اختبار-تفاعلي-الدوال.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الدوال-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الدوال.txt</code></li>
@@ -3631,7 +3631,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-جداول-بيانات-إكسل-في-بايثون.html</code></li>
 <li><code>02-اختبار-تفاعلي-جداول-بيانات-إكسل-في-بايثون.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-جداول-بيانات-إكسل-في-بايثون-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-جداول-بيانات-إكسل-في-بايثون.txt</code></li>
@@ -3710,7 +3710,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-قواعد-البيانات-والنماذج.html</code></li>
 <li><code>02-اختبار-تفاعلي-قواعد-البيانات-والنماذج.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-قواعد-البيانات-والنماذج-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-قواعد-البيانات-والنماذج.txt</code></li>
@@ -3762,7 +3762,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-التعامل-مع-قاعدة-البيانات.html</code></li>
 <li><code>02-اختبار-تفاعلي-التعامل-مع-قاعدة-البيانات.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-التعامل-مع-قاعدة-البيانات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-التعامل-مع-قاعدة-البيانات.txt</code></li>
@@ -3818,7 +3818,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-العمليات-الحسابية-المركبة.html</code></li>
 <li><code>02-اختبار-تفاعلي-العمليات-الحسابية-المركبة.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-العمليات-الحسابية-المركبة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-العمليات-الحسابية-المركبة.txt</code></li>
@@ -3874,7 +3874,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-الدوال-والمراجع.html</code></li>
 <li><code>02-اختبار-تفاعلي-الدوال-والمراجع.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-الدوال-والمراجع-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-الدوال-والمراجع.txt</code></li>
@@ -3925,7 +3925,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-أساسيات-الشبكات.html</code></li>
 <li><code>02-اختبار-تفاعلي-أساسيات-الشبكات.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-أساسيات-الشبكات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-أساسيات-الشبكات.txt</code></li>
@@ -3975,7 +3975,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-أدوات-التواصل-والمواطنة-الرقمية.html</code></li>
 <li><code>02-اختبار-تفاعلي-أدوات-التواصل-والمواطنة-الرقمية.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-أدوات-التواصل-والمواطنة-الرقمية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-أدوات-التواصل-والمواطنة-الرقمية.txt</code></li>
@@ -4028,7 +4028,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-المخططات-البيانية-المتقدمة.html</code></li>
 <li><code>02-اختبار-تفاعلي-المخططات-البيانية-المتقدمة.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-المخططات-البيانية-المتقدمة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-المخططات-البيانية-المتقدمة.txt</code></li>
@@ -4081,7 +4081,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-التعامل-مع-المخططات-البيانية.html</code></li>
 <li><code>02-اختبار-تفاعلي-التعامل-مع-المخططات-البيانية.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-التعامل-مع-المخططات-البيانية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-التعامل-مع-المخططات-البيانية.txt</code></li>
@@ -4142,7 +4142,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-التحكم-في-الروبوت.html</code></li>
 <li><code>02-اختبار-تفاعلي-التحكم-في-الروبوت.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-التحكم-في-الروبوت-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-التحكم-في-الروبوت.txt</code></li>
@@ -4198,7 +4198,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-البرمجة-التركيبية.html</code></li>
 <li><code>02-اختبار-تفاعلي-البرمجة-التركيبية.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-البرمجة-التركيبية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-البرمجة-التركيبية.txt</code></li>
@@ -4283,7 +4283,7 @@
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
 <li><code>01-اختبار-تفاعلي-قسم-الذكاء-الاصطناعي.html</code></li>
 <li><code>02-اختبار-تفاعلي-قسم-الذكاء-الاصطناعي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>03-اختبار-تفاعلي-قسم-الذكاء-الاصطناعي-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-شرح-قسم-الذكاء-الاصطناعي.txt</code></li>
@@ -4347,7 +4347,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Media-المتعددة.html</code></li>
 <li><code>02-Interactive-Quiz-Media-المتعددة.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Media-Multimedia-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Media-المتعددة.txt</code></li>
@@ -4402,7 +4402,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Creating-فيلم.html</code></li>
 <li><code>02-Interactive-Quiz-Creating-فيلم.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Creating-Film-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Creating-فيلم.txt</code></li>
@@ -4455,7 +4455,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Effects-البصرية.html</code></li>
 <li><code>02-Interactive-Quiz-Effects-البصرية.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Effects-Visual-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Effects-البصرية.txt</code></li>
@@ -4509,7 +4509,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Introduction-to-Chart-Information-البياني.html</code></li>
 <li><code>02-Interactive-Quiz-Introduction-to-Chart-Information-البياني.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Introduction-to-Chart-Information-Infographic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Introduction-to-Chart-Information-البياني.txt</code></li>
@@ -4563,7 +4563,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Customizing-التصميم.html</code></li>
 <li><code>02-Interactive-Quiz-Customizing-التصميم.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Customizing-Design-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Customizing-التصميم.txt</code></li>
@@ -4618,7 +4618,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Operators-Conditional-and-Operators-Logical-in-بايثون.html</code></li>
 <li><code>02-Interactive-Quiz-Operators-Conditional-and-Operators-Logical-in-بايثون.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Operators-Conditional-and-Operators-Logical-in-Python-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Operators-Conditional-and-Operators-Logical-in-بايثون.txt</code></li>
@@ -4672,7 +4672,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Statements-Conditional-in-البايثون.html</code></li>
 <li><code>02-Interactive-Quiz-Statements-Conditional-in-البايثون.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Statements-Conditional-in-Python-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Statements-Conditional-in-البايثون.txt</code></li>
@@ -4728,7 +4728,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Decision-القرارات.html</code></li>
 <li><code>02-Interactive-Quiz-Decision-القرارات.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Decision-Making-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Decision-القرارات.txt</code></li>
@@ -4781,7 +4781,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Conditions-المتداخلة.html</code></li>
 <li><code>02-Interactive-Quiz-Conditions-المتداخلة.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Conditions-Nested-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Conditions-المتداخلة.txt</code></li>
@@ -4841,7 +4841,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-الحلقات.html</code></li>
 <li><code>02-Interactive-Quiz-الحلقات.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Loops-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-الحلقات.txt</code></li>
@@ -4899,7 +4899,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Loops-المتداخلة.html</code></li>
 <li><code>02-Interactive-Quiz-Loops-المتداخلة.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Loops-Nested-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Loops-المتداخلة.txt</code></li>
@@ -4960,7 +4960,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-الدوال.html</code></li>
 <li><code>02-Interactive-Quiz-الدوال.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Functions-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-الدوال.txt</code></li>
@@ -5015,7 +5015,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Spreadsheets-Data-Excel-in-بايثون.html</code></li>
 <li><code>02-Interactive-Quiz-Spreadsheets-Data-Excel-in-بايثون.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Spreadsheets-Data-Excel-in-Python-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Spreadsheets-Data-Excel-in-بايثون.txt</code></li>
@@ -5094,7 +5094,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Databases-Data-والنماذج.html</code></li>
 <li><code>02-Interactive-Quiz-Databases-Data-والنماذج.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Databases-Data-and-Forms-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Databases-Data-والنماذج.txt</code></li>
@@ -5146,7 +5146,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Working-with-Database-البيانات.html</code></li>
 <li><code>02-Interactive-Quiz-Working-with-Database-البيانات.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Working-with-Database-Data-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Working-with-Database-البيانات.txt</code></li>
@@ -5202,7 +5202,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Operations-Arithmetic-المركبة.html</code></li>
 <li><code>02-Interactive-Quiz-Operations-Arithmetic-المركبة.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Operations-Arithmetic-Compound-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Operations-Arithmetic-المركبة.txt</code></li>
@@ -5258,7 +5258,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Functions-والمراجع.html</code></li>
 <li><code>02-Interactive-Quiz-Functions-والمراجع.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Functions-and-References-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Functions-والمراجع.txt</code></li>
@@ -5309,7 +5309,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Basics-الشبكات.html</code></li>
 <li><code>02-Interactive-Quiz-Basics-الشبكات.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Basics-Networking-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Basics-الشبكات.txt</code></li>
@@ -5359,7 +5359,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Tools-Communication-and-Citizenship-الرقمية.html</code></li>
 <li><code>02-Interactive-Quiz-Tools-Communication-and-Citizenship-الرقمية.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Tools-Communication-and-Citizenship-Digital-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Tools-Communication-and-Citizenship-الرقمية.txt</code></li>
@@ -5412,7 +5412,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Charts-المتقدمة.html</code></li>
 <li><code>02-Interactive-Quiz-Charts-المتقدمة.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Charts-Advanced-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Charts-المتقدمة.txt</code></li>
@@ -5465,7 +5465,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Working-with-Charts-البيانية.html</code></li>
 <li><code>02-Interactive-Quiz-Working-with-Charts-البيانية.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Working-with-Charts-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Working-with-Charts-البيانية.txt</code></li>
@@ -5526,7 +5526,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Control-in-الروبوت.html</code></li>
 <li><code>02-Interactive-Quiz-Control-in-الروبوت.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Control-in-Robot-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Control-in-الروبوت.txt</code></li>
@@ -5582,7 +5582,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Programming-التركيبية.html</code></li>
 <li><code>02-Interactive-Quiz-Programming-التركيبية.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Programming-Block-Based-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Programming-التركيبية.txt</code></li>
@@ -5667,7 +5667,7 @@
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
 <li><code>01-Interactive-Quiz-Section-Artificial-الاصطناعي.html</code></li>
 <li><code>02-Interactive-Quiz-Section-Artificial-الاصطناعي.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>03-Interactive-Quiz-Section-Artificial-Intelligence-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Links-Explanation-Section-Artificial-الاصطناعي.txt</code></li>
@@ -5728,9 +5728,9 @@
 <li><code>01-عرض-مقدمة-في-الأمن-السيبراني.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مقدمة-في-الأمن-السيبراني.html</code></li>
+<li><code>02-اختبار-تفاعلي-مقدمة-في-الأمن-السيبراني.html</code></li>
+<li><code>03-اختبار-تفاعلي-مقدمة-في-الأمن-السيبراني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -5784,9 +5784,9 @@
 <li><code>01-عرض-حماية-جهاز-الحاسب-الشخصي.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-حماية-جهاز-الحاسب-الشخصي.html</code></li>
+<li><code>02-اختبار-تفاعلي-حماية-جهاز-الحاسب-الشخصي.html</code></li>
+<li><code>03-اختبار-تفاعلي-حماية-جهاز-الحاسب-الشخصي-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -5836,9 +5836,9 @@
 <li><code>01-عرض-إنشاء-قواعد-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إنشاء-قواعد-البيانات.html</code></li>
+<li><code>02-اختبار-تفاعلي-إنشاء-قواعد-البيانات.html</code></li>
+<li><code>03-اختبار-تفاعلي-إنشاء-قواعد-البيانات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -5888,9 +5888,9 @@
 <li><code>01-عرض-الاستعلام-في-قاعدة-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الاستعلام-في-قاعدة-البيانات.html</code></li>
+<li><code>02-اختبار-تفاعلي-الاستعلام-في-قاعدة-البيانات.html</code></li>
+<li><code>03-اختبار-تفاعلي-الاستعلام-في-قاعدة-البيانات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -5940,9 +5940,9 @@
 <li><code>01-عرض-التقارير-في-قواعد-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-التقارير-في-قواعد-البيانات.html</code></li>
+<li><code>02-اختبار-تفاعلي-التقارير-في-قواعد-البيانات.html</code></li>
+<li><code>03-اختبار-تفاعلي-التقارير-في-قواعد-البيانات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -5992,9 +5992,9 @@
 <li><code>01-عرض-مقدمة-في-التجارة-الإلكترونية.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مقدمة-في-التجارة-الإلكترونية.html</code></li>
+<li><code>02-اختبار-تفاعلي-مقدمة-في-التجارة-الإلكترونية.html</code></li>
+<li><code>03-اختبار-تفاعلي-مقدمة-في-التجارة-الإلكترونية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6043,9 +6043,9 @@
 <li><code>01-عرض-التعاملات-عبر-الإنترنت.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-التعاملات-عبر-الإنترنت.html</code></li>
+<li><code>02-اختبار-تفاعلي-التعاملات-عبر-الإنترنت.html</code></li>
+<li><code>03-اختبار-تفاعلي-التعاملات-عبر-الإنترنت-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6103,9 +6103,9 @@
 <li><code>01-عرض-القوائم-وصفوف-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-القوائم-وصفوف-البيانات.html</code></li>
+<li><code>02-اختبار-تفاعلي-القوائم-وصفوف-البيانات.html</code></li>
+<li><code>03-اختبار-تفاعلي-القوائم-وصفوف-البيانات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6164,9 +6164,9 @@
 <li><code>01-عرض-المكتبات-البرمجية.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-المكتبات-البرمجية.html</code></li>
+<li><code>02-اختبار-تفاعلي-المكتبات-البرمجية.html</code></li>
+<li><code>03-اختبار-تفاعلي-المكتبات-البرمجية-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6227,9 +6227,9 @@
 <li><code>01-عرض-بناء-الواجهات-الرسومية-بلغة-البايثون.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-بناء-الواجهات-الرسومية-بلغة-البايثون.html</code></li>
+<li><code>02-اختبار-تفاعلي-بناء-الواجهات-الرسومية-بلغة-البايثون.html</code></li>
+<li><code>03-اختبار-تفاعلي-بناء-الواجهات-الرسومية-بلغة-البايثون-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6287,9 +6287,9 @@
 <li><code>01-عرض-القواميس.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-القواميس.html</code></li>
+<li><code>02-اختبار-تفاعلي-القواميس.html</code></li>
+<li><code>03-اختبار-تفاعلي-القواميس-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6343,9 +6343,9 @@
 <li><code>01-عرض-القوائم-المتداخلة.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-القوائم-المتداخلة.html</code></li>
+<li><code>02-اختبار-تفاعلي-القوائم-المتداخلة.html</code></li>
+<li><code>03-اختبار-تفاعلي-القوائم-المتداخلة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6402,9 +6402,9 @@
 <li><code>01-عرض-الملفات.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-الملفات.html</code></li>
+<li><code>02-اختبار-تفاعلي-الملفات.html</code></li>
+<li><code>03-اختبار-تفاعلي-الملفات-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6487,9 +6487,9 @@
 <li><code>01-عرض-إنشاء-المتجر-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إنشاء-المتجر-الإلكتروني.html</code></li>
+<li><code>02-اختبار-تفاعلي-إنشاء-المتجر-الإلكتروني.html</code></li>
+<li><code>03-اختبار-تفاعلي-إنشاء-المتجر-الإلكتروني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6543,9 +6543,9 @@
 <li><code>01-عرض-تصميم-المتجر-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-تصميم-المتجر-الإلكتروني.html</code></li>
+<li><code>02-اختبار-تفاعلي-تصميم-المتجر-الإلكتروني.html</code></li>
+<li><code>03-اختبار-تفاعلي-تصميم-المتجر-الإلكتروني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6599,9 +6599,9 @@
 <li><code>01-عرض-إدارة-المتجر-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-إدارة-المتجر-الإلكتروني.html</code></li>
+<li><code>02-اختبار-تفاعلي-إدارة-المتجر-الإلكتروني.html</code></li>
+<li><code>03-اختبار-تفاعلي-إدارة-المتجر-الإلكتروني-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6654,9 +6654,9 @@
 <li><code>01-عرض-صيانة-أجهزة-الحاسب.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-صيانة-أجهزة-الحاسب.html</code></li>
+<li><code>02-اختبار-تفاعلي-صيانة-أجهزة-الحاسب.html</code></li>
+<li><code>03-اختبار-تفاعلي-صيانة-أجهزة-الحاسب-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6706,9 +6706,9 @@
 <li><code>01-عرض-التخزين-السحابي.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-التخزين-السحابي.html</code></li>
+<li><code>02-اختبار-تفاعلي-التخزين-السحابي.html</code></li>
+<li><code>03-اختبار-تفاعلي-التخزين-السحابي-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6762,9 +6762,9 @@
 <li><code>01-عرض-مهارات-متقدمة-في-مايكروسوفت-وورد.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-وورد.html</code></li>
+<li><code>02-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-وورد.html</code></li>
+<li><code>03-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-وورد-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6815,9 +6815,9 @@
 <li><code>01-عرض-مهارات-متقدمة-في-مايكروسوفت-إكسل.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-إكسل.html</code></li>
+<li><code>02-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-إكسل.html</code></li>
+<li><code>03-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-إكسل-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6869,9 +6869,9 @@
 <li><code>01-عرض-مهارات-متقدمة-في-مايكروسوفت-باوربوينت.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-باوربوينت.html</code></li>
+<li><code>02-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-باوربوينت.html</code></li>
+<li><code>03-اختبار-تفاعلي-مهارات-متقدمة-في-مايكروسوفت-باوربوينت-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6928,9 +6928,9 @@
 <li><code>01-عرض-مستشعرات-المسافة.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مستشعرات-المسافة.html</code></li>
+<li><code>02-اختبار-تفاعلي-مستشعرات-المسافة.html</code></li>
+<li><code>03-اختبار-تفاعلي-مستشعرات-المسافة-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -6987,9 +6987,9 @@
 <li><code>01-عرض-مستشعرات-العين.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مستشعرات-العين.html</code></li>
+<li><code>02-اختبار-تفاعلي-مستشعرات-العين.html</code></li>
+<li><code>03-اختبار-تفاعلي-مستشعرات-العين-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -7044,9 +7044,9 @@
 <li><code>01-عرض-مستشعرات-الاصطدام.pdf</code></li>
 </ul></li>
 <li><b><code>05-اختبارات-تفاعلية</code></b> (3)<ul>
-<li><code>01-اختبار-تفاعلي.html</code></li>
-<li><code>02-اختبار-تفاعلي.html</code></li>
-<li><code>03-اختبار-تفاعلي-muse.html</code></li>
+<li><code>01-اختبار-تفاعلي-مستشعرات-الاصطدام.html</code></li>
+<li><code>02-اختبار-تفاعلي-مستشعرات-الاصطدام.html</code></li>
+<li><code>03-اختبار-تفاعلي-مستشعرات-الاصطدام-muse.html</code></li>
 </ul></li>
 <li><b><code>06-الفيديوهات</code></b> (1)<ul>
 <li><code>روابط-الفيديو.txt</code></li>
@@ -7134,9 +7134,9 @@
 <li><code>01-Presentation-Introduction-in-Security-السيبراني.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Introduction-in-Security-السيبراني.html</code></li>
+<li><code>02-Interactive-Quiz-Introduction-in-Security-السيبراني.html</code></li>
+<li><code>03-Interactive-Quiz-Introduction-in-Security-Cyber-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7190,9 +7190,9 @@
 <li><code>01-Presentation-Protecting-Device-Computer-الشخصي.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Protecting-Device-Computer-الشخصي.html</code></li>
+<li><code>02-Interactive-Quiz-Protecting-Device-Computer-الشخصي.html</code></li>
+<li><code>03-Interactive-Quiz-Protecting-Device-Computer-Personal-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7242,9 +7242,9 @@
 <li><code>01-Presentation-Creating-Databases-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Creating-Databases-البيانات.html</code></li>
+<li><code>02-Interactive-Quiz-Creating-Databases-البيانات.html</code></li>
+<li><code>03-Interactive-Quiz-Creating-Databases-Data-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7294,9 +7294,9 @@
 <li><code>01-Presentation-Queries-in-Database-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Queries-in-Database-البيانات.html</code></li>
+<li><code>02-Interactive-Quiz-Queries-in-Database-البيانات.html</code></li>
+<li><code>03-Interactive-Quiz-Queries-in-Database-Data-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7346,9 +7346,9 @@
 <li><code>01-Presentation-Reports-in-Databases-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Reports-in-Databases-البيانات.html</code></li>
+<li><code>02-Interactive-Quiz-Reports-in-Databases-البيانات.html</code></li>
+<li><code>03-Interactive-Quiz-Reports-in-Databases-Data-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7398,9 +7398,9 @@
 <li><code>01-Presentation-Introduction-in-Commerce-الإلكترونية.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Introduction-in-Commerce-الإلكترونية.html</code></li>
+<li><code>02-Interactive-Quiz-Introduction-in-Commerce-الإلكترونية.html</code></li>
+<li><code>03-Interactive-Quiz-Introduction-in-Commerce-Electronic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7449,9 +7449,9 @@
 <li><code>01-Presentation-Transactions-Online-الإنترنت.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Transactions-Online-الإنترنت.html</code></li>
+<li><code>02-Interactive-Quiz-Transactions-Online-الإنترنت.html</code></li>
+<li><code>03-Interactive-Quiz-Transactions-Online-Internet-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7509,9 +7509,9 @@
 <li><code>01-Presentation-Lists-and-Tuples-البيانات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Lists-and-Tuples-البيانات.html</code></li>
+<li><code>02-Interactive-Quiz-Lists-and-Tuples-البيانات.html</code></li>
+<li><code>03-Interactive-Quiz-Lists-and-Tuples-Data-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7570,9 +7570,9 @@
 <li><code>01-Presentation-Libraries-البرمجية.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Libraries-البرمجية.html</code></li>
+<li><code>02-Interactive-Quiz-Libraries-البرمجية.html</code></li>
+<li><code>03-Interactive-Quiz-Libraries-Software-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7633,9 +7633,9 @@
 <li><code>01-Presentation-Building-Interfaces-Graphical-in-البايثون.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Building-Interfaces-Graphical-in-البايثون.html</code></li>
+<li><code>02-Interactive-Quiz-Building-Interfaces-Graphical-in-البايثون.html</code></li>
+<li><code>03-Interactive-Quiz-Building-Interfaces-Graphical-in-Python-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7693,9 +7693,9 @@
 <li><code>01-Presentation-القواميس.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-القواميس.html</code></li>
+<li><code>02-Interactive-Quiz-القواميس.html</code></li>
+<li><code>03-Interactive-Quiz-Dictionaries-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7749,9 +7749,9 @@
 <li><code>01-Presentation-Lists-المتداخلة.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Lists-المتداخلة.html</code></li>
+<li><code>02-Interactive-Quiz-Lists-المتداخلة.html</code></li>
+<li><code>03-Interactive-Quiz-Lists-Nested-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7808,9 +7808,9 @@
 <li><code>01-Presentation-الملفات.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-الملفات.html</code></li>
+<li><code>02-Interactive-Quiz-الملفات.html</code></li>
+<li><code>03-Interactive-Quiz-Files-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7893,9 +7893,9 @@
 <li><code>01-Presentation-Creating-Store-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Creating-Store-الإلكتروني.html</code></li>
+<li><code>02-Interactive-Quiz-Creating-Store-الإلكتروني.html</code></li>
+<li><code>03-Interactive-Quiz-Creating-Store-Electronic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -7949,9 +7949,9 @@
 <li><code>01-Presentation-Designing-Store-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Designing-Store-الإلكتروني.html</code></li>
+<li><code>02-Interactive-Quiz-Designing-Store-الإلكتروني.html</code></li>
+<li><code>03-Interactive-Quiz-Designing-Store-Electronic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8005,9 +8005,9 @@
 <li><code>01-Presentation-Managing-Store-الإلكتروني.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Managing-Store-الإلكتروني.html</code></li>
+<li><code>02-Interactive-Quiz-Managing-Store-الإلكتروني.html</code></li>
+<li><code>03-Interactive-Quiz-Managing-Store-Electronic-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8060,9 +8060,9 @@
 <li><code>01-Presentation-Maintenance-Devices-الحاسب.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Maintenance-Devices-الحاسب.html</code></li>
+<li><code>02-Interactive-Quiz-Maintenance-Devices-الحاسب.html</code></li>
+<li><code>03-Interactive-Quiz-Maintenance-Devices-Computer-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8112,9 +8112,9 @@
 <li><code>01-Presentation-Storage-السحابي.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Storage-السحابي.html</code></li>
+<li><code>02-Interactive-Quiz-Storage-السحابي.html</code></li>
+<li><code>03-Interactive-Quiz-Storage-Cloud-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8168,9 +8168,9 @@
 <li><code>01-Presentation-Skills-Advanced-in-Microsoft-وورد.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Skills-Advanced-in-Microsoft-وورد.html</code></li>
+<li><code>02-Interactive-Quiz-Skills-Advanced-in-Microsoft-وورد.html</code></li>
+<li><code>03-Interactive-Quiz-Skills-Advanced-in-Microsoft-Word-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8221,9 +8221,9 @@
 <li><code>01-Presentation-Skills-Advanced-in-Microsoft-إكسل.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Skills-Advanced-in-Microsoft-إكسل.html</code></li>
+<li><code>02-Interactive-Quiz-Skills-Advanced-in-Microsoft-إكسل.html</code></li>
+<li><code>03-Interactive-Quiz-Skills-Advanced-in-Microsoft-Excel-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8275,9 +8275,9 @@
 <li><code>01-Presentation-Skills-Advanced-in-Microsoft-باوربوينت.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Skills-Advanced-in-Microsoft-باوربوينت.html</code></li>
+<li><code>02-Interactive-Quiz-Skills-Advanced-in-Microsoft-باوربوينت.html</code></li>
+<li><code>03-Interactive-Quiz-Skills-Advanced-in-Microsoft-PowerPoint-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8334,9 +8334,9 @@
 <li><code>01-Presentation-Sensors-المسافة.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Sensors-المسافة.html</code></li>
+<li><code>02-Interactive-Quiz-Sensors-المسافة.html</code></li>
+<li><code>03-Interactive-Quiz-Sensors-Distance-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8393,9 +8393,9 @@
 <li><code>01-Presentation-Sensors-العين.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Sensors-العين.html</code></li>
+<li><code>02-Interactive-Quiz-Sensors-العين.html</code></li>
+<li><code>03-Interactive-Quiz-Sensors-Eye-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
@@ -8450,9 +8450,9 @@
 <li><code>01-Presentation-Sensors-الاصطدام.pdf</code></li>
 </ul></li>
 <li><b><code>05-Quizzes-تفاعلية</code></b> (3)<ul>
-<li><code>01-Interactive-Quiz.html</code></li>
-<li><code>02-Interactive-Quiz.html</code></li>
-<li><code>03-Interactive-Quiz-muse.html</code></li>
+<li><code>01-Interactive-Quiz-Sensors-الاصطدام.html</code></li>
+<li><code>02-Interactive-Quiz-Sensors-الاصطدام.html</code></li>
+<li><code>03-Interactive-Quiz-Sensors-Bumper-muse.html</code></li>
 </ul></li>
 <li><b><code>06-Videos</code></b> (1)<ul>
 <li><code>Video-Links.txt</code></li>
