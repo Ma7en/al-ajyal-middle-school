@@ -6,3 +6,9 @@
 مقطع شرح: https://www.youtube.com/embed/GURIpN8XsI0
 مقطع شرح: https://www.youtube.com/embed/f9GV_L2ckeo
 مقطع شرح: https://www.youtube.com/embed/xEhB2fRUPGk
+
+فيديوهات إثرائية مساعدة:
+- البوابات المنطقية AND وOR وNOT: الكمبيوتر بيفكر إزاي؟ — يربط المعاملات المنطقية ببوابات الحاسوب ومصباح وجدول الصواب
+https://www.youtube.com/watch?v=GymuEWbxeUI
+- كيف “يفكر” الحاسوب؟ 🤖✨ الدالات المنطقية بشرح بسيط من الصفر! — يشرح كيف يحوّل الحاسوب الواقع إلى صفر وواحد
+https://www.youtube.com/watch?v=UwQkNMl_e1c

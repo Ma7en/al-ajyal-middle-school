@@ -7,3 +7,9 @@
 مقطع شرح: https://www.youtube.com/embed/3cCn5T0Dmdc
 مقطع شرح: https://www.youtube.com/embed/O3J7kc4C-xY
 مقطع شرح: https://www.youtube.com/embed/8Kj1yhv5Iv0
+
+فيديوهات إثرائية مساعدة:
+- Spiraling Kaleidoscope: A Python Art Adventure #pythonart #turtlegraphics #kaleidoscopeart  #python — حلقات متداخلة في بايثون تولّد فنًا هندسيًا متناظرًا
+https://www.youtube.com/watch?v=tqKI2fRW4nQ
+- The case of the missing fractals - Alex Rosenthal and George Zaidan — الفراكتلات: أنماط تتكرر داخل نفسها كالحلقات المتداخلة
+https://www.youtube.com/watch?v=0C75vRVL5lE

@@ -4,3 +4,9 @@
 
 مقطع شرح: https://www.youtube.com/embed/sv0ccr99ovo
 مقطع شرح: https://www.youtube.com/embed/bXMuLTdqB10
+
+فيديوهات إثرائية مساعدة:
+- season 1 episode 9:   Classification Tree  شرح من الاخر بالعربي ازاي تزرع شجرة برمجة  مرضي القلب — شجرة القرارات مثال حي على أسئلة متداخلة متسلسلة
+https://www.youtube.com/watch?v=24rBfnjjons
+- How To Make Line Follower Robot      Step by Step — قرارات متداخلة: يمين ويسار وتوقف حسب الحساسين معًا
+https://www.youtube.com/watch?v=jvKanmkshrs

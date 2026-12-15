@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=XhJUyPVzfnE
+
+فيديوهات إثرائية مساعدة:
+- وداعاً لتعقيد دالة IF! شرح دالة IF و IFS في الإكسيل بأبسط طريقة (تطبيق عملي) — تطبيق عملي على IF وIFS لتقدير الدرجات
+https://www.youtube.com/watch?v=sIcbsU5ouN4
+- الدرس 4: دالة IF | Lesson 4: The IF Function — يبسط أجزاء دالة IF الثلاثة للمبتدئين
+https://www.youtube.com/watch?v=LixEtC2sHME

@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=1d4aM-Ft1pU
+
+فيديوهات إثرائية مساعدة:
+- شرح إدخال البيانات وتحويل الأنواع في بايثون | Input & Type Casting — إدخال البيانات وتحويل أنواعها مع تطبيق حساب فاتورة
+https://www.youtube.com/watch?v=sAVKAvhurII
+- تعلم Python من الصفر | الدرس 7 | تحويل أنواع البيانات int() و float() و str() — حل مشكلة أن input ترجع نصًا دائمًا وتحويله لرقم
+https://www.youtube.com/watch?v=Z9TVonMQDp8

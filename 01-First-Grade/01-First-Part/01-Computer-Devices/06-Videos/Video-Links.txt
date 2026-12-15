@@ -1,2 +1,8 @@
 https://www.youtube.com/watch?v=yW_4GzxIP8A
 https://www.youtube.com/watch?v=79hjed1i4Qw
+
+فيديوهات إثرائية مساعدة:
+- ازاي البشر اخترعو الكومبيوتر؟ — قصة اختراع الحاسوب من العداد وآلة باسكال حتى الهاتف
+https://www.youtube.com/watch?v=Aumo-MUP82c
+- كيف ينفّذ المعالج الأوامر؟ How Does the CPU Execute Instructions? #دورة_الأمر #InstructionCycle — يبسّط كيف ينفّذ المعالج الأوامر خطوة بخطوة
+https://www.youtube.com/watch?v=-XYFMwbch8s

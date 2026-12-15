@@ -7,3 +7,9 @@
 مقطع شرح: https://www.youtube.com/embed/ek79EdOmhaY
 مقطع شرح: https://www.youtube.com/embed/HTFkeHWcJ1Q
 مقطع شرح: https://www.youtube.com/embed/r0WD7V8U9CY
+
+فيديوهات إثرائية مساعدة:
+- Data Automation With Python | Automate Excel Tasks for Beginners — يعرض أتمتة مهام إكسل المتكررة ببايثون عمليًا
+https://www.youtube.com/watch?v=ckmmcTGnVfU
+- How to Write Data to Excel in Python (using Pandas) — يبين كتابة البيانات إلى إكسل باستخدام مكتبات بايثون
+https://www.youtube.com/watch?v=R4zLIS9SYmA

@@ -5,3 +5,9 @@
 مقطع شرح: https://www.youtube.com/embed/MvTGirDtezY
 مقطع شرح: https://www.youtube.com/embed/ednqo5bo0rQ
 مقطع شرح: https://www.youtube.com/embed/hW1GXUzZpK8
+
+فيديوهات إثرائية مساعدة:
+- Excel Charts Lying to You? Here's Why Your Y-Axis Is Wrong — ينبه إلى كيف يضلل محور الرسم البياني قراءة البيانات
+https://www.youtube.com/watch?v=fzlPVnZr0SA
+- شرح التنسيق الشرطي (Conditional Formatting) والرسوم البيانية 3D في الإكسيل خطوة بخطوة 🚀 — تطبيق عملي على إدراج المخططات وتنسيقها في إكسل
+https://www.youtube.com/watch?v=uSVpI4_cTvs

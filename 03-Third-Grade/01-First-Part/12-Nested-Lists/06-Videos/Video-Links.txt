@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=SML3rHygJPY
+
+فيديوهات إثرائية مساعدة:
+- py4@7 Python Nested Collections Explained بايثون بالعربي — يربط القوائم المتداخلة ببيانات واقعية داخل قوائم أخرى
+https://www.youtube.com/watch?v=Zmqc4f_FSME
+- {Python 2D Lists & Nested Loops} - [#22 قوائم ثنائية الابعاد في بايثون - [ تعلم بايثون بالعربي — يوضح القوائم ثنائية الأبعاد مع الحلقات المتداخلة عمليًا
+https://www.youtube.com/watch?v=BXsVpjWKr2Q

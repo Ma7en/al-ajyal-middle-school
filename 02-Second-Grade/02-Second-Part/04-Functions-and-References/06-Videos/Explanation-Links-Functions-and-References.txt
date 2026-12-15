@@ -4,3 +4,9 @@
 
 مقطع شرح: https://www.youtube.com/embed/KZpKPskJoDo
 مقطع شرح: https://www.youtube.com/embed/tI0SFqOsvVA
+
+فيديوهات إثرائية مساعدة:
+- ليه المعادلة بتطلع غلط لما تسحبها؟ | علامة الدولار $ وF4 في Excel — يعالج خطأ سحب المعادلات بفهم المرجع المطلق
+https://www.youtube.com/watch?v=1o9LvZUB-8A
+- VLOOKUP من الصفر في ٦ دقايق | إكسل بالعربي — دالة بحث مفيدة توسع استخدام الدوال والمراجع
+https://www.youtube.com/watch?v=NMY_XqyaBW4

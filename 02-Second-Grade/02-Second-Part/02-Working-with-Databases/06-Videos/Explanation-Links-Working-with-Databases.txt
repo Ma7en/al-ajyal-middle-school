@@ -3,3 +3,9 @@
 صفحة الدرس أو فهرس المقاطع: https://mo3alemalhaseb.com/dealing-with-the-database/
 
 مقطع شرح: https://www.youtube.com/embed/7QHsVTwY5iw
+
+فيديوهات إثرائية مساعدة:
+- What is a Database? | From Zero to Hero 🧠 — يشرح لماذا نحتاج قواعد البيانات بأمثلة من الحياة
+https://www.youtube.com/watch?v=hnkuqrpwySk
+- Why Your Data Almost Never Disappears (How Google, YouTube & Facebook Store It) — يكشف كيف تحفظ الشركات الكبرى بياناتنا من الضياع
+https://www.youtube.com/watch?v=eqm5S-XZvpY

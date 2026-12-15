@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=KccBPbOW4AE
+
+فيديوهات إثرائية مساعدة:
+- بايثون للمبتدئين | الحلقة 2: المتغيرات وأنواع البيانات — المتغيرات وأنواع البيانات في بايثون بأمثلة بسيطة
+https://www.youtube.com/watch?v=SKHzK_JbIhs
+- "المتغيرات في بايثون وحجز العناوين في الذاكرة | Python Variables & Memory Allocation — يوضّح أين تُحفظ المتغيرات في ذاكرة الحاسوب
+https://www.youtube.com/watch?v=b-jOa1mGb6g

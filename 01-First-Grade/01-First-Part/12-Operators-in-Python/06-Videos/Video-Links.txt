@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=eA-oxAmjf54
+
+فيديوهات إثرائية مساعدة:
+- العمليات الحسابية في Python 🔥 شرح جميع العمليات + أمثلة عملية للمبتدئين🔝 — جميع العمليات الحسابية في بايثون بأمثلة عملية
+https://www.youtube.com/watch?v=M2_UpuckavI
+- Python Arithmetic Operators (+ - * / % // **) Explained for Beginners — شرح بصري للمعاملات وأولوية تنفيذ العمليات
+https://www.youtube.com/watch?v=66w4VJWwny4

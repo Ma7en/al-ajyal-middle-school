@@ -7,3 +7,9 @@
 مقطع شرح: https://www.youtube.com/embed/FzaohDOabCw
 مقطع شرح: https://www.youtube.com/embed/UjCbenZ9Seo
 مقطع شرح: https://www.youtube.com/embed/SsDGYiIZnx8
+
+فيديوهات إثرائية مساعدة:
+- ✅ Python Draws Beautiful Spirograph Patterns | Turtle Graphics Project — حلقات بايثون ترسم أنماطًا دائرية ملونة مبهرة
+https://www.youtube.com/watch?v=RGpn5CJNnVQ
+- عداد أشياء بالأردوينو: ابنِه بنفسك مع الكود والدارة (Arduino Object Counter) — تطبيق عملي للتكرار والعدّ بحساس وشاشة أردوينو
+https://www.youtube.com/watch?v=HEK6vnDOMvg

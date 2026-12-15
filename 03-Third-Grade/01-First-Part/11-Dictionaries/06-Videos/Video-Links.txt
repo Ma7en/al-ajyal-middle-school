@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=Gx60SxSi-p4
+
+فيديوهات إثرائية مساعدة:
+- القواميس في بايثون: dict و keys و values من الصفر | الدرس الثامن — يشرح القاموس بفكرة المفتاح والقيمة بأمثلة عملية
+https://www.youtube.com/watch?v=OXh_0RfQ2t4
+- شرح ما هو JSON و ما هو API مع أمثلة — يربط القواميس بصيغة JSON التي تتبادلها التطبيقات
+https://www.youtube.com/watch?v=O2p7QQXIAG0

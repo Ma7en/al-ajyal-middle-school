@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=Z7pdpOFGFa4
+
+فيديوهات إثرائية مساعدة:
+- math Module نبذة عن مكتبة — مثال عملي على مكتبة رياضية جاهزة في بايثون
+https://www.youtube.com/watch?v=DhYghKtH66U
+- كورس بايثون | ١١. تمارين على الدوال ورسم الأشكال الهندسية باستخدام Python Turtle — يرسم أشكالًا هندسية باستخدام مكتبة السلحفاة
+https://www.youtube.com/watch?v=dHarX-jSEl8

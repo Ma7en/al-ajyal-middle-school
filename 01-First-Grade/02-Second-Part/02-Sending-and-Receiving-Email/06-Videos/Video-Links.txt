@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=PvXte9-rXwU
+
+فيديوهات إثرائية مساعدة:
+- البريد الإلكتروني (Email) | الدرس الخامس | تكنولوجيا المعلومات والاتصالات | أولى إعدادي — يبسط مكونات عنوان البريد ومزايا الإيميل وعيوبه
+https://www.youtube.com/watch?v=eKo0huW2nwM
+- What Happens When You Send an Email (SMTP, DNS, SPF, DKIM, DMARC Explained) — يتتبع رحلة الرسالة من الإرسال حتى صندوق الوارد
+https://www.youtube.com/watch?v=ngNzcCFvSQE

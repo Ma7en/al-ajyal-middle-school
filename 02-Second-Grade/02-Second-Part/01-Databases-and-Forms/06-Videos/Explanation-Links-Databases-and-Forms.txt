@@ -4,3 +4,9 @@
 
 مقطع شرح: https://www.youtube.com/embed/Y957K1eXFyE
 مقطع شرح: https://www.youtube.com/embed/uNlHmScbniw
+
+فيديوهات إثرائية مساعدة:
+- من المؤسسية إلى السحابية.. تعرف على أنواع مراكز البيانات وآليتها — يربط قواعد البيانات بمراكز البيانات الحقيقية حولنا
+https://www.youtube.com/watch?v=q4uvcyj9yKE
+- How to create an online survey with Google Forms — مثال سريع على النماذج الإلكترونية وجمع الاستجابات
+https://www.youtube.com/watch?v=EbE8heT6-NY

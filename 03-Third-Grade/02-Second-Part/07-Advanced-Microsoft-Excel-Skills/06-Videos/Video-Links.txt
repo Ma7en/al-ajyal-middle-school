@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=EpRFlEIUFCY
+
+فيديوهات إثرائية مساعدة:
+- شرح 5 دوال إكسل تعمل تقرير مبيعات الشهر في 7 دقايق | SUMIFS COUNTIFS — دوال متقدمة تحول البيانات إلى تقرير تلقائي في دقائق
+https://www.youtube.com/watch?v=LNnlVCqliZ8
+- البحث الذكي في Excel | قائمة منسدلة وتلوين النتائج تلقائيًا — أداة بحث ذكية تفاعلية داخل إكسل مع تنسيق شرطي
+https://www.youtube.com/watch?v=7FMIvIQFu8E

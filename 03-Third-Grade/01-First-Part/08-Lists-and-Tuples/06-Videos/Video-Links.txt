@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=zfIVZPD-HfY
+
+فيديوهات إثرائية مساعدة:
+- ما هي القوائم (Lists) في بايثون Python؟ How to Use Lists — يشرح القوائم بمثال قائمة التسوق اليومية
+https://www.youtube.com/watch?v=VAzlM31cXsc
+- الصفوف في بايثون: بيانات مش بتتغير وفك الصفوف | الدرس العاشر — يوضّح الفرق بين الصف الثابت والقائمة القابلة للتعديل
+https://www.youtube.com/watch?v=D_XtHebXaZo

@@ -5,3 +5,9 @@
 مقطع شرح: https://www.youtube.com/embed/R_YcB9qLIao
 مقطع شرح: https://www.youtube.com/embed/9IXsEwhs9lc
 مقطع شرح: https://www.youtube.com/embed/HfZY6Gqftao
+
+فيديوهات إثرائية مساعدة:
+- الحلقة 3 | الشروط: الكمبيوتر بياخد قرار | محمد والكود — قصة رسومية ممتعة تجعل الشروط قريبة من الطلاب
+https://www.youtube.com/watch?v=nkSdMRBGIQY
+- الدرس 3: زرار يتحكم في إشارة المرور وشرح مبسط ل (if condation) — تطبيق واقعي للشرط في التحكم بإشارة مرور بالأردوينو
+https://www.youtube.com/watch?v=u0_yi8L1waQ

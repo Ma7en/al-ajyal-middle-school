@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=4MNHkuO1fao
+
+فيديوهات إثرائية مساعدة:
+- 1. Python GUI Mastery: Create Your First Tkinter App with These Super Easy Steps!! — يبني أول تطبيق بواجهة رسومية باستخدام تكنتر خطوة بخطوة
+https://www.youtube.com/watch?v=kMGiHtWwoLs
+- شرح فيجما للمبتدئين من الصفر | واجهة Figma وأول ملف #21 — يعرّف بتصميم واجهات التطبيقات قبل برمجتها
+https://www.youtube.com/watch?v=ss3Qm3WB-3k

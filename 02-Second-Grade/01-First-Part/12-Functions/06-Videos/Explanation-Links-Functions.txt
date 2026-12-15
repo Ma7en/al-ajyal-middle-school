@@ -6,3 +6,9 @@
 
 مقطع شرح: https://www.youtube.com/embed/V4-9130dlJE
 مقطع شرح: https://www.youtube.com/embed/J62XKprYzmM
+
+فيديوهات إثرائية مساعدة:
+- الدرس الرابع: الدوال ذات المعاملات في بايثون | كمبيوتر تالتة إعدادي ICT الترم الأول 2027 — يشرح فكرة الدالة والمعاملات بأمثلة قريبة من الطلاب
+https://www.youtube.com/watch?v=xmBboEpEC7Q
+- الدوال في بايثون: def و return من الصفر | الدرس الخامس — يوضح كيف تمنع الدوال تكرار الكود وتعيد النتائج
+https://www.youtube.com/watch?v=nerYcxUmfMk

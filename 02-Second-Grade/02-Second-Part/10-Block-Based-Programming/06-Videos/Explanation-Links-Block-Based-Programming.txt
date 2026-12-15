@@ -7,3 +7,9 @@
 مقطع شرح: https://www.youtube.com/embed/l0NW3g4yYXw
 مقطع شرح: https://www.youtube.com/embed/1IC_IVExDgE
 مقطع شرح: https://www.youtube.com/embed/hYukTDD93zs
+
+فيديوهات إثرائية مساعدة:
+- تعليم الاطفال البرمجة بلغة سكراتش — مدخل ممتع لبرمجة الكتل بالسحب والإفلات في سكراتش
+https://www.youtube.com/watch?v=qblMFALDg1g
+- برمج لعبة القرد والموز على Scratch3 و Pictoblox خطوة بخطوة للأطفال — مشروع لعبة كامل يطبق الشروط والحلقات والمتغيرات
+https://www.youtube.com/watch?v=A8Iv3SBP7w8

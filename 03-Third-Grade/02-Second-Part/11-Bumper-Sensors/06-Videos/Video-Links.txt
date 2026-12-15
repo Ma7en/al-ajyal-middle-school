@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=yW2xQ5v2VzU
+
+فيديوهات إثرائية مساعدة:
+- 4- حساس اللمس | Touch Sensor | كريم الساعدي — شرح عربي عملي لحساس اللمس وتطبيقاته مع أردوينو
+https://www.youtube.com/watch?v=t1SDNsPgbMw
+- Lego Mindstorms EV3 31313 Sensor Demo — عرض بصري لحساسات EV3 ومنها حساس اللمس والصدمات
+https://www.youtube.com/watch?v=z7XmK3f_seo

@@ -1,1 +1,7 @@
 https://www.youtube.com/watch?v=M_u0Uk03JgY
+
+فيديوهات إثرائية مساعدة:
+- وداعاً لتعقيد دالة IF! شرح دالة IF و IFS في الإكسيل بأبسط طريقة (تطبيق عملي) — دالتا IF وIFS بأمثلة عملية على الدرجات والعمولات
+https://www.youtube.com/watch?v=sIcbsU5ouN4
+- VLOOKUP من الصفر في ٦ دقايق | إكسل بالعربي — دالة VLOOKUP للبحث عن البيانات في الجداول بسرعة
+https://www.youtube.com/watch?v=NMY_XqyaBW4

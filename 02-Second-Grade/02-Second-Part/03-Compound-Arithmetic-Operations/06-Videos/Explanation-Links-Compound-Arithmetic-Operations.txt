@@ -4,3 +4,9 @@
 
 مقطع شرح: https://www.youtube.com/embed/fY8PbEmVvCQ
 مقطع شرح: https://www.youtube.com/embed/KLgtA2jkV6A
+
+فيديوهات إثرائية مساعدة:
+- قصة ميار والحساب الذي غير الميزانية — قصة تعليمية تطبق ترتيب العمليات في ميزانية واقعية
+https://www.youtube.com/watch?v=sl7_INtQVF0
+- Arithmetic Operators and Order of Operations | Six Minutes: Excel Formulas and Functions, Part 2 — ملخص بصري قصير لأولوية العمليات والأقواس في إكسل
+https://www.youtube.com/watch?v=J0mVvoZrf8Y
