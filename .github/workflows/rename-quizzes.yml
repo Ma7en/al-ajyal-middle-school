@@ -1,0 +1,36 @@
+name: rename-quizzes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename interactive quiz files with lesson name
+        run: |
+          cat > /tmp/rename.py <<'PYEOF'
+          import os, re, subprocess
+          files = subprocess.check_output(['git','ls-files'], text=True).splitlines()
+          ren = []
+          for p in files:
+              m = re.match(r'^(.*)/([^/]+)/05-Interactive-Quizzes/(0[123])-Interactive-Quiz(-muse)?\.html$', p)
+              if m:
+                  lesson = re.sub(r'^\d+-', '', m.group(2))
+                  new = f"{m.group(1)}/{m.group(2)}/05-Interactive-Quizzes/{m.group(3)}-Interactive-Quiz-{lesson}{m.group(4) or ''}.html"
+                  ren.append((p, new))
+          print('renaming', len(ren))
+          assert len(set(b for _, b in ren)) == len(ren)
+          for a, b in ren:
+              assert not os.path.exists(b), b
+              os.rename(a, b)
+          PYEOF
+          python3 /tmp/rename.py
+          rm -f .github/workflows/rename-quizzes.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "Ma7en"
+          git config user.email "91129862+Ma7en@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename interactive quiz files with lesson name - muse"
+          git push
