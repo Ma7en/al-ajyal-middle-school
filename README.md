@@ -8508,4 +8508,52 @@
 </ul></li></ul>
 </td>
 </tr>
+<tr>
+<td dir="rtl" valign="top">
+<ul><li><b><code>manifest.json</code></b> (1)<ul>
+<li><code>manifest.json</code></li>
+</ul></li></ul>
+</td>
+<td dir="ltr" valign="top">
+<ul><li><b><code>manifest.json</code></b> (1)<ul>
+<li><code>manifest.json</code></li>
+</ul></li></ul>
+</td>
+</tr>
+<tr>
+<td dir="rtl" valign="top">
+<ul><li><b><code>sw.js</code></b> (1)<ul>
+<li><code>sw.js</code></li>
+</ul></li></ul>
+</td>
+<td dir="ltr" valign="top">
+<ul><li><b><code>sw.js</code></b> (1)<ul>
+<li><code>sw.js</code></li>
+</ul></li></ul>
+</td>
+</tr>
+<tr>
+<td dir="rtl" valign="top">
+<ul><li><b><code>icon-192.png</code></b> (1)<ul>
+<li><code>icon-192.png</code></li>
+</ul></li></ul>
+</td>
+<td dir="ltr" valign="top">
+<ul><li><b><code>icon-192.png</code></b> (1)<ul>
+<li><code>icon-192.png</code></li>
+</ul></li></ul>
+</td>
+</tr>
+<tr>
+<td dir="rtl" valign="top">
+<ul><li><b><code>icon-512.png</code></b> (1)<ul>
+<li><code>icon-512.png</code></li>
+</ul></li></ul>
+</td>
+<td dir="ltr" valign="top">
+<ul><li><b><code>icon-512.png</code></b> (1)<ul>
+<li><code>icon-512.png</code></li>
+</ul></li></ul>
+</td>
+</tr>
 </table>

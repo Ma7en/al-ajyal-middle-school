@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>متوسطة الأجيال | Al Ajyal Middle School</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e2a52">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="مواد المهارات الرقمية للمرحلة المتوسطة — عروض واختبارات تفاعلية وأوراق عمل وملفات عملية لكل درس">
 <style>
 :root{
@@ -157,6 +163,11 @@ html.dark .file:hover{background:#1a304f}
 html.dark .tag{background:#123c3c;color:#5eead4}html.dark .tag.p{background:#3d2418;color:#fdba74}
 html.dark .tag.q{background:#14301f;color:#86efac}html.dark .tag.w{background:#3a2c10;color:#fcd34d}
 html.dark .teacher{background:#3d1a1a;color:#fca5a5;border-color:#6b2a2a}
+.install-btn{position:absolute;top:68px;inset-inline-start:18px;z-index:2;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;transition:.25s}
+.install-btn:hover{background:rgba(255,255,255,.3)}
+.locked-row{display:flex;align-items:center;gap:13px;padding:13px 12px;border-radius:13px;background:#fdf2f2;border:1px dashed #f0b4b4;margin-top:8px}
+html.dark .locked-row{background:#2c1a1a;border-color:#6b2a2a}
+.locked-row .fname{flex:1;font-weight:700;font-size:14.5px}
 .theme-btn{position:absolute;top:18px;inset-inline-start:18px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-size:19px;display:grid;place-items:center;transition:.25s}
 .theme-btn:hover{background:rgba(255,255,255,.28);transform:rotate(15deg)}
 .fav-star{font-size:20px;line-height:1;color:#c3d3e2;transition:.2s;padding:2px 4px}
@@ -180,6 +191,7 @@ html.dark .extra-badge{background:#3a2c10;color:#fcd34d;border-color:#6b5518}
 <body>
 
 <header class="hero">
+  <button class="install-btn" id="installBtn" onclick="installApp()" style="display:none"></button>
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="theme">🌙</button>
   <div class="lang-btn" role="group" aria-label="Language">
     <button id="btnAr" class="on" onclick="setLang('ar')">عربي</button>
@@ -234,7 +246,7 @@ const I18N = {
     subs:{"01-Reference":"المرجع والملفات العملية","02-Preparation":"التحضير","03-Explanation":"الشرح","04-Presentations":"العروض التقديمية","05-Interactive-Quizzes":"الاختبارات التفاعلية","06-Videos":"الفيديوهات","07-Worksheets":"أوراق العمل"},
     tags:{presentations:"عرض",quizzes:"اختبار تفاعلي",worksheets:"ورقة عمل"},
     footer:"<b>متوسطة الأجيال</b> — مواد المهارات الرقمية للمرحلة المتوسطة<br>ملفات «نموذج الإجابة» مخصصة للمعلم فقط",
-    lessonNo:"الدرس", special:"قسم خاص", downloadAll:"تحميل الدرس كامل ZIP", preparing:"جارٍ التحضير…", copyLink:"نسخ رابط الدرس", copied:"تم النسخ ✓", qrHint:"امسح الرمز لفتح صفحة الدرس مباشرة", watch:"مشاهدة", extra:"فيديو إثرائي", favorites:"المفضلة", favEmpty:"لا توجد دروس في المفضلة بعد", favEmptySub:"اضغط النجمة على أي درس لحفظه هنا"
+    lessonNo:"الدرس", special:"قسم خاص", downloadAll:"تحميل الدرس كامل ZIP", preparing:"جارٍ التحضير…", copyLink:"نسخ رابط الدرس", copied:"تم النسخ ✓", qrHint:"امسح الرمز لفتح صفحة الدرس مباشرة", watch:"مشاهدة", extra:"فيديو إثرائي", favorites:"المفضلة", favEmpty:"لا توجد دروس في المفضلة بعد", favEmptySub:"اضغط النجمة على أي درس لحفظه هنا", shareWa:"مشاركة واتساب", lockedKeys:"نماذج الإجابة مقفولة — للمعلم فقط", unlock:"فتح بالرمز", enterPin:"أدخل رمز المعلم", wrongPin:"رمز غير صحيح", lockAgain:"قفل نماذج الإجابة", installApp:"تثبيت التطبيق"
   },
   en:{
     dir:"ltr", title:"Al Ajyal Middle School", titleEn:"متوسطة الأجيال",
@@ -254,7 +266,7 @@ const I18N = {
     subs:{"01-Reference":"Reference & Practical Files","02-Preparation":"Preparation","03-Explanation":"Explanation","04-Presentations":"Presentations","05-Interactive-Quizzes":"Interactive Quizzes","06-Videos":"Videos","07-Worksheets":"Worksheets"},
     tags:{presentations:"Presentation",quizzes:"Quiz",worksheets:"Worksheet"},
     footer:"<b>Al Ajyal Middle School</b> — Digital Skills materials for middle school<br>Answer-key files are for the teacher only",
-    lessonNo:"Lesson", special:"Special section", downloadAll:"Download full lesson ZIP", preparing:"Preparing…", copyLink:"Copy lesson link", copied:"Copied ✓", qrHint:"Scan to open this lesson page", watch:"Watch", extra:"Enrichment video", favorites:"Favorites", favEmpty:"No favorite lessons yet", favEmptySub:"Tap the star on any lesson to save it here"
+    lessonNo:"Lesson", special:"Special section", downloadAll:"Download full lesson ZIP", preparing:"Preparing…", copyLink:"Copy lesson link", copied:"Copied ✓", qrHint:"Scan to open this lesson page", watch:"Watch", extra:"Enrichment video", favorites:"Favorites", favEmpty:"No favorite lessons yet", favEmptySub:"Tap the star on any lesson to save it here", shareWa:"Share on WhatsApp", lockedKeys:"Answer keys are locked — teacher only", unlock:"Unlock with code", enterPin:"Enter teacher code", wrongPin:"Wrong code", lockAgain:"Lock answer keys", installApp:"Install app"
   }
 };
 const SUB_ORDER=["","01-Reference","02-Preparation","03-Explanation","04-Presentations","05-Interactive-Quizzes","06-Videos","07-Worksheets"];
@@ -297,6 +309,27 @@ const favKey=(g,p,l)=>g+"/"+p+"/"+l;
 function toggleFav(e,g,p,l){e.stopPropagation();const k=favKey(g,p,l);favs.has(k)?favs.delete(k):favs.add(k);localStorage.setItem("ajyal-favs",JSON.stringify([...favs]));render()}
 function applyTheme(dark){document.documentElement.classList.toggle("dark",dark);$("themeBtn").textContent=dark?"☀️":"🌙";localStorage.setItem("ajyal-theme",dark?"dark":"light")}
 function toggleTheme(){applyTheme(!document.documentElement.classList.contains("dark"))}
+const PIN_HASH="c5cb1d3a85997f4c3b4daaffe1535c046c0711464466c19aa053ddc37d636d0c";
+let teacherUnlocked=sessionStorage.getItem("ajyal-teacher")==="1";
+const isAnswerKey=f=>f.name.includes("Answer-Key");
+const visibleFile=f=>teacherUnlocked||!isAnswerKey(f);
+async function tryUnlock(){
+  const pin=prompt(t().enterPin);if(pin===null)return;
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin.trim()));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex===PIN_HASH){teacherUnlocked=true;sessionStorage.setItem("ajyal-teacher","1");render()}
+  else alert(t().wrongPin);
+}
+function lockTeacher(){teacherUnlocked=false;sessionStorage.removeItem("ajyal-teacher");render()}
+function shareWhatsApp(){
+  const url=location.origin+location.pathname+"#"+encodeURIComponent(favKey(curGrade,curPart,curLesson));
+  const text=lessonName(curLesson)+" — "+t().grades[curGrade]+"\n"+url;
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;const b=$("installBtn");b.textContent="⬇ "+t().installApp;b.style.display="block"});
+async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 function matchFilter(f){
   switch(filter){
     case "all":return true;
@@ -360,7 +393,9 @@ function renderBrowse(){
   $("app").innerHTML=h;
 }
 function renderDetail(){
-  const files=(GRADES[curGrade][curPart][curLesson]||[]).filter(matchFilter);
+  const allLessonFiles=GRADES[curGrade][curPart][curLesson]||[];
+  const files=allLessonFiles.filter(f=>matchFilter(f)&&visibleFile(f));
+  const lockedCount=teacherUnlocked?0:allLessonFiles.filter(isAnswerKey).length;
   const num=lessonNum(curLesson);
   let h=`<div class="crumbs">
       <button onclick="goHome()">${t().grades[curGrade]}</button><span class="sep">›</span>
@@ -373,6 +408,8 @@ function renderDetail(){
       <div class="detail-actions">
         <button class="act-btn" id="zipBtn" onclick="downloadLessonZip()">⬇ ${t().downloadAll}</button>
         <button class="act-btn ghost" id="copyBtn" onclick="copyLessonLink()">🔗 ${t().copyLink}</button>
+        <button class="act-btn ghost" onclick="shareWhatsApp()">💬 ${t().shareWa}</button>
+        ${teacherUnlocked?`<button class="act-btn ghost" onclick="lockTeacher()">🔒 ${t().lockAgain}</button>`:""}
         <button class="act-btn ghost" onclick="toggleFav(event,curGrade,curPart,curLesson)">${favs.has(favKey(curGrade,curPart,curLesson))?"★":"☆"} ${t().favorites}</button>
         ${QR[favKey(curGrade,curPart,curLesson)]?`<div class="qr-box"><img src="${QR[favKey(curGrade,curPart,curLesson)]}" alt="QR"><span>${t().qrHint}</span></div>`:""}
       </div>
@@ -392,6 +429,7 @@ function renderDetail(){
       <div class="gen">${esc(gen)}</div>
       ${k==="06-Videos"?videoRows():""}
       ${groups[k].map(f=>fileRow(f,false)).join("")}
+      ${k==="07-Worksheets"&&lockedCount?`<div class="locked-row"><span style="font-size:19px">🔒</span><span class="fname">${t().lockedKeys} (${lockedCount})</span><button class="open-btn" onclick="tryUnlock()">${t().unlock}</button></div>`:""}
     </section>`;
   });
   $("app").innerHTML=h;
@@ -412,7 +450,7 @@ function copyLessonLink(){
 const CRC_TABLE=(()=>{const tb=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0}return tb})();
 function crc32(buf){let c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=CRC_TABLE[(c^buf[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
 async function downloadLessonZip(){
-  const btn=$("zipBtn");const files=GRADES[curGrade][curPart][curLesson]||[];
+  const btn=$("zipBtn");const files=(GRADES[curGrade][curPart][curLesson]||[]).filter(visibleFile);
   btn.disabled=true;const enc=new TextEncoder();const chunks=[];const central=[];let offset=0;let done=0;
   for(const f of files){
     btn.textContent=t().preparing+" "+(++done)+"/"+files.length;
@@ -449,7 +487,7 @@ function renderSearch(){
     }
   }
   for(const f of ALL_FILES){
-    if(!matchFilter(f))continue;
+    if(!matchFilter(f)||!visibleFile(f))continue;
     if(norm(f.name+" "+lessonAr(f.lesson)+" "+f.lesson).includes(q))fileHits.push(f);
   }
   let h=`<h2 class="section-title">${t().searchResults} «${esc(query)}»</h2>`;
@@ -467,7 +505,7 @@ function renderSearch(){
   $("app").innerHTML=h;
 }
 function renderFilterBrowse(){
-  const hits=ALL_FILES.filter(matchFilter);
+  const hits=ALL_FILES.filter(f=>matchFilter(f)&&visibleFile(f));
   let h=`<h2 class="section-title">${t().browseType}: ${t().filters[filter]}</h2>
   <p class="result-note"><b>${hits.length}</b> ${t().files} — ${t().showing} ${Math.min(limit,hits.length)} ${t().of} ${hits.length}</p>
   <section class="group">${hits.slice(0,limit).map(f=>fileRow(f,true)).join("")}</section>`;
