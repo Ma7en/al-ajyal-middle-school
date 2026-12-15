@@ -1,0 +1,42 @@
+name: pptx-to-pdf
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LibreOffice and Arabic fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-impress fonts-noto-core > /dev/null
+      - name: Convert presentations without PDF
+        run: |
+          cat > /tmp/convert.py <<'PYEOF'
+          import os, re, subprocess
+          files = subprocess.check_output(['git','ls-files'], text=True).splitlines()
+          pdfs = set(p[:-4] for p in files if p.lower().endswith('.pdf'))
+          todo = []
+          for p in files:
+              if not p.lower().endswith('.pptx'): continue
+              m = re.match(r'^(.*/)(\d+)-01-(.*)\.pptx$', p)
+              if m and f"{m.group(1)}{m.group(2)}-02-{m.group(3)}" in pdfs: continue
+              if p[:-5] in pdfs: continue
+              todo.append(p)
+          print('to convert:', len(todo))
+          for p in todo:
+              outdir = os.path.dirname(p) or '.'
+              subprocess.run(['soffice','--headless','--convert-to','pdf','--outdir',outdir,p], check=True, capture_output=True)
+              assert os.path.exists(p[:-5]+'.pdf'), p
+          print('done')
+          PYEOF
+          python3 /tmp/convert.py
+          rm -f .github/workflows/pptx-to-pdf.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "Ma7en"
+          git config user.email "91129862+Ma7en@users.noreply.github.com"
+          git add -A
+          git commit -m "Add PDF version for presentations that had none - muse"
+          git push
